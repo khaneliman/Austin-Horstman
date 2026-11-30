@@ -13,11 +13,11 @@ export interface GitHubMetrics {
 }
 
 export const GITHUB_METRICS: GitHubMetrics = {
-  asOf: '2026-11-16',
-  totalMergedPrs: 1802,
+  asOf: '2026-11-30',
+  totalMergedPrs: 1815,
   repoMetrics: [
-    { repo: 'Nixpkgs', mergedPrs: 944 },
-    { repo: 'Home Manager', mergedPrs: 540 },
+    { repo: 'Nixpkgs', mergedPrs: 950 },
+    { repo: 'Home Manager', mergedPrs: 547 },
     { repo: 'Nixvim', mergedPrs: 263 },
     { repo: 'Waybar', mergedPrs: 55 },
   ],
