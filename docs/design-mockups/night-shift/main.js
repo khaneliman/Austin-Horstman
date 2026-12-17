@@ -12,6 +12,7 @@ const titles = {
   contact: 'Contact',
   work: 'Selected projects',
   hint: 'Star hunt',
+  snow: 'Unlock snowfall',
   setup: 'My Nix setup',
   family: 'Family tic-tac-toe',
   training: 'Workout rest timer',
@@ -22,21 +23,12 @@ for (const [id, label, symbol] of spots) {
   button.dataset.open = id;
   button.innerHTML = icon(symbol) + '<span>' + label + '</span>';
   $('.quests').append(button);
+  $('.quick').append(button.cloneNode(true));
   const marker = button.cloneNode(true);
   marker.className = 'marker';
   marker.append(document.createElement('i'));
   $('.loft').append(marker);
 }
-function switchTheme(theme) {
-  document.body.dataset.theme = theme;
-  for (const section of all('main>section')) section.hidden = section.id !== theme;
-  for (const button of all('[data-design]')) button.ariaPressed = button.dataset.design === theme;
-  $('.feedback').textContent = '';
-}
-for (const button of all('[data-design]')) button.onclick = () => switchTheme(button.dataset.design);
-if (all('[data-design]').some((button) => button.dataset.design === location.hash.slice(1)))
-  switchTheme(location.hash.slice(1));
-
 let feedbackTimer;
 function flash(message) {
   const note = $('.feedback');
@@ -53,7 +45,7 @@ function pet() {
   heart.innerHTML = icon('heart');
   target.append(heart);
   setTimeout(() => heart.remove(), 1200);
-  flash(pets === 1 ? 'One happy American Bully!' : pets + ' head scratches and counting');
+  flash(pets === 1 ? 'She loves that!' : pets + ' head scratches and counting');
 }
 const dialog = $('dialog');
 let cleanup;
@@ -102,7 +94,7 @@ dialog.onclick = (event) => {
 };
 
 const progress = $('#progress');
-const stars = all('.star');
+const stars = all('#save .star');
 let count = 0;
 function changeSky() {
   const night = $('.scene').classList.toggle('night');
@@ -119,17 +111,22 @@ for (const star of stars) {
       changeSky();
       flash('Northern lights unlocked!');
     } else progress.querySelector('span').textContent = count + ' / ' + stars.length + ' stars';
-    if (keyboard) ($('.star:not([hidden])') ?? progress).focus();
+    if (keyboard) ($('#save .star:not([hidden])') ?? progress).focus();
   };
 }
 progress.onclick = () => (count === stars.length ? changeSky() : openPage('hint'));
 
 const commands = new Map(all('.shortcuts button').map((button) => [button.textContent.trim(), button.dataset.open]));
 commands.set('ls', 'work');
+commands.set('ls projects/', 'work');
+commands.set('cat flake.nix', 'setup');
+commands.set('cat about.md', 'about');
 commands.set('whoami', 'about');
 commands.set('contact', 'contact');
 commands.set('neofetch', 'setup');
-$('#shell form').onsubmit = (event) => {
+const commandForm = $('#shell form');
+// Sandboxed previews allow button activation (including Enter) but block form submission.
+commandForm.querySelector('button').onclick = (event) => {
   event.preventDefault();
   const input = $('#cmd');
   const command = input.value.trim().toLowerCase();

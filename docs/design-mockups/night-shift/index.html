@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Austin Horstman | Night Shift</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="remix.css" />
   </head>
-  <body data-theme="save">
+  <body data-theme="cabin">
     <svg style="display: none" aria-hidden="true">
       <symbol id="heart" viewBox="0 0 12 10">
         <path fill="#b32b53" d="M1 1h1V0h3v1h2V0h3v1h1v1h1v3h-1v1h-1v1H9v1H8v1H7v1H5V9H4V8H3V7H2V6H1V5H0V2h1z" />
@@ -60,7 +61,21 @@
         <path d="M3 3l14 14M17 3 3 17" stroke="currentColor" stroke-width="2" />
       </symbol>
     </svg>
-    <nav aria-label="Compare designs" class="designs">
+    <nav aria-label="Compare designs" class="designs" id="new-designs">
+      <button data-design="cabin" aria-pressed="true">
+        <svg aria-hidden="true"><use href="#home" /></svg>
+        Aurora
+      </button>
+      <button data-design="neon" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#console" /></svg>
+        Neon
+      </button>
+      <button data-design="trail" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#gem" /></svg>
+        Trailhead
+      </button>
+    </nav>
+    <nav aria-label="Earlier designs" class="designs" hidden>
       <button data-design="save" aria-pressed="true">
         <svg aria-hidden="true"><use href="#gem" /></svg>
         Save Point
@@ -87,7 +102,85 @@
       </nav>
     </header>
     <main>
-      <section id="save">
+      <section id="mix">
+        <div class="landscape">
+          <img
+            src="cabin.webp"
+            data-neon="neon.webp"
+            data-trail="trail.webp"
+            alt="An aurora over a lakeside coding cabin. A solid gray American Bully sits by the desk."
+          />
+          <button class="hot" data-open="dog" title="Pet my dog" aria-label="Pet my American Bully"></button>
+          <button class="hot" data-open="setup" title="Nix setup" aria-label="Explore Nix setup"></button>
+          <button class="hot" data-open="work" title="Projects" aria-label="Browse projects"></button>
+          <button class="hot" data-open="family" title="Family game" aria-label="Play a family game"></button>
+          <button class="hot" data-open="training" title="Rest timer" aria-label="Open workout timer"></button>
+          <button class="star" aria-label="Collect the gold star">
+            <svg aria-hidden="true"><use href="#gem" /></svg>
+          </button>
+        </div>
+        <div class="readout">
+          <div class="file-tabs" role="group" aria-label="Choose a file">
+            <button data-file="intro" aria-pressed="true">about.md</button>
+            <button data-file="files" aria-pressed="false">projects/</button>
+            <button data-file="config" aria-pressed="false">flake.nix</button>
+          </div>
+          <div class="intro">
+            <div class="shell-line">
+              <b>~</b>
+              <i>❯</i>
+              whoami
+            </div>
+            <h1>
+              Austin
+              <br />
+              Horstman
+              <span aria-hidden="true">_</span>
+            </h1>
+            <p>
+              Software engineer
+              <em>&amp;</em>
+              gamer
+            </p>
+            <p class="bio">
+              I build .NET apps in Wisconsin. After hours, I tweak my Nix setup, hit the gym or play games with my
+              family.
+            </p>
+            <button class="primary" data-open="work">
+              <svg aria-hidden="true"><use href="#play" /></svg>
+              View projects
+            </button>
+          </div>
+          <div class="files">
+            <div class="shell-line">
+              <b>~</b>
+              <i>❯</i>
+              ls projects/
+            </div>
+            <div class="file-list"></div>
+          </div>
+          <div class="config">
+            <div class="shell-line">
+              <b>~</b>
+              <i>❯</i>
+              neofetch
+            </div>
+            <button data-open="setup">
+              Explore my dotfiles
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="command-line"></div>
+          <div class="quick"></div>
+          <button class="hunt" title="Star hunt">
+            <svg aria-hidden="true"><use href="#gem" /></svg>
+            <span aria-live="polite">0 / 3</span>
+          </button>
+        </div>
+      </section>
+      <section id="save" hidden>
         <div class="hero">
           <div class="scene">
             <img
@@ -235,6 +328,7 @@
         </div>
       </section>
     </main>
+    <button id="round">Earlier designs</button>
     <div class="feedback" role="status"></div>
     <dialog aria-labelledby="title">
       <button class="close" aria-label="Close">
@@ -301,7 +395,14 @@
       </p>
       <p>Click or tap a star, or use Tab and Enter.</p>
     </template>
+    <template id="snow">
+      <p>
+        Find one gold star in each scene to unlock pixel snow. You can collect them by tapping or using Tab and Enter.
+      </p>
+      <p class="remaining"></p>
+    </template>
     <script src="activities.js"></script>
     <script src="main.js"></script>
+    <script src="remix.js"></script>
   </body>
 </html>

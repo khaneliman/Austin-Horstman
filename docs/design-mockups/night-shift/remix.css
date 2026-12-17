@@ -1,0 +1,532 @@
+[data-theme='cabin'] {
+  --bg: #091325;
+  --panel: #101f35;
+  --line: #274057;
+  --accent: #7af6cc;
+}
+[data-theme='neon'] {
+  --bg: #100f20;
+  --panel: #1c1930;
+  --line: #393451;
+  --accent: #ff92cc;
+  --blue: #61e7ff;
+}
+[data-theme='trail'] {
+  --bg: #171222;
+  --panel: #241c32;
+  --line: #483249;
+  --accent: #ffb775;
+}
+#round {
+  margin: 1em auto;
+  font: 13px var(--mono);
+  color: #bdc6d6;
+  padding: 0.8em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#mix {
+  display: grid;
+  overflow: hidden;
+  font-size: clamp(14px, 1.3vw, 24px);
+}
+.landscape {
+  position: relative;
+  align-self: center;
+}
+.landscape img {
+  display: block;
+  width: 100%;
+}
+.landscape .hot {
+  transform: translate(-50%, -50%);
+}
+.landscape [data-open='dog'] {
+  left: 84%;
+  top: 67%;
+  width: 15%;
+  height: 52%;
+}
+.landscape [data-open='setup'] {
+  left: 64%;
+  top: 44%;
+  width: 10%;
+  height: 19%;
+}
+.landscape [data-open='work'] {
+  left: 51.5%;
+  top: 45%;
+  width: 12%;
+  height: 19%;
+}
+.landscape [data-open='family'] {
+  left: 71.5%;
+  top: 56%;
+  width: 5%;
+  height: 11%;
+  min-height: 26px;
+}
+.landscape [data-open='training'] {
+  left: 94%;
+  top: 78%;
+  width: 8%;
+  height: 12%;
+}
+[data-theme='neon'] .landscape [data-open='work'] {
+  left: 48%;
+  top: 40%;
+  width: 15%;
+  height: 15%;
+}
+[data-theme='neon'] .landscape [data-open='family'] {
+  left: 55.5%;
+  top: 51%;
+  width: 7%;
+  height: 8%;
+}
+[data-theme='trail'] .landscape [data-open='work'] {
+  left: 30%;
+  top: 82%;
+  width: 9%;
+  height: 22%;
+}
+[data-theme='neon'] .landscape [data-open='training'] {
+  left: 39%;
+  top: 78%;
+  width: 22%;
+  height: 12%;
+}
+[data-theme='trail'] .landscape [data-open='training'],
+[data-theme='trail'] .landscape [data-open='family'] {
+  display: none;
+}
+#mix .star {
+  left: 73%;
+  top: 12%;
+}
+.snowing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 1px, transparent 2px) 0 0 / 71px 97px,
+    radial-gradient(circle, #eaffffcc 1px, transparent 2px) 0 0 / 139px 61px;
+  animation: drift 4s linear infinite;
+}
+@keyframes drift {
+  to {
+    background-position:
+      71px 194px,
+      0 61px;
+  }
+}
+.readout {
+  padding: 2.4vw 6vw;
+}
+.shell-line,
+.command-line,
+.file-tabs,
+.config {
+  font-family: var(--mono);
+}
+.shell-line {
+  color: #ffdc91;
+}
+.intro h1 {
+  font: 8.1vw/0.78 var(--pixel);
+  text-shadow:
+    0 0.045em #887da2,
+    0 0.08em #271d41;
+  margin: 0.1em 0 0.2em -0.02em;
+}
+.intro span {
+  margin-left: -0.17em;
+}
+.intro span,
+.intro em {
+  color: var(--accent);
+  font-style: normal;
+}
+.intro p {
+  font-size: 1.85vw;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.intro .primary {
+  margin-top: 1.75vw;
+  box-shadow: 0 0.24em color-mix(in srgb, var(--accent) 52%, #211731);
+}
+.intro .primary svg {
+  width: 0.85em;
+}
+.intro .bio,
+.file-tabs,
+.config,
+.files {
+  display: none;
+}
+.file-list {
+  margin-top: 1em;
+}
+.file-list a,
+.config button {
+  font: 600 clamp(15px, 1.55vw, 32px)/1.4 Space;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.72em 0;
+  border-bottom: 1px solid var(--line);
+}
+.file-list svg,
+.config button svg {
+  width: 1em;
+  color: var(--accent);
+}
+.dock,
+.quick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+}
+.dock {
+  padding: 1.9vw 6vw;
+  border-block: 1px solid var(--line);
+}
+.command-line {
+  width: 30%;
+  font-size: clamp(13px, 1.15vw, 22px);
+}
+.command-line form {
+  border-color: var(--line);
+}
+.quick {
+  flex: 1;
+  margin: 0 1.3vw;
+}
+.quick button,
+.hunt {
+  position: relative;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.quick svg,
+.hunt svg {
+  width: 1.65em;
+  height: 1.65em;
+}
+.quick [data-open='family'] svg {
+  color: #caafff;
+}
+.quick [data-open='training'] svg {
+  color: #ff978c;
+}
+.quick [data-open='dog'] svg {
+  color: #80eac9;
+}
+.hunt {
+  color: #ffdb80;
+  font-family: var(--mono);
+  border-left: 1px solid var(--line);
+  padding-left: 2vw;
+}
+
+/* Aurora */
+[data-theme='cabin'] .landscape,
+[data-theme='cabin'] .readout {
+  grid-area: 1/1;
+}
+[data-theme='cabin'] .readout {
+  position: relative;
+  place-self: center start;
+  padding-right: 0;
+}
+[data-theme='cabin'] .landscape:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #060e20cf 25%, transparent 46%);
+}
+
+/* Neon */
+[data-theme='neon'] #mix {
+  grid-template-columns: 48% 52%;
+  grid-template-rows: 1fr auto auto;
+}
+[data-theme='neon'] .landscape {
+  grid-row: 1/3;
+}
+[data-theme='neon'] .landscape [data-open='dog'] {
+  left: 72%;
+  top: 68%;
+  width: 37%;
+  height: 51%;
+}
+[data-theme='neon'] .landscape [data-open='setup'] {
+  left: 31%;
+  top: 40%;
+  width: 17%;
+  height: 19%;
+}
+[data-theme='neon'] #mix .star {
+  left: 70%;
+  top: 20%;
+}
+[data-theme='neon'] .readout {
+  padding: 0 4.5vw;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+}
+[data-theme='neon'] .file-tabs {
+  display: flex;
+  background: #0a0916;
+  margin: 0 -4.5vw;
+  font-size: clamp(13px, 1.15vw, 22px);
+}
+.file-tabs button {
+  flex: 1;
+  color: #acaac7;
+  border-right: 1px solid var(--line);
+  border-top: 3px solid transparent;
+  padding: 0.85em 0;
+}
+.file-tabs [aria-pressed='true'] {
+  background: var(--bg);
+  border-top-color: var(--accent);
+  color: var(--accent);
+}
+.file-tabs button:hover {
+  color: white;
+}
+[data-theme='neon'] .readout:not([data-file='intro']) .intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-theme='neon'] .readout[data-file='files'] .files,
+[data-theme='neon'] .readout[data-file='config'] .config,
+[data-theme='neon'] .intro .bio {
+  display: block;
+}
+[data-theme='neon'] .intro h1 {
+  font-size: 7.65vw;
+}
+[data-theme='neon'] .bio {
+  margin-top: 1vw;
+  font-size: clamp(14px, 1.3vw, 26px);
+  color: #c7c5da;
+  max-width: 42ch;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[data-theme='neon'] .intro .primary {
+  display: none;
+}
+[data-theme='neon'] .dock {
+  display: contents;
+}
+[data-theme='neon'] .command-line {
+  width: auto;
+  margin: 0 4.5vw 3.3vw;
+}
+[data-theme='neon'] .quick {
+  grid-area: 3/1/4/-1;
+  padding: 1.4vw 22% 1.4vw 6%;
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+[data-theme='neon'] .hunt {
+  grid-area: 3/2;
+  justify-self: end;
+  margin-right: 6vw;
+}
+
+/* Trailhead */
+[data-theme='trail'] #mix .star {
+  left: 53%;
+  top: 59%;
+}
+[data-theme='trail'] .landscape [data-open='dog'] {
+  left: 70%;
+  top: 68%;
+  width: 14%;
+  height: 39%;
+}
+[data-theme='trail'] .landscape [data-open='setup'] {
+  left: 31%;
+  top: 55%;
+  width: 7%;
+  height: 20%;
+}
+[data-theme='trail'] .readout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+[data-theme='trail'] .intro h1 {
+  font-size: 6vw;
+  margin-block: 0.2em 0.28em;
+}
+[data-theme='trail'] br,
+[data-theme='trail'] .primary[data-open='work'] {
+  display: none;
+}
+[data-theme='trail'] .files {
+  display: block;
+}
+[data-theme='trail'] .file-list a {
+  font-size: clamp(15px, 1.35vw, 24px);
+  padding: 0.48em 0;
+}
+[data-theme='trail'] .file-list {
+  margin-top: 0.4em;
+}
+
+@media (max-width: 1150px) {
+  .dock {
+    padding-inline: 4vw;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .command-line {
+    width: auto;
+    grid-column: 1/-1;
+  }
+  .quick {
+    margin: 0 1vw;
+  }
+  [data-theme='neon'] .quick {
+    padding-left: 4%;
+  }
+  [data-theme='neon'] .hunt {
+    margin-right: 4vw;
+  }
+  [data-theme='neon'] .intro {
+    padding: 2vw 0;
+  }
+  [data-theme='neon'] .command-line {
+    grid-column: 2;
+    margin-bottom: 2vw;
+  }
+  [data-theme='neon'] .intro h1 {
+    font-size: 7vw;
+  }
+  .intro p {
+    font-size: max(16px, 1.85vw);
+  }
+}
+@media (max-width: 680px) {
+  #mix,
+  [data-theme='neon'] #mix {
+    display: flex;
+    flex-direction: column;
+  }
+  .landscape {
+    width: 100%;
+  }
+  [data-theme='cabin'] .readout {
+    align-self: stretch;
+  }
+  [data-theme='cabin'] .landscape {
+    width: 155%;
+    align-self: flex-end;
+  }
+  [data-theme='cabin'] .landscape:before {
+    display: none;
+  }
+  [data-theme='trail'] .landscape {
+    width: 154%;
+  }
+  [data-theme='trail'] .landscape [data-open='setup'] {
+    width: 10%;
+    height: 25%;
+  }
+  .readout,
+  [data-theme='trail'] .readout {
+    display: block;
+    padding: 6vw;
+  }
+  .intro h1,
+  [data-theme='neon'] .intro h1,
+  [data-theme='trail'] .intro h1 {
+    font-size: 12vw;
+    margin: 0.22em 0 0.28em;
+  }
+  .intro br {
+    display: none;
+  }
+  .intro p {
+    font-size: clamp(17px, 4.5vw, 23px);
+  }
+  .intro .primary {
+    margin-top: 4vw;
+  }
+  [data-theme='trail'] .files {
+    margin-top: 6vw;
+  }
+  [data-theme='neon'] .file-tabs {
+    margin-bottom: 4vw;
+  }
+  [data-theme='neon'] .readout {
+    display: block;
+    padding-bottom: 4vw;
+  }
+  [data-theme='neon'] .bio {
+    margin-top: 2vw;
+  }
+  .config .fetch {
+    margin-block: 5vw;
+    gap: 8vw;
+  }
+  .config .fetch svg {
+    width: 20vw;
+    height: 20vw;
+  }
+  .dock,
+  [data-theme='neon'] .dock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 4vw;
+    gap: 3vw;
+  }
+  .command-line,
+  [data-theme='neon'] .command-line {
+    margin: 0;
+    grid-column: 1;
+  }
+  .command-line form {
+    padding-inline: 0.7em;
+    gap: 0.45em;
+  }
+  .hunt,
+  [data-theme='neon'] .hunt {
+    grid-area: 1/2;
+    margin: 0;
+    border: none;
+    padding: 0;
+  }
+  .quick,
+  [data-theme='neon'] .quick {
+    grid-area: 2/1/3/-1;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    gap: 0;
+  }
+  .quick button {
+    flex-direction: column;
+    gap: 6px;
+    font-size: clamp(11px, 3.1vw, 16px);
+  }
+  .quick svg {
+    width: 2em;
+    height: 2em;
+  }
+}
