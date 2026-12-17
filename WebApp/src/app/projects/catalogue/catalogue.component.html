@@ -11,7 +11,12 @@
     @for (selector of selectors; track selector.key) {
       <label>
         {{ selector.label }}
-        <select [name]="selector.key" [attr.aria-label]="selector.label" (change)="update(selector.key, $event)">
+        <select
+          #field
+          [name]="selector.key"
+          [attr.aria-label]="selector.label"
+          (change)="update(selector.key, field.value)"
+        >
           @for (choice of selector.choices; track choice.value) {
             <option [value]="choice.value" [selected]="filters()[selector.key] === choice.value">
               {{ choice.label }}

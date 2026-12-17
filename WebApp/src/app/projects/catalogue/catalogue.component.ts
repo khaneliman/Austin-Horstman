@@ -11,7 +11,6 @@ import {
   parseCatalogueFilters,
   technologies,
 } from './catalogue';
-
 import { ProjectListComponent } from './project-list.component';
 
 @Component({
@@ -53,31 +52,24 @@ export class CatalogueComponent {
       choices: [{ value: '', label: 'All technologies' }, ...technologies.map((value) => ({ value, label: value }))],
     },
   ] as const;
-  protected readonly filters = computed(() => {
-    const query = new URLSearchParams();
-    for (const { key } of this.selectors) {
-      const value = this.query().get(key);
-      if (value !== null) query.set(key, value);
-    }
-    return parseCatalogueFilters(query, this.defaultKind);
-  });
+
+  protected readonly filters = computed(() => parseCatalogueFilters(this.query(), this.defaultKind));
   protected readonly results = computed(() => filterCatalogue(this.filters()));
   protected readonly count = computed(() => this.results().professional.length + this.results().personal.length);
-  protected update(key: keyof CatalogueFilters, event: Event): void {
-    if (!(event.target instanceof HTMLSelectElement)) return;
-    const query = new URLSearchParams();
-    for (const [name, value] of Object.entries({ ...this.filters(), [key]: event.target.value }))
-      query.set(name, value);
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: catalogueQuery(parseCatalogueFilters(query, this.defaultKind), this.defaultKind),
-      queryParamsHandling: 'merge',
-    });
+
+  protected update(key: keyof CatalogueFilters, value: string): void {
+    const query = new URLSearchParams({ ...this.filters(), [key]: value });
+    this.navigate(parseCatalogueFilters(query, this.defaultKind));
   }
+
   protected reset(): void {
+    this.navigate({ kind: this.defaultKind, company: '', technology: '' });
+  }
+
+  private navigate(filters: CatalogueFilters): void {
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { kind: null, company: null, technology: null },
+      queryParams: catalogueQuery(filters, this.defaultKind),
       queryParamsHandling: 'merge',
     });
   }

@@ -115,3 +115,9 @@ details ul {
     }
   }
 }
+
+@media (max-width: 23rem) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

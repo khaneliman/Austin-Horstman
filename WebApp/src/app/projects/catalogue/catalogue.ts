@@ -22,7 +22,10 @@ export const technologies = [
     ...personalCards.flatMap((card) => [...card.technologies, ...card.projects.flatMap((child) => child.technologies)]),
   ]),
 ].sort();
-export function parseCatalogueFilters(query: URLSearchParams, defaultKind: CatalogueKind): CatalogueFilters {
+export function parseCatalogueFilters(
+  query: Pick<URLSearchParams, 'get'>,
+  defaultKind: CatalogueKind
+): CatalogueFilters {
   const kind = query.get('kind');
   const company = query.get('company') ?? '';
   const technology = query.get('technology') ?? '';

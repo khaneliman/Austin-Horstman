@@ -404,6 +404,9 @@ runtimeTest('catalogue filters restore through refresh, sharing, and Back', asyn
   await project.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/nri-na\/mulesoft-migrator$/);
+  await page.getByRole('link', { name: 'Back to projects', exact: true }).click();
+  await expect(page).toHaveURL(sharedUrl);
+  await expect(page.locator('article h2')).toHaveText(['MuleSoft Migrator']);
 });
 
 runtimeTest('catalogue handles personal child technologies and empty results', async ({ page }) => {
