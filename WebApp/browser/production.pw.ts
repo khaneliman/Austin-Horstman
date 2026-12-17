@@ -268,13 +268,13 @@ for (const mode of ['copied', 'denied', 'unavailable'] as const) {
 
 runtimeTest('Home gateways have working destinations', async ({ page }) => {
   for (const [label, destination] of [
-    ['resume path', '/personal/resume'],
-    ['project catalog', '/projects'],
-    ['personal context', '/personal/about'],
-    ['contact route', '/personal/contact'],
+    ['Résumé', '/personal/resume'],
+    ['Browse projects', '/projects'],
+    ['About me', '/personal/about'],
+    ['Contact', '/personal/contact'],
   ]) {
     await page.goto('/home');
-    const gateway = page.getByRole('link', { name: new RegExp(label ?? '') });
+    const gateway = page.locator('app-home').getByRole('link', { name: label, exact: true });
     await gateway.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`${destination}$`));

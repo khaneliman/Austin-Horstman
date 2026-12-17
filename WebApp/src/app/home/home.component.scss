@@ -1,29 +1,149 @@
-// Hero load choreography: each tagged element rises and fades in once on
-// load, staggered by its own --reveal-delay. animation-fill-mode: both keeps
-// the pre-animation (hidden) and post-animation (settled) states pinned, so
-// the content never flashes before its turn.
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
+.sky {
+  --color-link: #70f7d1;
+  --color-paper: #081629;
+  --color-ink: white;
+  --color-surface: #0c102ce8;
+  --color-border: #8d9bcf;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1942 / 809;
+  padding-top: 3.25vw;
+  background: #06082a;
+  text-align: center;
+  color: #fff9f2;
+
+  img {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
   }
 
-  to {
-    opacity: 1;
-    transform: none;
+  p {
+    font-weight: 600;
+    font-size: clamp(1rem, 1.85vw, 2.25rem);
+  }
+
+  span {
+    color: var(--color-link);
+    margin-inline: 0.3em;
+  }
+
+  .actions {
+    font-size: clamp(0.875rem, 1.28vw, 1.5rem);
+    margin-top: 1.45vw;
   }
 }
 
-.hero-reveal {
-  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--reveal-delay, 0ms);
+.lives,
+.actions,
+.heading,
+.activity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-// Reduced motion: show everything immediately, no transform or fade.
-@media (prefers-reduced-motion: reduce) {
-  .hero-reveal {
-    animation: none;
-    opacity: 1;
-    transform: none;
+.lives {
+  gap: max(5px, 0.48vw);
+
+  svg {
+    width: max(18px, 2.1vw);
+  }
+}
+
+h1 {
+  margin: 0.07em 0 0.12em;
+  font: 9.35vw/0.9 var(--font-pixel);
+  text-shadow:
+    0 0.042em #9583ae,
+    0 0.082em #38225b;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 2rem;
+}
+
+.action-primary {
+  box-shadow: 0 3px #177a79;
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.action-secondary:hover {
+  background: #393f64;
+}
+
+.heading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5em;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1em;
+}
+
+.activity {
+  gap: 1.5em;
+  margin-top: 2.5em;
+  padding: 1.8em;
+  border-radius: 0.75em;
+  background: var(--color-surface);
+
+  > ng-icon {
+    color: var(--color-info);
+  }
+  p {
+    color: var(--color-muted);
+    margin-top: 0.4em;
+  }
+  a {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .sky {
+    aspect-ratio: auto;
+    padding: 26px 0 31vw;
+
+    img {
+      width: 118%;
+      max-width: none;
+      left: -9%;
+      mask-image: linear-gradient(transparent, black 30%);
+    }
+
+    p {
+      font-size: clamp(0.94rem, 4.3vw, 1.32rem);
+    }
+    .actions {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      gap: 0.65em;
+    }
+  }
+
+  h1 {
+    font-size: 14vw;
+    margin-block: 0.2em;
+  }
+
+  .activity {
+    flex-direction: column;
+    align-items: start;
+    gap: 1em;
+    padding: 1.25em;
+    > ng-icon {
+      display: none;
+    }
+    a {
+      margin-left: 0;
+    }
   }
 }
