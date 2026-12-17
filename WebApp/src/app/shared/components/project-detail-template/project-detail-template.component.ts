@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -9,152 +10,40 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import {
-  heroAcademicCap,
-  heroArchiveBox,
-  heroArrowDownTray,
-  heroArrowLeft,
-  heroArrowPath,
-  heroArrowPathRoundedSquare,
-  heroArrowUpTray,
-  heroBanknotes,
-  heroBeaker,
-  heroBell,
-  heroBolt,
-  heroBookOpen,
-  heroBuildingOffice2,
-  heroCalendarDays,
-  heroChartBar,
-  heroChartBarSquare,
-  heroChartPie,
-  heroCheck,
-  heroCheckCircle,
-  heroCircleStack,
-  heroClipboardDocumentList,
-  heroClock,
-  heroCloud,
-  heroCloudArrowDown,
-  heroCloudArrowUp,
-  heroCodeBracket,
-  heroCog6Tooth,
-  heroCog8Tooth,
-  heroComputerDesktop,
-  heroDevicePhoneMobile,
-  heroDocumentArrowUp,
-  heroDocumentText,
-  heroGlobeAlt,
-  heroHeart,
-  heroIdentification,
-  heroLightBulb,
-  heroLink,
-  heroListBullet,
-  heroMagnifyingGlass,
-  heroMapPin,
-  heroPresentationChartLine,
-  heroRectangleStack,
-  heroRocketLaunch,
-  heroScale,
-  heroServer,
-  heroShieldCheck,
-  heroShoppingBag,
-  heroSparkles,
-  heroSpeakerWave,
-  heroStar,
-  heroTicket,
-  heroTruck,
-  heroUser,
-  heroUserGroup,
-  heroUsers,
-  heroWifi,
-  heroWrench,
-} from '@ng-icons/heroicons/outline';
-import { ProjectCaseStyle, ProjectDetailConfig } from '../../interfaces/project-detail.interface';
-import { BaseCardComponent } from '../base-card/base-card.component';
-import { BulletListComponent, BulletListItem } from '../bullet-list/bullet-list.component';
-import { Feature, FeatureGridComponent } from '../feature-grid/feature-grid.component';
+import { Router, RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroArrowLeft } from '@ng-icons/heroicons/outline';
+import { COMPANIES } from '../../data/companies';
+import { ProjectDetailConfig } from '../../interfaces/project-detail.interface';
 import { ProjectNavHeaderComponent } from '../project-nav-header/project-nav-header.component';
-import { SectionHeaderComponent } from '../section-header/section-header.component';
-import { TechTag, TechTagListComponent } from '../tech-tag-list/tech-tag-list.component';
+import { catalogueLink } from './catalogue-link';
 
 @Component({
   selector: 'app-project-detail-template',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    NgIconComponent,
-    ProjectNavHeaderComponent,
-    BaseCardComponent,
-    SectionHeaderComponent,
-    TechTagListComponent,
-    FeatureGridComponent,
-    BulletListComponent,
-  ],
-  providers: [
-    provideIcons({
-      heroArrowLeft,
-      heroBookOpen,
-      heroRocketLaunch,
-      heroCircleStack,
-      heroCodeBracket,
-      heroComputerDesktop,
-      heroCog6Tooth,
-      heroLightBulb,
-      heroChartBar,
-      heroGlobeAlt,
-      heroShieldCheck,
-      heroBeaker,
-      heroWrench,
-      heroAcademicCap,
-      heroUserGroup,
-      heroCloudArrowUp,
-      heroDocumentText,
-      heroMagnifyingGlass,
-      heroSparkles,
-      heroServer,
-      heroDevicePhoneMobile,
-      heroClock,
-      heroUser,
-      heroBolt,
-      heroWifi,
-      heroCheck,
-      heroCheckCircle,
-      heroRectangleStack,
-      heroListBullet,
-      heroTicket,
-      heroLink,
-      heroChartPie,
-      heroTruck,
-      heroCog8Tooth,
-      heroSpeakerWave,
-      heroMapPin,
-      heroArrowPath,
-      heroBell,
-      heroCloudArrowDown,
-      heroIdentification,
-      heroClipboardDocumentList,
-      heroHeart,
-      heroBuildingOffice2,
-      heroPresentationChartLine,
-      heroUsers,
-      heroArrowUpTray,
-      heroArrowDownTray,
-      heroArrowPathRoundedSquare,
-      heroDocumentArrowUp,
-      heroScale,
-      heroChartBarSquare,
-      heroShoppingBag,
-      heroArchiveBox,
-      heroCloud,
-      heroStar,
-      heroCalendarDays,
-      heroBanknotes,
-    }),
-  ],
+  imports: [NgIcon, NgTemplateOutlet, RouterLink, ProjectNavHeaderComponent],
+  providers: [provideIcons({ heroArrowLeft })],
   templateUrl: './project-detail-template.component.html',
   styleUrl: './project-detail-template.component.scss',
 })
 export class ProjectDetailTemplateComponent {
   readonly config = input.required<ProjectDetailConfig>();
+
+  private readonly router = inject(Router);
+  protected readonly catalogue = computed(() =>
+    catalogueLink(this.router.lastSuccessfulNavigation()?.previousNavigation?.finalUrl)
+  );
+  protected readonly employer = computed(() => {
+    const study = this.config();
+    return (
+      Object.values(COMPANIES).find((company) => company.experienceRoute === study.backRoute)?.displayName ??
+      study.companyKey
+    );
+  });
+  protected readonly details = computed(() => {
+    const study = this.config();
+    return [...(study.technicalDetails ?? []), ...(study.specialSections ?? [])];
+  });
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly progressBar = viewChild.required<ElementRef<HTMLElement>>('progressBar');
@@ -188,16 +77,17 @@ export class ProjectDetailTemplateComponent {
 
   protected readonly estimatedMinutes = computed(() => {
     const cfg = this.config();
-    const chunks: string[] = [cfg.title, cfg.description, cfg.outcome ?? '', cfg.impact ?? '', cfg.overview.content];
-    for (const item of cfg.overview.items ?? []) chunks.push(item);
-    for (const section of cfg.technicalDetails ?? []) {
-      chunks.push(section.title, section.content);
-      for (const item of section.items ?? []) chunks.push(item);
+    const chunks: string[] = [
+      cfg.title,
+      cfg.description,
+      cfg.outcome ?? '',
+      cfg.impact ?? '',
+      cfg.sidebar?.overviewText ?? '',
+    ];
+    for (const section of [cfg.overview, ...this.details()]) {
+      chunks.push(section.title, section.content, ...(section.items ?? []));
     }
-    for (const section of cfg.specialSections ?? []) {
-      chunks.push(section.title, section.content);
-      for (const item of section.items ?? []) chunks.push(item);
-    }
+    chunks.push(...(cfg.keyTakeaways ?? []));
     for (const stat of cfg.quickStats ?? []) chunks.push(stat.label, stat.value);
     for (const feature of cfg.features) chunks.push(feature.title, feature.description);
 
@@ -208,102 +98,4 @@ export class ProjectDetailTemplateComponent {
       .filter(Boolean).length;
     return Math.max(1, Math.round(words / 220));
   });
-
-  protected readonly techTags = computed<TechTag[]>(() =>
-    this.config().technologies.map((tech) => ({
-      name: tech.name,
-      color: tech.color || this.config().primaryColor,
-    }))
-  );
-
-  protected readonly features = computed<Feature[]>(() =>
-    this.config().features.map((feature) => ({
-      icon: feature.icon,
-      title: feature.title,
-      description: feature.description,
-    }))
-  );
-
-  protected get themeClass() {
-    const families: Record<string, string> = {
-      amber: 'orange',
-      blue: 'blue',
-      green: 'green',
-      orange: 'orange',
-      purple: 'purple',
-      rose: 'rose',
-      red: 'rose',
-      yellow: 'amber',
-      teal: 'teal',
-      emerald: 'emerald',
-      indigo: 'blue',
-      violet: 'purple',
-    };
-
-    return `palette-${families[this.config().primaryColor] ?? 'blue'}`;
-  }
-
-  protected get mainClass() {
-    return [
-      'project-detail-template',
-      'min-h-screen',
-      'bg-[var(--color-paper)]',
-      'text-slate-950',
-      'dark:bg-slate-950',
-      'dark:text-slate-50',
-      this.styleVariantClass,
-      this.themeClass,
-    ].join(' ');
-  }
-
-  protected get casePanelEyebrow(): string {
-    return this.config().casePanel?.eyebrow ?? 'Evidence File';
-  }
-
-  protected get casePanelTitle(): string {
-    return this.config().casePanel?.title ?? `${this.config().title}: implementation evidence`;
-  }
-
-  protected get casePanelStatus(): string {
-    return this.config().casePanel?.status ?? 'case study';
-  }
-
-  protected get sideOverviewEyebrow(): string {
-    return this.config().sidebar?.overviewEyebrow ?? 'Case Overview';
-  }
-
-  protected get sideOverviewText(): string {
-    const overviewText = this.config().sidebar?.overviewText;
-    if (overviewText) {
-      return overviewText;
-    }
-
-    const fallback = this.config().description;
-    if (fallback.length <= 220) {
-      return fallback;
-    }
-
-    return `${fallback.slice(0, 217).trim()}...`;
-  }
-
-  protected get impactHeading(): string {
-    return this.config().sidebar?.impactHeading ?? 'Project Impact';
-  }
-
-  protected get resolvedVariant(): ProjectCaseStyle {
-    return this.config().styleVariant ?? 'split';
-  }
-
-  protected get styleVariantClass(): string {
-    return `project-detail-template--${this.resolvedVariant}`;
-  }
-
-  protected formatLedgerIndex(i: number): string {
-    return String(i + 1).padStart(2, '0');
-  }
-
-  getListItems(items?: string[]): BulletListItem[] {
-    if (!items) return [];
-    return items.map((item) => ({ text: item }));
-  }
 }

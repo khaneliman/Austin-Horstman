@@ -1,226 +1,114 @@
-// Editorial Document direction:
-// - Page surface is uniform (cream in light, slate-950 in dark) regardless of palette.
-// - Project palette drives only the small accent points: eyebrow text, decorative
-//   frame/callout shapes, side and impact card border-left, impact label.
-// - Status pill is a single system color so it reads as a recurring "FILED" stamp.
-// - Variants define LAYOUT only (evidence-grid column count), never color.
-
-// Accents read the palette family set by the `.palette-*` class on the same
-// element (see `_palettes.scss`).
-.project-detail-template {
-  --project-detail-primary: var(--p-600);
-  --project-detail-frame: color-mix(in srgb, var(--p-300) 55%, transparent);
-  --project-detail-callout: var(--p-500);
-  --project-detail-status: var(--color-amber-300);
-  --project-detail-impact-label: var(--p-200);
-  --project-detail-evidence-grid: 1;
+.progress {
+  position: fixed;
+  z-index: 60;
+  top: var(--header-height);
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-link), var(--color-info), var(--color-accent-danger));
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
-// Purple and rose 600 are too dark for accent text in dark mode.
-:host-context(.dark) .project-detail-template.palette-purple,
-:host-context(.dark) .project-detail-template.palette-rose {
-  --project-detail-primary: var(--p-300);
+.path,
+.path a {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
 }
 
-// Evidence panel surface is uniform across palettes (matches page background).
-.project-detail-template__evidence-panel {
-  background: var(--color-paper);
+.path a:hover {
+  text-decoration: underline;
 }
 
-.project-detail-template__evidence-grid {
-  grid-template-columns: repeat(var(--project-detail-evidence-grid), minmax(0, 1fr));
+app-project-nav-header,
+.reader {
+  display: block;
+  max-width: 860px;
+  margin-inline: auto;
 }
 
-// Layout variants. Each defines how the hero and body grids arrange themselves
-// at the lg breakpoint. Mobile falls through to a single stacked column.
-.project-detail-template__hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas: 'title' 'case';
-  gap: 2.5rem;
-
-  @media (min-width: 1024px) {
-    grid-template-columns: 1fr 0.9fr;
-    grid-template-areas: 'title case';
-  }
+.reader {
+  overflow-wrap: anywhere;
 }
 
-.project-detail-template__body-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas: 'side' 'main';
-  gap: 1.5rem;
-
-  @media (min-width: 1024px) {
-    grid-template-columns: 0.7fr 1.3fr;
-    grid-template-areas: 'side main';
-  }
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  justify-content: space-between;
+  margin-bottom: 1.5em;
 }
 
-.project-detail-template__title-area {
-  grid-area: title;
-}
-.project-detail-template__case-area {
-  grid-area: case;
-}
-.project-detail-template__side-area {
-  grid-area: side;
-}
-.project-detail-template__main-area {
-  grid-area: main;
+dt,
+.reader p,
+section li {
+  color: var(--color-muted);
 }
 
-// --split: default — two-column hero, sidebar-left body, stat tiles in evidence
-.project-detail-template--split {
-  @media (min-width: 640px) {
-    --project-detail-evidence-grid: 2;
-  }
+dd {
+  color: var(--color-link);
+  font-size: 1.35em;
+  font-weight: 600;
 }
 
-// --compact: stacked single-column hero and body, denser stat-tile grid
-.project-detail-template--compact {
-  @media (min-width: 640px) {
-    --project-detail-evidence-grid: 2;
-  }
-
-  @media (min-width: 1024px) {
-    --project-detail-evidence-grid: 3;
-
-    .project-detail-template__hero-grid {
-      grid-template-columns: 1fr;
-      grid-template-areas: 'title' 'case';
-    }
-    .project-detail-template__body-grid {
-      grid-template-columns: 1fr;
-      grid-template-areas: 'side' 'main';
-    }
-  }
+section:not(:first-child),
+.reader > .text-link {
+  margin-top: 2.4em;
 }
 
-// --ledger: editorial — main left, narrow margin notes right; numbered evidence
-.project-detail-template--ledger {
-  @media (min-width: 1024px) {
-    .project-detail-template__body-grid {
-      grid-template-columns: 1.3fr 0.4fr;
-      grid-template-areas: 'main side';
-    }
-  }
+.section-title {
+  padding-bottom: 0.7em;
+  margin-bottom: 0.7em;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.project-detail-template__evidence-list {
-  list-style: none;
-  padding: 0;
-  margin: 1.25rem 0 0 0;
-  display: grid;
-  gap: 0.75rem;
+article {
+  margin-block: 1.5em;
 }
 
-.project-detail-template__evidence-list li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1rem;
-  align-items: baseline;
-  padding-left: 1rem;
-  border-left: 1px solid var(--project-detail-frame);
+h3 {
+  font-size: 1.14em;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
 }
 
-:host-context(.dark) .project-detail-template__evidence-panel {
-  background: var(--color-night);
+.reader p,
+section li {
+  max-width: 72ch;
+  line-height: 1.6;
+  margin-top: 0.5em;
 }
 
-// Accent text is the primary nudged toward black (light) or white (dark) so
-// every palette clears 4.5:1 while keeping its hue.
-.project-detail-template__eyebrow {
-  color: color-mix(in oklab, var(--project-detail-primary) 72%, black);
+section ul {
+  list-style: disc;
+  padding-inline-start: 1.5em;
 }
 
-:host-context(.dark) .project-detail-template__eyebrow {
-  color: color-mix(in oklab, var(--project-detail-primary) 50%, white);
-}
-
-.project-detail-template__frame {
-  border-color: var(--project-detail-frame);
-}
-
-.project-detail-template__callout {
-  background-color: var(--project-detail-callout);
-}
-
-.project-detail-template__status {
-  background: var(--project-detail-status);
-}
-
-.project-detail-template__side-card,
-.project-detail-template__impact,
-.project-detail-template__takeaways {
-  border-left-color: var(--project-detail-primary);
-}
-
-.project-detail-template__impact-label {
-  color: var(--project-detail-impact-label);
-}
-
-:host-context(.dark) .project-detail-template__impact-label {
-  color: var(--color-slate-100);
+li::marker {
+  color: var(--color-link);
 }
 
 @media print {
-  // Scoped layout tweaks for the case-study body. Global chrome
-  // (navbar, footer, command palette) is hidden from styles.scss
-  // because component view encapsulation cannot reach those elements.
-  .project-detail-template__progress,
-  .project-detail-template__frame,
-  .project-detail-template__callout {
-    display: none !important;
+  .progress,
+  .path a,
+  .path [aria-hidden],
+  app-project-nav-header,
+  .reader > .text-link {
+    display: none;
   }
 
-  .project-detail-template {
-    background: white !important;
-    color: black !important;
-    padding: 0 !important;
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 
-    .project-detail-template__hero-grid,
-    .project-detail-template__body-grid {
-      display: block !important;
-    }
-
-    .project-detail-template__side-area {
-      position: static !important;
-      margin-bottom: 1.25rem;
-
-      > * {
-        page-break-inside: avoid;
-        margin-bottom: 0.75rem;
-      }
-    }
-
-    app-base-card {
-      display: block;
-      page-break-inside: avoid;
-      border-top: 1px solid #bcc0cc;
-      padding-top: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .project-detail-template__evidence-panel,
-    .project-detail-template__side-card,
-    .project-detail-template__impact,
-    .project-detail-template__takeaways {
-      border: 1px solid #bcc0cc !important;
-      border-left-width: 3px !important;
-      page-break-inside: avoid;
-      box-shadow: none !important;
-    }
-
-    h1,
-    h2,
-    h3 {
-      page-break-after: avoid;
-    }
-
-    a {
-      color: black !important;
-      text-decoration: underline;
-    }
+  dl,
+  article,
+  li {
+    break-inside: avoid;
   }
 }

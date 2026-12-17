@@ -1,327 +1,117 @@
-<div [class]="mainClass">
-  <div
-    #progressBar
-    class="project-detail-template__progress fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-teal-500/80 transition-transform duration-75 ease-out dark:bg-teal-300/80"
-    style="transform: scaleX(0)"
-    aria-hidden="true"
-  ></div>
+@let study = config();
+<div #progressBar class="progress" aria-hidden="true"></div>
 
-  <app-project-nav-header
-    [backRoute]="config().backRoute"
-    [backLabel]="config().backLabel"
-    [companyKey]="config().companyKey"
-    [hoverColor]="config().hoverColor"
-  ></app-project-nav-header>
-
-  <section class="border-b border-stone-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-    <div class="project-detail-template__hero-grid mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div class="project-detail-template__title-area">
-        <p class="project-detail-template__eyebrow text-sm font-bold uppercase tracking-[0.2em]">Case Study</p>
-        <div class="mt-5 flex flex-col items-start gap-4 sm:flex-row">
-          <div
-            class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-[var(--color-night)] text-white dark:bg-white dark:text-slate-950"
-          >
-            <ng-icon [name]="config().headerIcon" size="1.5rem"></ng-icon>
-          </div>
-          <div class="min-w-0">
-            <h1
-              class="max-w-4xl break-words text-4xl font-black leading-none text-slate-950 dark:text-white sm:text-5xl lg:text-6xl"
-            >
-              {{ config().title }}
-            </h1>
-            <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-700 dark:text-slate-300">
-              {{ config().description }}
-            </p>
-            @if (config().outcome; as outcome) {
-              <p
-                class="mt-5 max-w-3xl border-l-2 border-slate-300 pl-4 text-base leading-7 text-slate-700 dark:border-slate-700 dark:text-slate-200"
-              >
-                {{ outcome }}
-              </p>
-            }
-            <p
-              class="mt-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-600 dark:text-slate-400"
-              aria-label="Estimated reading time"
-            >
-              <span aria-hidden="true">◷</span>
-              {{ estimatedMinutes() }} min read
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <aside class="project-detail-template__case-area relative self-start lg:mt-4">
-        <div class="absolute -left-4 top-7 h-24 w-24 border-8 project-detail-template__frame" aria-hidden="true"></div>
-        <div class="absolute -right-3 bottom-8 h-16 w-16 project-detail-template__callout" aria-hidden="true"></div>
-
-        <div
-          class="project-detail-template__evidence-panel relative border border-stone-200 p-5 shadow-xl dark:border-slate-800"
-        >
-          <div class="flex items-start justify-between gap-4 border-b border-stone-200 pb-5 dark:border-slate-800">
-            <div>
-              <p class="project-detail-template__eyebrow text-xs font-bold uppercase tracking-[0.22em]">
-                {{ casePanelEyebrow }}
-              </p>
-              <h2 class="mt-2 text-2xl font-black text-slate-950 dark:text-white">
-                {{ casePanelTitle }}
-              </h2>
-            </div>
-            <span
-              class="project-detail-template__status rounded-md px-3 py-1 text-xs font-black uppercase tracking-wide text-slate-950"
-            >
-              {{ casePanelStatus }}
-            </span>
-          </div>
-
-          @if (config().showQuickStats && config().quickStats) {
-            @if (resolvedVariant === 'ledger') {
-              <ol class="project-detail-template__evidence-list">
-                @for (stat of config().quickStats; track stat.label; let i = $index) {
-                  <li>
-                    <span class="font-mono text-xs font-bold text-slate-600 dark:text-slate-400">
-                      {{ formatLedgerIndex(i) }}
-                    </span>
-                    <div>
-                      <div class="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-                        {{ stat.label }}
-                      </div>
-                      <div class="mt-1 text-xl font-black leading-tight text-slate-950 dark:text-white">
-                        {{ stat.value }}
-                      </div>
-                    </div>
-                  </li>
-                }
-              </ol>
-            } @else {
-              <dl class="project-detail-template__evidence-grid mt-5 grid gap-3">
-                @for (stat of config().quickStats; track stat.label) {
-                  <div class="border border-stone-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                    <dt class="flex items-center justify-between gap-3">
-                      <span class="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-                        {{ stat.label }}
-                      </span>
-                      <span
-                        class="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-night)] text-white"
-                        aria-hidden="true"
-                      >
-                        <ng-icon [name]="stat.icon" size="0.95rem"></ng-icon>
-                      </span>
-                    </dt>
-                    <dd class="mt-3 text-2xl font-black leading-tight text-slate-950 dark:text-white">
-                      {{ stat.value }}
-                    </dd>
-                  </div>
-                }
-              </dl>
-            }
-          }
-
-          <div class="mt-5 flex flex-wrap gap-2">
-            @for (tech of config().technologies; track tech.name) {
-              <span
-                class="rounded-md bg-white px-3 py-1.5 text-xs font-bold text-slate-700 ring-1 ring-stone-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-800"
-              >
-                {{ tech.name }}
-              </span>
-            }
-          </div>
-        </div>
-      </aside>
+<header class="page-banner story">
+  <div class="page-width">
+    <div class="path">
+      <a [routerLink]="catalogue()"><ng-icon name="heroArrowLeft" aria-hidden="true" /> Projects</a>
+      <span aria-hidden="true">/</span> {{ employer() }}
+      @if (study.casePanel?.status; as status) {
+        <span>· {{ status }}</span>
+      }
+      <span>· {{ estimatedMinutes() }} min read</span>
     </div>
-  </section>
+    <h1>{{ study.title }}</h1>
+    <p>{{ study.description }}</p>
+  </div>
+</header>
 
-  <section class="py-12">
-    <div class="project-detail-template__body-grid mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <aside class="project-detail-template__side-area space-y-4 lg:sticky lg:top-36 lg:self-start">
-        <div class="project-detail-template__side-card border-l-4 bg-white p-5 shadow-sm dark:bg-slate-900">
-          <p class="project-detail-template__eyebrow text-xs font-bold uppercase tracking-[0.18em]">
-            {{ sideOverviewEyebrow }}
-          </p>
-          <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-            {{ sideOverviewText }}
-          </p>
-        </div>
+<app-project-nav-header
+  [backRoute]="study.backRoute"
+  [backLabel]="study.backLabel"
+  [companyKey]="study.companyKey"
+  [hoverColor]="study.hoverColor"
+/>
 
-        @if (config().showImpactSection && config().impact) {
-          <div
-            class="project-detail-template__impact border-l-4 bg-[var(--color-night)] p-5 text-white shadow-sm dark:bg-slate-900 dark:text-slate-50"
-          >
-            <p class="project-detail-template__impact-label text-xs font-bold uppercase tracking-[0.18em]">
-              {{ impactHeading }}
-            </p>
-            <p class="mt-3 text-sm leading-6 text-slate-200 dark:text-slate-300">{{ config().impact }}</p>
+<div class="page-width page-content">
+  <div class="reader">
+    @if (study.showQuickStats && study.quickStats?.length) {
+      <dl>
+        @for (stat of study.quickStats; track stat.label) {
+          <div>
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
           </div>
         }
-
-        @if (config().keyTakeaways?.length) {
-          <div class="project-detail-template__takeaways border-l-4 bg-white p-5 shadow-sm dark:bg-slate-900">
-            <p class="project-detail-template__eyebrow text-xs font-bold uppercase tracking-[0.18em]">Key Takeaways</p>
-            <ul class="mt-4 space-y-3">
-              @for (takeaway of config().keyTakeaways; track takeaway; let i = $index) {
-                <li class="flex gap-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                  <span
-                    class="project-detail-template__takeaway-marker font-mono text-[11px] font-bold tracking-wider text-slate-600 dark:text-slate-400"
-                    aria-hidden="true"
-                  >
-                    {{ formatLedgerIndex(i) }}
-                  </span>
-                  <span>{{ takeaway }}</span>
-                </li>
-              }
-            </ul>
-          </div>
+      </dl>
+    }
+    @if (study.showTechnicalHighlights && study.technologies.length) {
+      <ul class="tech-tags" aria-label="Technology stack">
+        @for (technology of study.technologies; track technology.name) {
+          <li>{{ technology.name }}</li>
         }
-      </aside>
+      </ul>
+    }
 
-      <div class="project-detail-template__main-area min-w-0 space-y-6">
-        <app-base-card
-          variant="large"
-          rounded="lg"
-          shadow="sm"
-          additionalClasses="border-stone-200 dark:border-slate-800"
-        >
-          <app-section-header
-            [title]="config().overview.title"
-            [icon]="config().overview.icon || 'heroBookOpen'"
-            [iconColor]="config().primaryColor"
-            level="h2"
-            marginBottom="6"
-          >
-          </app-section-header>
+    <section>
+      <h2 class="section-title">{{ study.overview.title }}</h2>
+      @if (study.sidebar?.overviewText; as introduction) {
+        <p>{{ introduction }}</p>
+      }
+      <ng-container *ngTemplateOutlet="prose; context: { $implicit: study.overview }" />
+      @if (study.outcome) {
+        <p>{{ study.outcome }}</p>
+      }
+    </section>
 
-          @if (config().overview.type === 'html') {
-            <div [innerHTML]="config().overview.content"></div>
-          } @else if (config().overview.type === 'list') {
-            <app-bullet-list
-              [items]="getListItems(config().overview.items)"
-              bulletStyle="dot"
-              size="md"
-              spacing="normal"
-              [colorTheme]="config().primaryColor"
-            ></app-bullet-list>
-          } @else {
-            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              {{ config().overview.content }}
-            </p>
+    @if (study.features.length) {
+      <section>
+        <h2 class="section-title">What we built</h2>
+        @for (feature of study.features; track feature.title) {
+          <article>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </article>
+        }
+      </section>
+    }
+
+    @if (details().length) {
+      <section>
+        <h2 class="section-title">Technical details</h2>
+        @for (detail of details(); track detail.title) {
+          <article>
+            <h3>{{ detail.title }}</h3>
+            <ng-container *ngTemplateOutlet="prose; context: { $implicit: detail }" />
+          </article>
+        }
+      </section>
+    }
+
+    @if (study.showImpactSection && study.impact) {
+      <section>
+        <h2 class="section-title">{{ study.sidebar?.impactHeading ?? 'Impact' }}</h2>
+        <p>{{ study.impact }}</p>
+      </section>
+    }
+    @if (study.keyTakeaways?.length) {
+      <section>
+        <h2 class="section-title">Key takeaways</h2>
+        <ul>
+          @for (takeaway of study.keyTakeaways; track takeaway) {
+            <li>{{ takeaway }}</li>
           }
-        </app-base-card>
+        </ul>
+      </section>
+    }
 
-        @if (config().features.length > 0) {
-          <app-base-card
-            variant="large"
-            rounded="lg"
-            shadow="sm"
-            additionalClasses="border-stone-200 dark:border-slate-800"
-          >
-            <app-section-header
-              title="Key Features"
-              icon="heroSparkles"
-              [iconColor]="config().primaryColor"
-              level="h2"
-              marginBottom="6"
-            >
-            </app-section-header>
-
-            <app-feature-grid
-              [features]="features()"
-              [columns]="config().gridColumns === 'single' ? 1 : 2"
-              [iconColor]="config().primaryColor"
-              itemSize="md"
-              gap="6"
-            >
-            </app-feature-grid>
-          </app-base-card>
-        }
-
-        @for (section of config().technicalDetails; track section.title) {
-          <app-base-card
-            variant="large"
-            rounded="lg"
-            shadow="sm"
-            additionalClasses="border-stone-200 dark:border-slate-800"
-          >
-            <app-section-header
-              [title]="section.title"
-              [icon]="section.icon || 'heroCog6Tooth'"
-              [iconColor]="config().primaryColor"
-              level="h2"
-              marginBottom="6"
-            >
-            </app-section-header>
-
-            @if (section.type === 'html') {
-              <div [innerHTML]="section.content"></div>
-            } @else if (section.type === 'list') {
-              <app-bullet-list
-                [items]="getListItems(section.items)"
-                bulletStyle="dot"
-                size="md"
-                spacing="normal"
-                [colorTheme]="config().primaryColor"
-              ></app-bullet-list>
-            } @else {
-              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-                {{ section.content }}
-              </p>
-            }
-          </app-base-card>
-        }
-
-        @for (section of config().specialSections; track section.title) {
-          <app-base-card
-            variant="large"
-            rounded="lg"
-            shadow="sm"
-            additionalClasses="border-stone-200 dark:border-slate-800"
-          >
-            <app-section-header
-              [title]="section.title"
-              [icon]="section.icon || 'heroLightBulb'"
-              [iconColor]="config().primaryColor"
-              level="h2"
-              marginBottom="6"
-            >
-            </app-section-header>
-
-            @if (section.type === 'html') {
-              <div [innerHTML]="section.content"></div>
-            } @else if (section.type === 'list') {
-              <app-bullet-list
-                [items]="getListItems(section.items)"
-                bulletStyle="dot"
-                size="md"
-                spacing="normal"
-                [colorTheme]="config().primaryColor"
-              ></app-bullet-list>
-            } @else {
-              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-                {{ section.content }}
-              </p>
-            }
-          </app-base-card>
-        }
-
-        @if (config().showTechnicalHighlights) {
-          <app-base-card
-            variant="large"
-            rounded="lg"
-            shadow="sm"
-            additionalClasses="border-stone-200 dark:border-slate-800"
-          >
-            <app-section-header
-              title="Technology Stack"
-              icon="heroCodeBracket"
-              [iconColor]="config().primaryColor"
-              level="h2"
-              marginBottom="6"
-            >
-            </app-section-header>
-
-            <app-tech-tag-list [technologies]="techTags()" justify="start" size="sm" variant="filled">
-            </app-tech-tag-list>
-          </app-base-card>
-        }
-      </div>
-    </div>
-  </section>
+    <a class="text-link" [routerLink]="catalogue()"
+      ><ng-icon name="heroArrowLeft" aria-hidden="true" /> Back to projects</a
+    >
+  </div>
 </div>
+
+<ng-template #prose let-block>
+  @if (block.type === 'html') {
+    <div [innerHTML]="block.content"></div>
+  } @else {
+    <p>{{ block.content }}</p>
+  }
+  @if (block.items?.length) {
+    <ul>
+      @for (item of block.items; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  }
+</ng-template>
