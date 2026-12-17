@@ -1,3 +1,5 @@
+@use '../../../../reader';
+
 .progress {
   position: fixed;
   z-index: 60;
@@ -22,93 +24,17 @@
   text-decoration: underline;
 }
 
-app-project-nav-header,
-.reader {
+app-project-nav-header {
   display: block;
   max-width: 860px;
   margin-inline: auto;
-}
-
-.reader {
-  overflow-wrap: anywhere;
-}
-
-dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5em;
-  justify-content: space-between;
-  margin-bottom: 1.5em;
-}
-
-dt,
-.reader p,
-section li {
-  color: var(--color-muted);
-}
-
-dd {
-  color: var(--color-link);
-  font-size: 1.35em;
-  font-weight: 600;
-}
-
-section:not(:first-child),
-.reader > .text-link {
-  margin-top: 2.4em;
-}
-
-.section-title {
-  padding-bottom: 0.7em;
-  margin-bottom: 0.7em;
-  border-bottom: 1px solid var(--color-border);
-}
-
-article {
-  margin-block: 1.5em;
-}
-
-h3 {
-  font-size: 1.14em;
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.025em;
-}
-
-.reader p,
-section li {
-  max-width: 72ch;
-  line-height: 1.6;
-  margin-top: 0.5em;
-}
-
-section ul {
-  list-style: disc;
-  padding-inline-start: 1.5em;
-}
-
-li::marker {
-  color: var(--color-link);
 }
 
 @media print {
   .progress,
   .path a,
   .path [aria-hidden],
-  app-project-nav-header,
-  .reader > .text-link {
+  app-project-nav-header {
     display: none;
-  }
-
-  h1,
-  h2,
-  h3 {
-    break-after: avoid;
-  }
-
-  dl,
-  article,
-  li {
-    break-inside: avoid;
   }
 }
