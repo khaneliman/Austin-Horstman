@@ -23,7 +23,12 @@ for (const [id, label, symbol] of spots) {
   button.dataset.open = id;
   button.innerHTML = icon(symbol) + '<span>' + label + '</span>';
   $('.quests').append(button);
-  $('.quick').append(button.cloneNode(true));
+  $('#mix .quick').append(button.cloneNode(true));
+  if (id !== 'dog') {
+    $('#fireworks').before(button.cloneNode(true));
+    $('.levels').append(button.cloneNode(true));
+    if (id !== 'setup') $('#playtime').append(button.cloneNode(true));
+  }
   const marker = button.cloneNode(true);
   marker.className = 'marker';
   marker.append(document.createElement('i'));

@@ -11,14 +11,14 @@ const collected = new Set();
 const variants = Object.keys(landscapes);
 const sceneNames = variants.map((id) => $('[data-design=' + id + ']').textContent.trim());
 const designs = all('[data-design]');
-const previous = $('#round');
+const collections = all('[data-collection]');
 
 for (const link of $('#work').content.querySelectorAll('.projects a')) {
   const file = document.createElement('a');
   file.href = link.href;
   file.textContent = link.querySelector('strong').textContent;
   file.insertAdjacentHTML('beforeend', icon('arrow'));
-  $('.file-list').append(file);
+  for (const list of all('.file-list')) list.append(file.cloneNode(true));
 }
 $('.config .shell-line').after($('.fetch').cloneNode(true));
 
@@ -30,31 +30,38 @@ for (const tab of all('.file-tabs button')) tab.onclick = () => selectFile(tab.d
 selectFile('intro');
 
 function switchTheme(theme) {
-  const mix = variants.includes(theme);
+  const gallery = $('[data-design=' + theme + ']').parentElement;
+  const selected = document.getElementById(gallery.dataset.section ?? theme);
   document.body.dataset.theme = theme;
-  for (const section of all('main>section')) section.hidden = section.id !== (mix ? 'mix' : theme);
-  for (const nav of all('.designs')) nav.hidden = nav.id === 'new-designs' ? !mix : mix;
+  for (const section of all('main>section')) section.hidden = section !== selected;
+  for (const nav of all('.designs')) nav.hidden = nav !== gallery;
   for (const button of designs) button.ariaPressed = button.dataset.design === theme;
-  if (previous) previous.textContent = mix ? 'Earlier designs' : 'New designs';
+  for (const link of collections)
+    link.hidden = !!gallery.querySelector('[data-design=' + link.dataset.collection + ']');
   $('.feedback').textContent = '';
   $('#reply').textContent = '';
-  const host = mix ? $('.command-line') : $('#shell .terminal');
+  const host = selected.querySelector('.command-line') ?? $('#shell .terminal');
   host.append(commandForm, $('#reply'));
-  if (mix) {
+  const hasDog = selected.querySelector('[data-open=dog]');
+  $('#cmd').placeholder = hasDog ? 'Try help or pet' : 'Try help or projects';
+  if (hasDog) commands.set('pet', 'dog');
+  else commands.delete('pet');
+  if (selected.id === 'mix') {
     picture.src = picture.dataset[theme] ?? cabin;
     picture.alt = landscapes[theme];
     star.hidden = collected.has(theme);
   }
 }
 for (const button of designs) button.onclick = () => switchTheme(button.dataset.design);
-if (previous)
-  previous.onclick = () => {
-    switchTheme($('#mix').hidden ? 'cabin' : 'save');
+for (const link of collections) {
+  link.onclick = () => {
+    switchTheme(link.dataset.collection);
     $('.designs:not([hidden]) [aria-pressed=true]').focus();
     window.scrollTo(0, 0);
   };
+}
 const initial = location.hash.slice(1);
-switchTheme(designs.some((button) => button.dataset.design === initial) ? initial : 'cabin');
+switchTheme(designs.some((button) => button.dataset.design === initial) ? initial : 'skyline');
 
 function toggleSnow() {
   const active = $('.landscape').classList.toggle('snowing');
