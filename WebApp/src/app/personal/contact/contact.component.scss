@@ -1,0 +1,74 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.65fr);
+  gap: 2em 6%;
+}
+
+.contact p {
+  margin-top: 0.45em;
+  color: var(--color-muted);
+}
+
+.text-link,
+label,
+button,
+pre {
+  margin-top: 1.35em;
+}
+
+label {
+  display: block;
+  font-size: 0.94em;
+  font-weight: 600;
+}
+
+input,
+textarea,
+pre {
+  display: block;
+  width: 100%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 70%, var(--color-paper));
+  border-radius: 6px;
+  padding: 0.68em 0.75em;
+}
+
+input,
+textarea {
+  margin-top: 0.4em;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--color-ink);
+}
+
+[role='alert'] {
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+pre {
+  font: 0.95em/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 14em;
+  overflow: auto;
+  scroll-margin-top: calc(var(--header-height) + 1em);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 680px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
