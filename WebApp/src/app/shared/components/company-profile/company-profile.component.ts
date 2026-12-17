@@ -1,147 +1,37 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import {
-  heroAcademicCap,
-  heroArchiveBox,
-  heroArrowPathRoundedSquare,
-  heroArrowRight,
-  heroArrowTopRightOnSquare,
-  heroBeaker,
-  heroBookOpen,
-  heroBriefcase,
-  heroBuildingOffice,
-  heroCalendarDays,
-  heroChartBarSquare,
-  heroChartPie,
-  heroCircleStack,
-  heroCodeBracket,
-  heroCog6Tooth,
-  heroDevicePhoneMobile,
-  heroDocumentText,
-  heroGlobeAlt,
-  heroMapPin,
-  heroMusicalNote,
-  heroRectangleStack,
-  heroRocketLaunch,
-  heroShieldCheck,
-  heroShoppingBag,
-} from '@ng-icons/heroicons/outline';
-import type { COMPANIES, CompanyInfo } from '../../data/companies';
-import { getCompanyById } from '../../data/companies';
+import { heroArrowLeft, heroArrowTopRightOnSquare, heroChevronRight } from '@ng-icons/heroicons/outline';
+import { COMPANIES, getCompanyWithCalculatedStats } from '../../data/companies';
+import { getProjectsForCompany } from '../../data/projects';
 import { LogoStylingService } from '../../services/logo-styling.service';
 import { formatDateRange } from '../../utils/date.utils';
-import { BulletListComponent, BulletListItem } from '../bullet-list/bullet-list.component';
 
-// CompanyInfo is imported above and re-exported for other components
-export type { CompanyInfo };
-
-export interface ProjectInfo {
-  name: string;
-  description: string;
-  route: string;
-  icon: string;
-  color: string;
-  status: string;
-  technologies: string[];
+function companyById(id: unknown) {
+  const company = Object.values(COMPANIES).find((entry) => entry.id === id);
+  if (!company) throw new Error(`Unknown employer: ${id}`);
+  return company;
 }
 
 @Component({
   selector: 'app-company-profile',
   templateUrl: './company-profile.component.html',
+  styleUrl: './company-profile.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgIconComponent, BulletListComponent],
-  providers: [
-    provideIcons({
-      heroArrowTopRightOnSquare,
-      heroMapPin,
-      heroBriefcase,
-      heroCalendarDays,
-      heroAcademicCap,
-      heroCodeBracket,
-      heroBuildingOffice,
-      heroCog6Tooth,
-      heroArrowRight,
-      heroRectangleStack,
-      heroShoppingBag,
-      heroBookOpen,
-      heroMusicalNote,
-      heroDevicePhoneMobile,
-      heroBeaker,
-      heroArchiveBox,
-      heroChartBarSquare,
-      heroCircleStack,
-      heroChartPie,
-      heroGlobeAlt,
-      heroRocketLaunch,
-      heroShieldCheck,
-      heroDocumentText,
-      heroArrowPathRoundedSquare,
-    }),
-  ],
+  imports: [DatePipe, RouterLink, NgIconComponent],
+  providers: [provideIcons({ heroArrowLeft, heroArrowTopRightOnSquare, heroChevronRight })],
 })
 export class CompanyProfileComponent {
-  readonly company = input.required<CompanyInfo>();
-  readonly projects = input.required<ProjectInfo[]>();
-
-  private readonly logoStylingService = inject(LogoStylingService);
-
-  getLogoBackgroundStyle(logoBackground: 'white' | 'black' | 'dark' | undefined): string {
-    return this.logoStylingService.getLogoBackgroundStyle(logoBackground);
-  }
-
-  getAchievementItems(): BulletListItem[] {
-    const companyValue = this.company();
-    if (!companyValue.achievements) return [];
-    return companyValue.achievements.map((achievement) => ({
-      text: achievement,
-    }));
-  }
-
-  getDateRange(): string {
-    const companyValue = this.company();
-    return formatDateRange(companyValue.dateStart, companyValue.dateEnd);
-  }
-
-  getAcquisitionDateRange(dateStart: string, dateEnd?: string): string {
-    return formatDateRange(dateStart, dateEnd);
-  }
-
-  formatAcquisitionMonth(date: string): string {
-    // Parse YYYY-MM format to readable month/year
-    const [year, month] = date.split('-');
-    if (!month || !year) return date; // Fallback to original date if parsing fails
-    const monthNames = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-    const monthIndex = parseInt(month, 10) - 1;
-    return `${monthNames[monthIndex]} ${year}`;
-  }
-
-  getCompanyName(companyId: string): string {
-    try {
-      return getCompanyById(companyId as keyof typeof COMPANIES).displayName;
-    } catch {
-      return companyId; // Fallback to ID if company not found
-    }
-  }
-
-  getCompanyRoute(companyId: string): string {
-    try {
-      return getCompanyById(companyId as keyof typeof COMPANIES).experienceRoute;
-    } catch {
-      return '#'; // Fallback to # if company not found
-    }
-  }
+  private readonly id = companyById(inject(ActivatedRoute).snapshot.data['companyId']).id;
+  protected readonly company = getCompanyWithCalculatedStats(this.id);
+  protected readonly projects = getProjectsForCompany(this.id);
+  protected readonly logoBackground = inject(LogoStylingService).getLogoBackgroundStyle(this.company.logoBackground);
+  protected readonly range = formatDateRange(this.company.dateStart, this.company.dateEnd);
+  protected readonly history = this.company.acquisitionChain?.map((entry) => ({
+    company: companyById(entry.companyId),
+    position: entry.position,
+    range: formatDateRange(entry.dateStart, entry.dateEnd),
+  }));
+  protected readonly successor = this.company.acquiredBy && companyById(this.company.acquiredBy.companyId);
 }

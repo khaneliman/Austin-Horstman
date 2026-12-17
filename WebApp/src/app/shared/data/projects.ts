@@ -1,5 +1,14 @@
-import { ProjectInfo } from '../components/company-profile/company-profile.component';
 import { COMPANIES, getResumeCardStatus } from './companies';
+
+export interface ProjectInfo {
+  name: string;
+  description: string;
+  route: string;
+  icon: string;
+  color: string;
+  status: string;
+  technologies: string[];
+}
 
 // Shared project configurations that can be reused across different company contexts
 export const SHARED_PROJECTS = {
@@ -231,39 +240,6 @@ const PROJECT_DETAILS = {
 
 // Helper function to generate ProjectInfo objects from centralized COMPANIES data
 export function getProjectsForCompany(companyKey: keyof typeof COMPANIES): ProjectInfo[] {
-  const company = COMPANIES[companyKey];
-  return company.projects.map((project) => {
-    // Special case for Best Buy which uses geeksquad route path
-    const routeCompanyKey = companyKey === 'bestbuy' ? 'geeksquad' : companyKey;
-
-    if (project.route === 'kroger') {
-      const krogerDetails = PROJECT_DETAILS.kroger[companyKey as 'corebts' | 'skyline'];
-      return {
-        name: project.name,
-        route: `/projects/professional/${routeCompanyKey}/${project.route}`,
-        description: krogerDetails.description,
-        icon: krogerDetails.icon,
-        color: krogerDetails.color,
-        status: krogerDetails.status,
-        technologies: [...krogerDetails.technologies],
-      };
-    }
-
-    const details = PROJECT_DETAILS[project.route as keyof Omit<typeof PROJECT_DETAILS, 'kroger'>];
-    return {
-      name: project.name,
-      route: `/projects/professional/${routeCompanyKey}/${project.route}`,
-      description: details.description,
-      icon: details.icon,
-      color: details.color,
-      status: details.status,
-      technologies: [...details.technologies],
-    };
-  });
-}
-
-// Helper function for experience components - generates ProjectInfo with absolute routes
-export function getProjectsForExperience(companyKey: keyof typeof COMPANIES): ProjectInfo[] {
   const company = COMPANIES[companyKey];
   return company.projects.map((project) => {
     // Special case for Best Buy which uses geeksquad route path
