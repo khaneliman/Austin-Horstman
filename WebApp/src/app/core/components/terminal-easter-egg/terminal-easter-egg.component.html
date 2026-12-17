@@ -5,7 +5,7 @@
     role="presentation"
   >
     <div
-      class="term-window flex h-[28rem] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-teal-500/30 bg-[var(--color-night)] font-mono text-sm text-teal-100 shadow-2xl shadow-[color:var(--color-night)]/60"
+      class="term-window artwork flex h-[28rem] max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-paper) font-mono text-sm text-(--color-link) shadow-2xl shadow-[color:var(--color-night)]/60"
       role="dialog"
       aria-modal="true"
       aria-label="Terminal"
@@ -14,29 +14,33 @@
         <span class="h-3 w-3 rounded-full bg-rose-500/80" aria-hidden="true"></span>
         <span class="h-3 w-3 rounded-full bg-amber-400/80" aria-hidden="true"></span>
         <span class="h-3 w-3 rounded-full bg-emerald-400/80" aria-hidden="true"></span>
-        <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-slate-400">khaneliman&#64;portfolio: ~</span>
+        <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-(--color-muted)"
+          >khaneliman&#64;portfolio: ~</span
+        >
         <button
           type="button"
           (click)="dialogs.close()"
-          class="ml-auto rounded px-1.5 text-[11px] uppercase tracking-widest text-slate-500 hover:text-slate-200"
+          class="ml-auto rounded px-1.5 text-[11px] uppercase tracking-widest text-(--color-muted) hover:text-(--color-ink)"
           aria-label="Close terminal"
         >
           esc
         </button>
       </div>
 
-      <div #scrollRegion class="flex-1 overflow-y-auto px-4 py-3 leading-6">
+      <div #scrollRegion class="flex-1 overflow-y-auto wrap-anywhere px-4 py-3 leading-6">
         @for (line of lines(); track $index) {
           @if (line.kind === 'in') {
-            <p class="text-slate-300"><span class="text-teal-400" aria-hidden="true">❯</span> {{ line.text }}</p>
+            <p class="text-(--color-ink)">
+              <span class="text-(--color-link)" aria-hidden="true">❯</span> {{ line.text }}
+            </p>
           } @else {
-            <p class="whitespace-pre-wrap text-teal-100/90">{{ line.text }}</p>
+            <p class="whitespace-pre-wrap">{{ line.text }}</p>
           }
         }
       </div>
 
       <div class="flex items-center gap-2 border-t border-white/10 px-4 py-2.5">
-        <span class="text-teal-400" aria-hidden="true">❯</span>
+        <span class="text-(--color-link)" aria-hidden="true">❯</span>
         <input
           #cmdInput
           type="text"
@@ -47,7 +51,7 @@
           autocapitalize="off"
           autocorrect="off"
           spellcheck="false"
-          class="term-caret flex-1 bg-transparent text-teal-100 placeholder:text-slate-600 focus:outline-none"
+          class="term-caret min-w-0 flex-1 bg-transparent placeholder:text-(--color-muted) focus:outline-none"
           placeholder="type a command…"
           aria-label="Terminal command input"
         />
