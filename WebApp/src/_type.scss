@@ -1,0 +1,38 @@
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('./fonts/jersey-10.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('./fonts/plex.woff2') format('woff2');
+  font-display: swap;
+}
+
+@each $weight in 400, 600 {
+  @font-face {
+    font-family: 'Space Grotesk';
+    src: url('./fonts/space-grotesk-latin-#{$weight}-normal.woff2') format('woff2');
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
+:root {
+  --font-pixel: 'Jersey 10', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+kbd,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}

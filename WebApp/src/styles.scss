@@ -1,7 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
 @use 'tailwindcss';
 @use 'palettes';
 @use 'themes';
+@use 'type';
 
 /* Dark mode variant configuration for Tailwind v4 */
 @variant dark (&:where(.dark, .dark *));
@@ -37,30 +37,11 @@ body {
   margin: 0;
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
 }
 
 .dark body {
   background: var(--color-night);
   color: var(--color-on-night);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.015em;
-}
-
-nav,
-button,
-.font-mono {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 ::selection {
@@ -88,7 +69,7 @@ button,
   border-radius: 0.5rem;
   background: var(--color-accent-cyan);
   color: var(--color-night);
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
