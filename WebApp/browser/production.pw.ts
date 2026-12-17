@@ -148,6 +148,10 @@ runtimeTest('command palette contains focus and restores its trigger', async ({ 
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Command palette' });
   await expect(dialog.getByRole('combobox')).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  const last = dialog.getByRole('option').last();
+  await expect(last).toHaveAttribute('aria-selected', 'true');
+  await expect(last).toBeInViewport({ ratio: 0.95 });
   for (const key of ['Tab', 'Shift+Tab', 'Shift+Tab', 'Tab']) {
     await page.keyboard.press(key);
     await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true);

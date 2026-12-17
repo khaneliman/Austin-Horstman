@@ -7,6 +7,7 @@ import {
   inject,
   signal,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { buildCommandIndex, CommandAction, CommandEntry, CommandKind } from '../../../shared/services/command-index';
@@ -114,10 +115,11 @@ export class CommandPaletteComponent {
   readonly kindLabel = KIND_LABEL;
   readonly kindGlyph = KIND_GLYPH;
 
-  private readonly index = signal<CommandEntry[]>([]);
+  private readonly options = viewChildren<ElementRef<HTMLButtonElement>>('option');
+  private readonly index = [...buildCommandIndex(), ...ACTION_ENTRIES];
   readonly results = computed<RankedEntry[]>(() => {
     const q = this.query().trim();
-    const items = this.index();
+    const items = this.index;
     if (!q) {
       return items.slice(0, 8).map((entry) => ({
         entry,
@@ -149,8 +151,6 @@ export class CommandPaletteComponent {
   });
 
   constructor() {
-    this.index.set([...buildCommandIndex(), ...ACTION_ENTRIES]);
-
     effect(() => {
       if (this.isOpen()) {
         this.activeIndex.set(0);
@@ -174,12 +174,11 @@ export class CommandPaletteComponent {
     const max = this.results().length;
     if (!max) return;
 
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      this.activeIndex.update((i) => (i + 1) % max);
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      this.activeIndex.update((i) => (i - 1 + max) % max);
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      this.activeIndex.update((i) => (i + direction + max) % max);
+      this.options()[this.activeIndex()]?.nativeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const target = this.results()[this.activeIndex()];
@@ -227,9 +226,5 @@ export class CommandPaletteComponent {
     if (event.target === event.currentTarget) {
       this.dialogs.close();
     }
-  }
-
-  trackEntry(_index: number, item: RankedEntry): string {
-    return item.entry.id;
   }
 }
