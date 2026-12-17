@@ -1,54 +1,31 @@
-import { isPlatformBrowser } from '@angular/common';
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  DestroyRef,
-  ElementRef,
-  inject,
-  input,
-  PLATFORM_ID,
-  viewChildren,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { heroChevronRight } from '@ng-icons/heroicons/outline';
 import { CompanyInfo } from '../../data/companies';
 import { calculateYearsBetweenDates, formatDateRange } from '../../utils/date.utils';
 
-interface TimelineEntry {
-  id: string;
-  yearStart: string;
-  yearEnd: string;
-  range: string;
-  years: string;
-  company: CompanyInfo;
-  isCurrent: boolean;
+// dateStart covers continuous employment. Each row starts at the acquisition instead.
+function effectiveStartDate(company: CompanyInfo): string {
+  const chain = company.acquisitionChain ?? [];
+  const self = chain.find((entry) => entry.companyId === company.id);
+  if (self) return self.dateStart;
+
+  return chain.reduce((start, { dateEnd }) => (dateEnd && dateEnd > start ? dateEnd : start), company.dateStart);
 }
 
-/**
- * Effective start of this person's tenure AT THIS SPECIFIC COMPANY.
- *
- * The company data models `dateStart` as the *continuous-tenure* start across
- * acquisitions (e.g. skyline/corebts/nri-na all share 2017-10 because the
- * person's tenure has been continuous through both acquisitions). For a
- * timeline, we need the moment THIS company became the employer.
- *
- * Resolution rules:
- * - If acquisitionChain contains a self-entry (companyId matches), use its
- *   dateStart. This handles the current employer case (nri-na lists itself).
- * - Otherwise, the tenure begins when the latest predecessor's tenure ended.
- * - If no chain, fall back to dateStart.
- */
-function effectiveStartDate(company: CompanyInfo): string {
-  const chain = company.acquisitionChain;
-  if (!chain || chain.length === 0) return company.dateStart;
-
-  const selfEntry = chain.find((entry) => entry.companyId === company.id);
-  if (selfEntry) return selfEntry.dateStart;
-
-  const predecessorEnds = chain.map((entry) => entry.dateEnd).filter((d): d is string => Boolean(d));
-  if (predecessorEnds.length === 0) return company.dateStart;
-  return predecessorEnds.reduce((latest, current) => (current > latest ? current : latest));
+export function timelineEntries(companies: readonly CompanyInfo[]) {
+  return companies
+    .map((company) => {
+      const start = effectiveStartDate(company);
+      return {
+        company,
+        start,
+        range: formatDateRange(start, company.dateEnd),
+        years: calculateYearsBetweenDates(start, company.dateEnd),
+      };
+    })
+    .sort((a, b) => b.start.localeCompare(a.start));
 }
 
 @Component({
@@ -56,53 +33,10 @@ function effectiveStartDate(company: CompanyInfo): string {
   templateUrl: './career-timeline.component.html',
   styleUrl: './career-timeline.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [RouterLink, NgIconComponent],
+  providers: [provideIcons({ heroChevronRight })],
 })
-export class CareerTimelineComponent implements AfterViewInit {
+export class CareerTimelineComponent {
   readonly companies = input.required<readonly CompanyInfo[]>();
-
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly isBrowser = isPlatformBrowser(this.platformId);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly entryElements = viewChildren<ElementRef<HTMLElement>>('entry');
-  private observer?: IntersectionObserver;
-
-  readonly entries = computed<TimelineEntry[]>(() => {
-    const withEffective = this.companies().map((company) => ({
-      company,
-      start: effectiveStartDate(company),
-    }));
-    withEffective.sort((a, b) => a.start.localeCompare(b.start));
-
-    return withEffective.map(({ company, start }) => ({
-      id: company.id,
-      yearStart: start.slice(0, 4),
-      yearEnd: company.dateEnd?.slice(0, 4) ?? 'Now',
-      range: formatDateRange(start, company.dateEnd),
-      years: calculateYearsBetweenDates(start, company.dateEnd),
-      company,
-      isCurrent: !company.dateEnd,
-    }));
-  });
-
-  ngAfterViewInit(): void {
-    if (!this.isBrowser) return;
-    this.observer = new IntersectionObserver(
-      (records) => {
-        for (const record of records) {
-          if (record.isIntersecting) {
-            record.target.classList.add('is-visible');
-            this.observer?.unobserve(record.target);
-          }
-        }
-      },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
-    );
-
-    for (const ref of this.entryElements()) {
-      this.observer.observe(ref.nativeElement);
-    }
-
-    this.destroyRef.onDestroy(() => this.observer?.disconnect());
-  }
+  readonly entries = computed(() => timelineEntries(this.companies()));
 }

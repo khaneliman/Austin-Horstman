@@ -1,55 +1,79 @@
-.career-timeline {
-  &__spine {
+ol {
+  background: linear-gradient(90deg, transparent 4px, var(--color-border) 4px 6px, transparent 6px);
+}
+
+li {
+  break-inside: avoid;
+}
+
+a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14em 1fr auto;
+  align-items: center;
+  gap: 1.4em;
+  padding: 1.55em 0 1.55em 1.8em;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+
+  &::before {
+    content: '';
     position: absolute;
-    left: 1rem;
-    top: 0.75rem;
-    bottom: 0.75rem;
-    width: 1px;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--color-accent-cyan) 50%, transparent) 6%,
-      color-mix(in srgb, var(--color-accent-cyan) 50%, transparent) 94%,
-      transparent 100%
-    );
-
-    @media (min-width: 640px) {
-      left: 1.5rem;
-    }
+    left: 0;
+    top: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    background: var(--color-info);
+    box-shadow: 0 0 0 5px var(--color-paper);
   }
 
-  &__entry {
-    opacity: 0;
-    transform: translateX(-12px);
-    transition:
-      opacity 480ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
-
-    &.is-visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    @for $i from 1 through 8 {
-      &:nth-child(#{$i + 1}) {
-        transition-delay: #{$i * 60}ms;
-      }
-    }
+  &.current::before {
+    background: var(--color-link);
   }
 
-  &__marker {
-    box-shadow: 0 0 0 4px var(--color-paper);
+  &:hover,
+  &:focus-visible {
+    background: var(--color-surface);
   }
 }
 
-:host-context(.dark) .career-timeline__marker {
-  box-shadow: 0 0 0 4px var(--color-night);
+small {
+  color: var(--color-info);
+  font: 0.84em/1.5 var(--font-mono);
 }
 
-@media print, (prefers-reduced-motion: reduce) {
-  .career-timeline__entry {
-    opacity: 1;
-    transform: none;
-    transition: none;
+h3 {
+  font-size: 1.14em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+p,
+ng-icon {
+  color: var(--color-muted);
+}
+
+.stats {
+  font-size: 0.85em;
+}
+
+@media (max-width: 680px) {
+  a {
+    grid-template-columns: 1fr auto;
+    gap: 0.3em;
+  }
+
+  ng-icon {
+    grid-area: 1 / 2 / 3;
+  }
+}
+
+@media print {
+  a {
+    padding-block: 0.5em;
+  }
+
+  ng-icon {
+    display: none;
   }
 }
