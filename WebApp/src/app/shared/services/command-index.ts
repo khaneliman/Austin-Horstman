@@ -7,7 +7,9 @@ export type CommandKind = 'page' | 'company' | 'project' | 'personal' | 'tech' |
 // Side-effecting commands handled by the palette component, which owns the
 // router, theme service, and clipboard. Navigational entries leave this unset.
 export type CommandAction =
-  { kind: 'toggle-theme' } | { kind: 'copy-link' } | { kind: 'set-palette'; palette: ThemeName };
+  | { kind: 'toggle-theme' }
+  | { kind: 'copy-link' }
+  | { kind: 'set-palette'; palette: ThemeName };
 
 export interface CommandEntry {
   id: string;
