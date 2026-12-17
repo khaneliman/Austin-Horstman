@@ -1,8 +1,15 @@
-/**
- * Whether `url` is on `route`, or anywhere beneath it unless `exact`. Query
- * strings and fragments are ignored, and an empty path counts as /home.
- */
-export function isActiveRoute(url: string, route: string, exact = false): boolean {
+export const NAV_TABS = [
+  { route: '/home', label: 'Home' },
+  { route: '/projects', label: 'Projects' },
+  { route: '/personal/resume', label: 'Résumé' },
+  { route: '/now', label: 'Now' },
+  { route: '/personal/about', label: 'About' },
+  { route: '/personal/contact', label: 'Contact' },
+] as const;
+
+export function activeTab(url: string) {
   const path = url.split(/[?#]/)[0] || '/home';
-  return exact ? path === route : path === route || path.startsWith(`${route}/`);
+  if (path === '/personal') return '/personal/about';
+  if (path.startsWith('/experience/')) return '/personal/resume';
+  return NAV_TABS.find(({ route }) => path === route || path.startsWith(`${route}/`))?.route;
 }

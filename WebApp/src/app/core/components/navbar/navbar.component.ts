@@ -1,160 +1,96 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
+  computed,
   ElementRef,
   inject,
-  OnInit,
-  signal,
+  linkedSignal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { heroBars3, heroCommandLine, heroMagnifyingGlass, heroXMark } from '@ng-icons/heroicons/outline';
+import { simpleNixos } from '@ng-icons/simple-icons';
 import { ThemePickerComponent } from '../../../shared/components/theme-picker/theme-picker.component';
 import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
 import { CommandPaletteService } from '../../../shared/services/command-palette.service';
+import { KeyboardShortcutsService } from '../../../shared/services/keyboard-shortcuts.service';
 import { ShortcutsHelpService } from '../../../shared/services/shortcuts-help.service';
+import { TerminalService } from '../../../shared/services/terminal.service';
 import { SocialLinksComponent } from '../social-links/social-links.component';
-import { isActiveRoute } from './navbar.helpers';
+import { activeTab, NAV_TABS } from './navbar.helpers';
 
 @Component({
-  imports: [RouterLink, SocialLinksComponent, ThemePickerComponent, ThemeToggleComponent],
   selector: 'app-navbar',
+  imports: [
+    NgIconComponent,
+    NgTemplateOutlet,
+    RouterLink,
+    RouterLinkActive,
+    SocialLinksComponent,
+    ThemePickerComponent,
+    ThemeToggleComponent,
+  ],
+  providers: [provideIcons({ heroBars3, heroCommandLine, heroMagnifyingGlass, heroXMark, simpleNixos })],
   templateUrl: './navbar.component.html',
+  styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(document:click)': 'onDocumentClick($event)',
-    '(document:keydown.escape)': 'onEscape()',
+    '(document:click)': 'closeIfOutside($event)',
+    '(document:focusin)': 'closeIfOutside($event)',
+    '(keydown.escape)': 'onEscape()',
   },
 })
-export class NavbarComponent implements OnInit {
-  readonly isPersonalDropdownOpen = signal(false);
-  readonly isProjectsDropdownOpen = signal(false);
-  readonly isMobileMenuOpen = signal(false);
-
+export class NavbarComponent {
   private readonly router = inject(Router);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly commandPalette = inject(CommandPaletteService);
   private readonly shortcutsHelp = inject(ShortcutsHelpService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly currentUrl = signal('');
-  private readonly personalMenu = viewChild.required<ElementRef<HTMLElement>>('personalMenu');
-  private readonly projectsMenu = viewChild.required<ElementRef<HTMLElement>>('projectsMenu');
-  private readonly personalToggle = viewChild.required<ElementRef<HTMLButtonElement>>('personalToggle');
-  private readonly projectsToggle = viewChild.required<ElementRef<HTMLButtonElement>>('projectsToggle');
-  private readonly mobileToggle = viewChild.required<ElementRef<HTMLButtonElement>>('mobileToggle');
+  private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
+  private readonly menu = viewChild<ElementRef<HTMLElement>>('menu');
 
-  openCommandPalette(): void {
-    this.commandPalette.open();
+  protected readonly palette = inject(CommandPaletteService);
+  protected readonly terminal = inject(TerminalService);
+  protected readonly singleKeysEnabled = inject(KeyboardShortcutsService).singleKeysEnabled;
+  protected readonly tabs = NAV_TABS;
+  protected readonly currentTab = computed(() =>
+    activeTab(this.router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? this.router.url)
+  );
+  protected readonly menuOpen = linkedSignal({
+    source: this.router.lastSuccessfulNavigation,
+    computation: () => false,
+  });
+
+  constructor() {
+    afterRenderEffect(() => {
+      const menu = this.menu()?.nativeElement;
+      if (menu) [...menu.querySelectorAll('a')].find((link) => link.getClientRects().length)?.focus();
+    });
   }
 
-  openShortcutsHelp(): void {
-    this.shortcutsHelp.open();
-  }
-
-  ngOnInit(): void {
-    this.currentUrl.set(this.router.url);
-
-    this.router.events
-      .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe((event) => {
-        this.currentUrl.set(event.urlAfterRedirects);
-        this.closeDropdowns();
-        this.closeMobileMenu();
-      });
-  }
-
-  togglePersonalDropdown(): void {
-    this.isPersonalDropdownOpen.update((open) => !open);
-    this.isProjectsDropdownOpen.set(false);
-  }
-
-  toggleProjectsDropdown(): void {
-    this.isProjectsDropdownOpen.update((open) => !open);
-    this.isPersonalDropdownOpen.set(false);
-  }
-
-  toggleMobileMenu(): void {
-    this.isMobileMenuOpen.update((open) => !open);
-  }
-
-  closeDropdowns(): void {
-    this.isPersonalDropdownOpen.set(false);
-    this.isProjectsDropdownOpen.set(false);
-  }
-
-  closeMobileMenu(): void {
-    this.isMobileMenuOpen.set(false);
-  }
-
-  protected onDocumentClick(event: MouseEvent): void {
-    const target = event.target as Node | null;
-    if (this.isPersonalDropdownOpen() && !this.personalMenu().nativeElement.contains(target)) {
-      this.isPersonalDropdownOpen.set(false);
-    }
-    if (this.isProjectsDropdownOpen() && !this.projectsMenu().nativeElement.contains(target)) {
-      this.isProjectsDropdownOpen.set(false);
-    }
+  protected closeIfOutside(event: Event): void {
+    const menu = this.menu()?.nativeElement;
+    if (!menu) return;
+    const path = event.composedPath();
+    if (!path.includes(menu) && !path.includes(this.toggle().nativeElement)) this.menuOpen.set(false);
   }
 
   protected onEscape(): void {
-    // An open theme picker closes itself on Escape; keep the menu around it open.
-    if (this.host.nativeElement.querySelector('app-theme-picker [role="menu"]')) return;
-    if (this.isPersonalDropdownOpen()) {
-      this.isPersonalDropdownOpen.set(false);
-      this.personalToggle().nativeElement.focus();
-    } else if (this.isProjectsDropdownOpen()) {
-      this.isProjectsDropdownOpen.set(false);
-      this.projectsToggle().nativeElement.focus();
-    } else if (this.isMobileMenuOpen()) {
-      this.isMobileMenuOpen.set(false);
-      this.mobileToggle().nativeElement.focus();
-    }
+    const menu = this.menu()?.nativeElement;
+    // The inner palette picker handles the first Escape.
+    if (!menu) return;
+    const picker = menu.querySelector<HTMLButtonElement>('app-theme-picker button[aria-expanded="true"]');
+    if (picker) picker.focus();
+    else this.closeMenu();
   }
 
-  isRouteActive(route: string, exact = false): boolean {
-    return isActiveRoute(this.currentUrl(), route, exact);
+  private closeMenu(): void {
+    this.menuOpen.set(false);
+    this.toggle().nativeElement.focus();
   }
 
-  getDesktopLinkClasses(route: string, exact = false): string {
-    const base = 'px-3 py-2 text-sm font-semibold tracking-tight transition-colors duration-200 rounded-lg';
-    const active = 'text-teal-900 dark:text-teal-200 bg-teal-100/70 dark:bg-teal-950/60';
-    const inactive = 'text-slate-700 dark:text-slate-300 hover:text-teal-900 dark:hover:text-teal-200';
-    return `${base} ${this.isRouteActive(route, exact) ? active : inactive}`;
-  }
-
-  getDesktopDropdownButtonClasses(route: string): string {
-    const base =
-      'px-3 py-2 text-sm font-semibold tracking-tight flex items-center space-x-1 transition-colors duration-200 rounded-lg';
-    const active = 'text-teal-900 dark:text-teal-200 bg-teal-100/70 dark:bg-teal-950/60';
-    const inactive = 'text-slate-700 dark:text-slate-300 hover:text-teal-900 dark:hover:text-teal-200';
-    return `${base} ${this.isRouteActive(route) ? active : inactive}`;
-  }
-
-  getDropdownLinkClasses(route: string, exact = false, emphasized = false): string {
-    const base = `block px-4 py-2 transition-colors duration-150 ${emphasized ? 'font-medium' : ''}`;
-    const active = 'bg-teal-50 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200';
-    const inactive =
-      'text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-900 dark:hover:text-teal-200';
-    return `${base} ${this.isRouteActive(route, exact) ? active : inactive}`;
-  }
-
-  getMobileLinkClasses(route: string, exact = false, nested = false, emphasized = false): string {
-    const base = `block py-2 transition-colors duration-150 ${nested ? 'px-8' : 'px-4'} ${emphasized ? 'font-medium' : ''}`;
-    const active = 'bg-teal-50 text-teal-900 dark:bg-teal-950/60 dark:text-teal-200';
-    const inactive =
-      'text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-900 dark:hover:text-teal-200';
-    return `${base} ${this.isRouteActive(route, exact) ? active : inactive}`;
-  }
-
-  getMobileSectionLabelClasses(route: string): string {
-    const base = 'px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em]';
-    const active = 'text-teal-900 dark:text-teal-200';
-    const inactive = 'text-slate-500 dark:text-slate-400';
-    return `${base} ${this.isRouteActive(route) ? active : inactive}`;
+  protected openShortcutsHelp(): void {
+    this.closeMenu();
+    this.shortcutsHelp.open();
   }
 }

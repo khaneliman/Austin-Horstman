@@ -1,27 +1,20 @@
 import { describe, expect, it } from 'bun:test';
-import { isActiveRoute } from './navbar.helpers';
+import { activeTab } from './navbar.helpers';
 
-describe('isActiveRoute', () => {
-  it('matches an exact route', () => {
-    expect(isActiveRoute('/home', '/home', true)).toBe(true);
-    expect(isActiveRoute('/home', '/personal', true)).toBe(false);
-  });
-
-  it('matches nested routes unless exact', () => {
-    expect(isActiveRoute('/personal/resume/education', '/personal')).toBe(true);
-    expect(isActiveRoute('/personal/resume/education', '/personal/resume')).toBe(true);
-    expect(isActiveRoute('/personal/resume/education', '/personal/resume', true)).toBe(false);
-  });
-
-  it('does not treat a shared prefix as nesting', () => {
-    expect(isActiveRoute('/projects-archive', '/projects')).toBe(false);
-  });
-
-  it('ignores the query string and fragment', () => {
-    expect(isActiveRoute('/projects?tab=pro#section', '/projects', true)).toBe(true);
-  });
-
-  it('treats an empty path as /home', () => {
-    expect(isActiveRoute('', '/home', true)).toBe(true);
+describe('activeTab', () => {
+  it.each<[string, ReturnType<typeof activeTab>]>([
+    ['', '/home'],
+    ['/home', '/home'],
+    ['/projects?tab=pro#section', '/projects'],
+    ['/projects/professional/nri-na/farmlink-modernization', '/projects'],
+    ['/projects/personal/khanelinix', '/projects'],
+    ['/projects-archive', undefined],
+    ['/personal/resume/education/foxvalley', '/personal/resume'],
+    ['/experience/corebts', '/personal/resume'],
+    ['/personal', '/personal/about'],
+    ['/personal/contact', '/personal/contact'],
+    ['/now', '/now'],
+  ])('maps %s to the corresponding primary tab', (url, expected) => {
+    expect(activeTab(url)).toBe(expected);
   });
 });

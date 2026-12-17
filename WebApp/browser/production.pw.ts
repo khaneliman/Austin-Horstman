@@ -104,9 +104,36 @@ runtimeTest('mobile menu navigation', async ({ page }, testInfo) => {
   const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Contact', exact: true }).click();
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  const home = nav.getByRole('link', { name: 'Home', exact: true });
+  await expect(home).toBeFocused();
+  await expect(home).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.press('Enter');
+  await nav.getByRole('link', { name: 'Contact', exact: true }).click();
   await expect(page).toHaveURL(/\/personal\/contact$/);
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+runtimeTest('navbar opens a fresh terminal and restores focus on Escape', async ({ page }) => {
+  await page.goto('/home');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const trigger = page.getByRole('button', { name: 'Open terminal' });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Terminal' });
+  const input = dialog.getByRole('textbox');
+  await expect(input).toBeFocused();
+  await input.fill('help');
+  await input.press('Enter');
+  await expect(dialog).toContainText('available commands:');
+  await input.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await expect(input).toBeFocused();
+  await expect(dialog).not.toContainText('available commands:');
 });
 
 runtimeTest('command palette contains focus and restores its trigger', async ({ page }) => {
@@ -138,7 +165,9 @@ runtimeTest('command palette restores focus on dismissal', async ({ page }) => {
 runtimeTest('theme persists and applies before application bootstrap', async ({ page }) => {
   await page.goto('/home');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: 'Switch to dark mode' }).filter({ visible: true }).click();
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  await nav.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await nav.getByRole('button', { name: 'Switch to dark mode' }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
