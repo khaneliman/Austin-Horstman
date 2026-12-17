@@ -9,8 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { DialogService } from '../../../shared/services/dialog.service';
 import { isEditableTarget } from '../../../shared/services/keyboard-shortcuts.helpers';
-import { TerminalService } from '../../../shared/services/terminal.service';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { matchesSequence, pushKey } from './konami';
 import { runTerminalCommand } from './terminal-commands';
@@ -27,16 +27,15 @@ interface TerminalLine {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown)': 'onKeydown($event)',
-    '(document:keydown.escape)': 'terminal.close()',
   },
 })
 export class TerminalEasterEggComponent {
+  protected readonly dialogs = inject(DialogService);
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
   private readonly commandInput = viewChild<ElementRef<HTMLInputElement>>('cmdInput');
   private readonly scrollRegion = viewChild<ElementRef<HTMLElement>>('scrollRegion');
 
-  protected readonly terminal = inject(TerminalService);
   readonly lines = signal<TerminalLine[]>([]);
   readonly command = signal('');
 
@@ -44,7 +43,7 @@ export class TerminalEasterEggComponent {
 
   constructor() {
     effect(() => {
-      if (!this.terminal.isOpen()) return;
+      if (this.dialogs.active() !== 'terminal') return;
       this.buffer = [];
       this.command.set('');
       this.lines.set([
@@ -62,12 +61,12 @@ export class TerminalEasterEggComponent {
   }
 
   onKeydown(event: KeyboardEvent): void {
-    if (this.terminal.isOpen()) return;
+    if (this.dialogs.active()) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (isEditableTarget(event.target)) return;
 
     this.buffer = pushKey(this.buffer, event.key);
-    if (matchesSequence(this.buffer)) this.terminal.open();
+    if (matchesSequence(this.buffer)) this.dialogs.open('terminal');
   }
 
   submit(): void {
@@ -83,12 +82,12 @@ export class TerminalEasterEggComponent {
     if (result.toggleTheme) this.theme.toggleTheme();
     if (result.setPalette) this.theme.setThemeName(result.setPalette);
     if (result.navigate) void this.router.navigateByUrl(result.navigate);
-    if (result.close) this.terminal.close();
+    if (result.close) this.dialogs.close();
 
     this.command.set('');
   }
 
   onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) this.terminal.close();
+    if (event.target === event.currentTarget) this.dialogs.close();
   }
 }

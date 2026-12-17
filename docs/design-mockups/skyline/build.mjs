@@ -10,7 +10,7 @@ const { NowComponent } = await load('./now/now.component.ts');
 const { AboutComponent } = await load('./personal/about/about.component.ts');
 const { ResumeComponent } = await load('./personal/resume/resume.component.ts');
 const { HomeComponent } = await load('./home/home.component.ts');
-const { CommandPaletteService } = await load('./shared/services/command-palette.service.ts');
+const { buildCommandIndex } = await load('./shared/services/command-index.ts');
 const { SOCIAL_PROFILES } = await load('./core/services/social-links.service.ts');
 const { professionalCards } = await load('./projects/catalogue/catalogue.ts');
 const { resolveCaseStudy } = await load('./projects/professional/case-study.ts');
@@ -60,7 +60,7 @@ const data = {
     Learned: resume.learnedTechnologies,
     Interested: resume.interestedTechnologies,
   },
-  commands: new CommandPaletteService().buildIndex(),
+  commands: buildCommandIndex(),
   social: SOCIAL_PROFILES.links,
 };
 const local = (name) => Bun.file(resolve(import.meta.dir, name));

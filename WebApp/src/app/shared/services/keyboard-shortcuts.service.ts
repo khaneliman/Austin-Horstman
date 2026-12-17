@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommandPaletteService } from './command-palette.service';
+import { DialogService } from './dialog.service';
 import {
   isEditableTarget,
   parseSingleKeyPreference,
@@ -10,7 +10,6 @@ import {
   SINGLE_KEY_SHORTCUTS_STORAGE_KEY,
 } from './keyboard-shortcuts.helpers';
 import { LinkHintsService } from './link-hints.service';
-import { ShortcutsHelpService } from './shortcuts-help.service';
 
 export {
   SHORTCUT_BINDINGS,
@@ -23,9 +22,8 @@ const LINE_SCROLL_STEP_PX = 80;
 
 @Injectable({ providedIn: 'root' })
 export class KeyboardShortcutsService {
+  protected readonly dialogs = inject(DialogService);
   private readonly router = inject(Router);
-  private readonly palette = inject(CommandPaletteService);
-  private readonly help = inject(ShortcutsHelpService);
   private readonly linkHints = inject(LinkHintsService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
@@ -105,13 +103,13 @@ export class KeyboardShortcutsService {
 
     if (event.key === '/' || event.key === ':') {
       event.preventDefault();
-      this.palette.open();
+      this.dialogs.open('search');
       return;
     }
 
     if (event.key === '?') {
       event.preventDefault();
-      this.help.toggle();
+      this.dialogs.toggle('shortcuts');
       return;
     }
 
@@ -170,7 +168,7 @@ export class KeyboardShortcutsService {
    */
   private maybeWakeGrid(event: KeyboardEvent): void {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowRight') return;
-    if (this.palette.isOpen() || this.help.isOpen()) return;
+    if (this.dialogs.active()) return;
 
     const active = this.document.activeElement;
     const tag = active?.tagName;

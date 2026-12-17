@@ -2,22 +2,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
   ElementRef,
   effect,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs/operators';
-import {
-  CommandAction,
-  CommandEntry,
-  CommandKind,
-  CommandPaletteService,
-} from '../../../shared/services/command-palette.service';
+import { Router } from '@angular/router';
+import { buildCommandIndex, CommandAction, CommandEntry, CommandKind } from '../../../shared/services/command-index';
+import { DialogService } from '../../../shared/services/dialog.service';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { AVAILABLE_THEMES } from '../../../shared/services/theme-palette';
 import { fuzzyMatch, highlightMatch } from '../../../shared/utils/fuzzy-match';
@@ -90,16 +83,14 @@ const ACTION_ENTRIES: CommandEntry[] = [
     route: '/personal/contact',
     keywords: 'hire job contact work opportunity recruit',
   },
-  ...AVAILABLE_THEMES.map(
-    (option): CommandEntry => ({
-      id: `action:theme:${option.id}`,
-      kind: 'action',
-      label: `Theme: ${option.label}`,
-      hint: 'Switch color palette',
-      action: { kind: 'set-palette', palette: option.id },
-      keywords: `colorscheme palette theme nvim neovim ${option.id}`,
-    })
-  ),
+  ...AVAILABLE_THEMES.map((option): CommandEntry => ({
+    id: `action:theme:${option.id}`,
+    kind: 'action',
+    label: `Theme: ${option.label}`,
+    hint: 'Switch color palette',
+    action: { kind: 'set-palette', palette: option.id },
+    keywords: `colorscheme palette theme nvim neovim ${option.id}`,
+  })),
 ];
 
 @Component({
@@ -112,13 +103,12 @@ const ACTION_ENTRIES: CommandEntry[] = [
   },
 })
 export class CommandPaletteComponent {
-  private readonly service = inject(CommandPaletteService);
+  protected readonly dialogs = inject(DialogService);
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
-  private readonly destroyRef = inject(DestroyRef);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
-  readonly isOpen = this.service.isOpen;
+  readonly isOpen = computed(() => this.dialogs.active() === 'search');
   readonly query = signal('');
   readonly activeIndex = signal(0);
   readonly kindLabel = KIND_LABEL;
@@ -159,7 +149,7 @@ export class CommandPaletteComponent {
   });
 
   constructor() {
-    this.index.set([...this.service.buildIndex(), ...ACTION_ENTRIES]);
+    this.index.set([...buildCommandIndex(), ...ACTION_ENTRIES]);
 
     effect(() => {
       if (this.isOpen()) {
@@ -169,30 +159,17 @@ export class CommandPaletteComponent {
         this.query.set('');
       }
     });
-
-    this.router.events
-      .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe(() => this.service.close());
   }
 
   handleShortcut(event: KeyboardEvent): void {
     const isCommandKey = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
     if (isCommandKey) {
       event.preventDefault();
-      this.service.toggle();
+      this.dialogs.toggle('search');
       return;
     }
 
     if (!this.isOpen()) return;
-
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.service.close();
-      return;
-    }
 
     const max = this.results().length;
     if (!max) return;
@@ -218,18 +195,18 @@ export class CommandPaletteComponent {
   executeEntry(entry: CommandEntry): void {
     if (entry.action) {
       this.runAction(entry.action);
-      this.service.close();
+      this.dialogs.close();
       return;
     }
     if (entry.external) {
       window.open(entry.external, '_blank', 'noopener,noreferrer');
-      this.service.close();
+      this.dialogs.close();
       return;
     }
     if (entry.route) {
       void this.router.navigateByUrl(entry.route);
     }
-    this.service.close();
+    this.dialogs.close();
   }
 
   private runAction(action: CommandAction): void {
@@ -248,7 +225,7 @@ export class CommandPaletteComponent {
 
   onBackdropClick(event: MouseEvent): void {
     if (event.target === event.currentTarget) {
-      this.service.close();
+      this.dialogs.close();
     }
   }
 

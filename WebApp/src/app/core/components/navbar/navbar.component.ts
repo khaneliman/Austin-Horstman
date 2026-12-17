@@ -15,10 +15,8 @@ import { heroBars3, heroCommandLine, heroMagnifyingGlass, heroXMark } from '@ng-
 import { simpleNixos } from '@ng-icons/simple-icons';
 import { ThemePickerComponent } from '../../../shared/components/theme-picker/theme-picker.component';
 import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
-import { CommandPaletteService } from '../../../shared/services/command-palette.service';
+import { DialogService } from '../../../shared/services/dialog.service';
 import { KeyboardShortcutsService } from '../../../shared/services/keyboard-shortcuts.service';
-import { ShortcutsHelpService } from '../../../shared/services/shortcuts-help.service';
-import { TerminalService } from '../../../shared/services/terminal.service';
 import { SocialLinksComponent } from '../social-links/social-links.component';
 import { activeTab, NAV_TABS } from './navbar.helpers';
 
@@ -44,13 +42,11 @@ import { activeTab, NAV_TABS } from './navbar.helpers';
   },
 })
 export class NavbarComponent {
+  protected readonly dialogs = inject(DialogService);
   private readonly router = inject(Router);
-  private readonly shortcutsHelp = inject(ShortcutsHelpService);
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
   private readonly menu = viewChild<ElementRef<HTMLElement>>('menu');
 
-  protected readonly palette = inject(CommandPaletteService);
-  protected readonly terminal = inject(TerminalService);
   protected readonly singleKeysEnabled = inject(KeyboardShortcutsService).singleKeysEnabled;
   protected readonly tabs = NAV_TABS;
   protected readonly currentTab = computed(() =>
@@ -91,6 +87,6 @@ export class NavbarComponent {
 
   protected openShortcutsHelp(): void {
     this.closeMenu();
-    this.shortcutsHelp.open();
+    this.dialogs.open('shortcuts');
   }
 }

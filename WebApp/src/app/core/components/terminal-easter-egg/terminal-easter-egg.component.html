@@ -1,4 +1,4 @@
-@if (terminal.isOpen()) {
+@if (dialogs.active() === 'terminal') {
   <div
     class="term-backdrop fixed inset-0 z-[120] flex items-center justify-center bg-[var(--color-night)]/70 p-4 backdrop-blur-sm"
     (click)="onBackdropClick($event)"
@@ -17,7 +17,7 @@
         <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-slate-400">khaneliman&#64;portfolio: ~</span>
         <button
           type="button"
-          (click)="terminal.close()"
+          (click)="dialogs.close()"
           class="ml-auto rounded px-1.5 text-[11px] uppercase tracking-widest text-slate-500 hover:text-slate-200"
           aria-label="Close terminal"
         >

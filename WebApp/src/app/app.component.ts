@@ -7,6 +7,7 @@ import { LinkHintsComponent } from './core/components/link-hints/link-hints.comp
 import { NavbarComponent } from './core/components/navbar/navbar.component';
 import { ShortcutsHelpComponent } from './core/components/shortcuts-help/shortcuts-help.component';
 import { TerminalEasterEggComponent } from './core/components/terminal-easter-egg/terminal-easter-egg.component';
+import { DialogService } from './shared/services/dialog.service';
 import { KeyboardShortcutsService } from './shared/services/keyboard-shortcuts.service';
 import { ThemeService } from './shared/services/theme.service';
 
@@ -31,11 +32,13 @@ const FOCUSABLE =
   host: {
     '(document:focusin)': 'onFocusIn($event)',
     '(document:focusout)': 'onFocusOut($event)',
+    '(document:keydown.escape)': 'dialogs.close()',
     '(document:keydown.tab)': 'onTab($event)',
     '(document:keydown.shift.tab)': 'onTab($event)',
   },
 })
 export class AppComponent {
+  protected readonly dialogs = inject(DialogService);
   private readonly themeService = inject(ThemeService);
   private readonly keyboardShortcuts = inject(KeyboardShortcutsService);
   private readonly document = inject(DOCUMENT);

@@ -23,14 +23,20 @@
       class="search"
       aria-label="Open command palette"
       title="Search (Ctrl K)"
-      (click)="palette.open()"
+      (click)="dialogs.open('search')"
     >
       <ng-icon name="heroMagnifyingGlass" size="1.28em" aria-hidden="true" />
       @if (singleKeysEnabled()) {
         <kbd>/</kbd>
       }
     </button>
-    <button type="button" class="terminal" aria-label="Open terminal" title="Terminal" (click)="terminal.open()">
+    <button
+      type="button"
+      class="terminal"
+      aria-label="Open terminal"
+      title="Terminal"
+      (click)="dialogs.open('terminal')"
+    >
       <ng-icon name="heroCommandLine" size="1.28em" aria-hidden="true" />
     </button>
     <button

@@ -134,6 +134,11 @@ runtimeTest('navbar opens a fresh terminal and restores focus on Escape', async 
   await trigger.press('Enter');
   await expect(input).toBeFocused();
   await expect(dialog).not.toContainText('available commands:');
+  await input.press('Control+k');
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await expect(page.getByRole('dialog', { name: 'Command palette' }).getByRole('combobox')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
 });
 
 runtimeTest('command palette contains focus and restores its trigger', async ({ page }) => {
