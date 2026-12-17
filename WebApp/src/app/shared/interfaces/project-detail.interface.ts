@@ -15,8 +15,6 @@ export interface Feature {
   icon: string;
 }
 
-export type ProjectCaseStyle = 'ledger' | 'split' | 'compact';
-
 export interface CasePanelConfig {
   eyebrow?: string;
   title?: string;
@@ -38,10 +36,6 @@ export interface ContentSection {
 }
 
 export interface ProjectDetailConfig {
-  // Visual/Branding
-  headerIcon: string;
-  primaryColor: string;
-  styleVariant?: ProjectCaseStyle;
   casePanel?: CasePanelConfig;
   sidebar?: SidebarPanelConfig;
 
@@ -49,7 +43,6 @@ export interface ProjectDetailConfig {
   backRoute: string;
   backLabel: string;
   companyKey: string;
-  hoverColor: string;
 
   // Content
   title: string;
@@ -68,5 +61,4 @@ export interface ProjectDetailConfig {
   showQuickStats: boolean;
   showTechnicalHighlights: boolean;
   showImpactSection: boolean;
-  gridColumns?: 'single' | 'double';
 }

@@ -1,14 +1,10 @@
 import { ProjectDetailConfig } from '../interfaces/project-detail.interface';
 
-// Sample project configurations demonstrating the templating approach
 export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   'accident-health': {
-    headerIcon: 'heroDocumentText',
-    primaryColor: 'cyan',
     backRoute: '/experience/nri-na',
     backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
-    hoverColor: 'cyan',
     title: 'Accident & Health',
     description:
       'A new agent-facing quote interface that aims to reuse Underwriting Workbench backend ingestion and extraction to pre-populate quotes for insurance agents.',
@@ -37,18 +33,12 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: false,
     showImpactSection: false,
-    gridColumns: 'single',
   },
   'renaissance-learning': {
-    // Visual/Branding
-    headerIcon: 'heroBookOpen',
-    primaryColor: 'blue',
-
     // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-    hoverColor: 'blue',
 
     // Content
     title: 'Renaissance Learning Platform',
@@ -113,14 +103,9 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'quick-launch': {
-    // Visual/Branding
-    headerIcon: 'heroRocketLaunch',
-    primaryColor: 'orange',
-    styleVariant: 'compact',
     casePanel: {
       eyebrow: 'Desktop Stack',
       title: 'Desktop entry and lookup performance.',
@@ -137,7 +122,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     backRoute: '/experience/west',
     backLabel: 'Back to West Experience',
     companyKey: 'west',
-    hoverColor: 'red',
 
     // Content
     title: 'OnContact Quick Launch',
@@ -223,13 +207,9 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'it-portal': {
-    // Visual/Branding
-    headerIcon: 'heroCheck',
-    primaryColor: 'blue',
     casePanel: {
       eyebrow: 'IT Portal Evidence',
       title: 'Consolidated tools, single workflow.',
@@ -246,7 +226,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     backRoute: '/experience/west',
     backLabel: 'Back to West Experience',
     companyKey: 'west',
-    hoverColor: 'red',
 
     // Content
     title: 'West IT Portal',
@@ -300,13 +279,9 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'database-tool': {
-    // Visual/Branding
-    headerIcon: 'heroCircleStack',
-    primaryColor: 'green',
     casePanel: {
       eyebrow: 'Infrastructure Evidence',
       title: 'Real-time systems and search telemetry.',
@@ -323,7 +298,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     backRoute: '/experience/west',
     backLabel: 'Back to West Experience',
     companyKey: 'west',
-    hoverColor: 'red',
 
     // Content
     title: 'Database and SSIS Job Search',
@@ -387,19 +361,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'stat-tracker': {
-    // Visual/Branding
-    headerIcon: 'heroGlobeAlt',
-    primaryColor: 'yellow',
-
     // Navigation
     backRoute: '/experience/bestbuy',
     backLabel: 'Back to Best Buy Experience',
     companyKey: 'bestbuy',
-    hoverColor: 'blue',
 
     // Content
     title: 'Geek Squad Stat Tracker',
@@ -483,20 +451,14 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   // Core BTS Projects
   'kroger-solutions': {
-    // Visual/Branding
-    headerIcon: 'heroShoppingBag',
-    primaryColor: 'green',
-
     // Navigation
     backRoute: '/experience/corebts',
     backLabel: 'Back to Core BTS Experience',
     companyKey: 'corebts',
-    hoverColor: 'green',
 
     // Content
     title: 'Kroger',
@@ -579,19 +541,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'doitbest-platform': {
-    // Visual/Branding
-    headerIcon: 'heroCog6Tooth',
-    primaryColor: 'blue',
-
     // Navigation
     backRoute: '/experience/corebts',
     backLabel: 'Back to Core BTS Experience',
     companyKey: 'corebts',
-    hoverColor: 'blue',
 
     // Content
     title: 'Do It Best',
@@ -677,21 +633,14 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   // NRI-NA Projects
   'ai-resource-staffing': {
-    // Visual/Branding
-    headerIcon: 'heroBeaker',
-    primaryColor: 'blue',
-    styleVariant: 'ledger',
-
     // Navigation
     backRoute: '/experience/nri-na',
     backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
-    hoverColor: 'blue',
 
     // Content
     title: 'AI Resource Staffing Tool',
@@ -764,20 +713,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'mulesoft-migrator': {
-    // Visual/Branding
-    headerIcon: 'heroArrowPathRoundedSquare',
-    primaryColor: 'emerald',
-    styleVariant: 'ledger',
-
     // Navigation
     backRoute: '/experience/nri-na',
     backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
-    hoverColor: 'blue',
 
     // Content
     title: 'SECURA MuleSoft Migration to .NET',
@@ -878,20 +820,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'single',
   },
 
   'underwriting-workbench': {
-    // Visual/Branding
-    headerIcon: 'heroDocumentText',
-    primaryColor: 'cyan',
-    styleVariant: 'ledger',
-
     // Navigation
     backRoute: '/experience/nri-na',
     backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
-    hoverColor: 'blue',
 
     // Content
     title: 'Underwriting Workbench',
@@ -982,20 +917,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'single',
   },
 
   'farmlink-modernization': {
-    // Visual/Branding
-    headerIcon: 'heroArrowPathRoundedSquare',
-    primaryColor: 'blue',
-    styleVariant: 'ledger',
-
     // Navigation
     backRoute: '/experience/nri-na',
     backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
-    hoverColor: 'blue',
 
     // Content
     title: 'FarmLink Modernization',
@@ -1088,19 +1016,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'single',
   },
 
   'tax-document-analysis': {
-    // Visual/Branding
-    headerIcon: 'heroDocumentText',
-    primaryColor: 'purple',
-
     // Navigation
     backRoute: '/experience/nri-na',
     backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
-    hoverColor: 'blue',
 
     // Content
     title: 'Tax Document Analysis System',
@@ -1172,19 +1094,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: false,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'single',
   },
 
   cleartrend: {
-    // Visual/Branding
-    headerIcon: 'heroChartBar',
-    primaryColor: 'teal',
-
     // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-    hoverColor: 'blue',
 
     // Content
     title: 'ClearTrend Healthcare Analytics',
@@ -1266,19 +1182,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'express-scripts': {
-    // Visual/Branding
-    headerIcon: 'heroHeart',
-    primaryColor: 'red',
-
     // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-    hoverColor: 'blue',
 
     // Content
     title: 'Express Scripts Pharmacy Platform',
@@ -1350,20 +1260,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: false,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'jj-keller': {
-    // Visual/Branding
-    headerIcon: 'heroArchiveBox',
-    primaryColor: 'green',
-    styleVariant: 'compact',
-
     // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-    hoverColor: 'blue',
 
     // Content
     title: 'J.J. Keller Compliance Platform',
@@ -1430,20 +1333,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'mile-of-music': {
-    // Visual/Branding
-    headerIcon: 'heroSpeakerWave',
-    primaryColor: 'purple',
-    styleVariant: 'compact',
-
     // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-    hoverColor: 'blue',
 
     // Content
     title: 'Mile of Music Festival',
@@ -1514,19 +1410,13 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 
   'network-health': {
-    // Visual/Branding
-    headerIcon: 'heroHeart',
-    primaryColor: 'emerald',
-
     // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-    hoverColor: 'blue',
 
     // Content
     title: 'Network Health Plan',
@@ -1621,7 +1511,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showQuickStats: true,
     showTechnicalHighlights: true,
     showImpactSection: true,
-    gridColumns: 'double',
   },
 };
 

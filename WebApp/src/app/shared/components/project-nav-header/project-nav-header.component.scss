@@ -1,3 +1,29 @@
+:host {
+  display: block;
+  width: min(90%, 860px);
+  margin-inline: auto;
+  color: var(--color-muted);
+}
+
+nav a {
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  outline-offset: -2px;
+
+  &:hover,
+  &[aria-current] {
+    color: var(--color-link);
+    background: var(--color-surface);
+  }
+
+  &[aria-current] {
+    border-color: currentColor;
+    font-weight: 600;
+  }
+}
+
 .project-nav-header__quick-nav-scroll {
   scrollbar-width: thin;
   scroll-padding-inline: 0.25rem;

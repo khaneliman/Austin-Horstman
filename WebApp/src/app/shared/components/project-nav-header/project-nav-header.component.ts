@@ -9,18 +9,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { heroChevronLeft, heroChevronRight } from '@ng-icons/heroicons/outline';
-import { filter, map } from 'rxjs/operators';
 import { ProjectNavigationService } from '../../services/project-navigation.service';
-
-export interface ProjectNavItem {
-  name: string;
-  route: string;
-  isActive?: boolean;
-}
 
 @Component({
   selector: 'app-project-nav-header',
@@ -31,10 +23,9 @@ export interface ProjectNavItem {
   styleUrl: './project-nav-header.component.scss',
 })
 export class ProjectNavHeaderComponent {
-  backRoute = input<string>('/projects/professional');
-  backLabel = input<string>('Back to Professional Projects');
-  hoverColor = input<string>('blue'); // blue, green, red, purple
-  companyKey = input<string>('');
+  readonly backRoute = input.required<string>();
+  readonly backLabel = input.required<string>();
+  readonly companyKey = input.required<string>();
 
   private readonly router = inject(Router);
   private readonly navService = inject(ProjectNavigationService);
@@ -123,47 +114,8 @@ export class ProjectNavHeaderComponent {
     this.edgeScrollTime = 0;
   }
 
-  private readonly currentUrl = toSignal(
-    this.router.events.pipe(
-      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map((event) => event.urlAfterRedirects)
-    ),
-    { initialValue: this.router.url }
-  );
-
-  readonly projects = computed<ProjectNavItem[]>(() => {
-    const companyKey = this.companyKey();
-    return companyKey ? this.navService.getNavigationItems(companyKey, this.currentUrl()) : [];
+  protected readonly projects = computed(() => {
+    const url = this.router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? this.router.url;
+    return this.navService.getNavigationItems(this.companyKey(), url);
   });
-
-  // Literal class maps so Tailwind v4 JIT can detect every variant.
-  // Dynamic string concatenation (e.g. `'bg-' + color + '-100'`) is invisible to the scanner.
-  private static readonly ACTIVE_TAB_CLASSES: Record<string, string> = {
-    blue: 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 focus:ring-blue-500',
-    green: 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 focus:ring-green-500',
-    red: 'bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 focus:ring-red-500',
-  };
-
-  private static readonly BACK_LINK_HOVER_CLASSES: Record<string, string> = {
-    blue: 'hover:text-blue-600 dark:hover:text-blue-400',
-    green: 'hover:text-green-600 dark:hover:text-green-400',
-    red: 'hover:text-red-600 dark:hover:text-red-400',
-  };
-
-  get activeTabClasses(): string {
-    const palette =
-      ProjectNavHeaderComponent.ACTIVE_TAB_CLASSES[this.hoverColor()] ??
-      ProjectNavHeaderComponent.ACTIVE_TAB_CLASSES['blue'];
-    return `border-b-2 border-current px-3 py-3 ${palette} rounded-t-md text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2`;
-  }
-
-  readonly inactiveTabClasses =
-    'border-b-2 border-transparent px-3 py-3 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-slate-800 rounded-t-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400';
-
-  get backLinkClasses(): string {
-    const palette =
-      ProjectNavHeaderComponent.BACK_LINK_HOVER_CLASSES[this.hoverColor()] ??
-      ProjectNavHeaderComponent.BACK_LINK_HOVER_CLASSES['blue'];
-    return `-my-2 inline-flex items-center gap-2 rounded-sm py-2 text-sm font-medium text-slate-600 dark:text-slate-300 ${palette} transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400`;
-  }
 }
