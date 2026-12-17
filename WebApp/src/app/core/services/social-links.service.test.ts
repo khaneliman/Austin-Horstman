@@ -7,7 +7,7 @@ describe('SocialLinksService', () => {
     expect(service).toBeDefined();
   });
 
-  it('should return social links signal', () => {
+  it('should return social links', () => {
     const service = new SocialLinksService();
     const links = service.getSocialLinks();
 

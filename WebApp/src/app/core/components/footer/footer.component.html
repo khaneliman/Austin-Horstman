@@ -1,58 +1,16 @@
-<!-- Modern Footer -->
-<footer class="border-t border-stone-200 bg-[var(--color-surface)] dark:border-slate-800 dark:bg-slate-950">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Main footer content -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-8">
-      <!-- Left side - Message -->
-      <div class="text-center lg:text-left">
-        <h3 class="text-2xl font-semibold text-teal-800 dark:text-teal-200 mb-2">Thank you for supporting me!</h3>
-        <p class="text-slate-600 dark:text-slate-300 text-lg">Let's get in touch on any of these platforms.</p>
-      </div>
-
-      <!-- Right side - Social links -->
-      <div class="flex justify-center lg:justify-end">
-        <app-social-links location="footer"></app-social-links>
-      </div>
-    </div>
-
-    <!-- Divider -->
-    <div class="border-t border-stone-200 dark:border-slate-800 pt-8">
-      <!-- Bottom footer content -->
-      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-        <!-- Copyright -->
-        <div class="text-slate-600 dark:text-slate-300">
-          &copy; {{ currentYear }}
-          <a
-            routerLink="/home"
-            class="text-teal-800 hover:text-teal-950 dark:text-teal-200 dark:hover:text-teal-100 font-medium transition-colors duration-200"
-          >
-            Austin Horstman
-          </a>
-          . All rights reserved.
-        </div>
-
-        <!-- Footer navigation -->
-        <nav class="flex space-x-6" aria-label="Footer">
-          <a
-            routerLink="/personal/about"
-            class="text-slate-600 hover:text-teal-800 dark:text-slate-300 dark:hover:text-teal-200 transition-colors duration-200"
-          >
-            About Me
-          </a>
-          <a
-            routerLink="/personal/contact"
-            class="text-slate-600 hover:text-teal-800 dark:text-slate-300 dark:hover:text-teal-200 transition-colors duration-200"
-          >
-            Contact Me
-          </a>
-          <a
-            routerLink="/personal/resume"
-            class="text-slate-600 hover:text-teal-800 dark:text-slate-300 dark:hover:text-teal-200 transition-colors duration-200"
-          >
-            Resume
-          </a>
-        </nav>
-      </div>
-    </div>
+<footer class="border-t border-(--color-border) text-sm text-(--color-muted)">
+  <div class="page-width flex flex-wrap items-center justify-center gap-x-6 gap-y-4 py-6 md:justify-between">
+    <p>
+      &copy; {{ currentYear }} <a routerLink="/home" class="text-link">{{ name }}</a>
+    </p>
+    <nav class="flex flex-wrap justify-center gap-5" aria-label="Footer">
+      <a routerLink="/personal/about" class="hover:underline">About me</a>
+      <a routerLink="/personal/contact" class="hover:underline">Contact</a>
+      <a routerLink="/personal/resume" class="hover:underline">Résumé</a>
+      <button type="button" class="cursor-pointer hover:underline" (click)="shortcuts.open()">
+        Keyboard shortcuts
+      </button>
+    </nav>
+    <app-social-links location="footer" />
   </div>
 </footer>

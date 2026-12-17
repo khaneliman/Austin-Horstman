@@ -21,9 +21,9 @@ import { SocialLinksService } from '../../services/social-links.service';
   ],
 })
 export class SocialLinksComponent {
-  readonly location = input<string>();
-
-  private socialLinksService = inject(SocialLinksService);
-  protected socialLinks = this.socialLinksService.socialLinks$;
-  protected navSocialLinks = computed(() => this.socialLinksService.getNavSocialLinks());
+  readonly location = input.required<'nav' | 'footer'>();
+  private readonly service = inject(SocialLinksService);
+  protected readonly links = computed(() =>
+    this.location() === 'nav' ? this.service.getNavSocialLinks() : this.service.getSocialLinks()
+  );
 }
