@@ -8,14 +8,12 @@ export const TECHNOLOGY_ROUTES: Routes = [
     title: 'Technology | Austin Horstman',
     data: { description: 'Technologies used by Austin Horstman.' },
     component: TechnologyComponent,
-    children: [
-      {
-        path: 'csharp',
-        title: 'C# | Austin Horstman',
-        data: { description: 'Austin Horstman’s C# development experience.' },
-        component: CsharpComponent,
-      },
-    ],
+  },
+  {
+    path: 'csharp',
+    title: 'C# | Austin Horstman',
+    data: { description: 'Austin Horstman’s C# development experience.' },
+    component: CsharpComponent,
   },
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

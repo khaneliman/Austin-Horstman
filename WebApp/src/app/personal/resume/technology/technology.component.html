@@ -1,119 +1,57 @@
-<!-- Technology Skills Overview -->
-<div class="min-h-screen bg-[var(--color-paper)] dark:bg-slate-950">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <div class="flex items-center justify-center mb-6">
-        <div
-          class="w-14 h-14 bg-teal-300/15 rounded-xl flex items-center justify-center border border-teal-300/40 shadow-sm"
-        >
-          <ng-icon name="heroCog6Tooth" size="1.5rem" color="rgb(94 234 212)"></ng-icon>
-        </div>
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold text-slate-950 dark:text-white mb-4">Technology Skills</h1>
-      <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-        Core technologies, frameworks, and tools used across professional and personal projects
-      </p>
-      <div class="w-24 h-1 bg-gradient-to-r from-teal-400 to-amber-300 rounded-full mx-auto mt-4"></div>
-    </div>
-
-    <!-- Frontend Technologies -->
-    <div class="mb-12">
-      <h2 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 flex items-center">
-        <ng-icon name="heroGlobeAlt" size="1.25rem" class="text-teal-700 dark:text-teal-200 mr-3"></ng-icon>
-        Frontend Technologies
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @for (tech of frontendTechnologies; track $index; let i = $index) {
-          <app-enhanced-feature-card
-            [feature]="tech"
-            variant="highlighted"
-            size="md"
-            iconPosition="left"
-            [colorTheme]="i === 0 ? 'teal' : i === 1 ? 'sky' : 'emerald'"
-            [hover]="true"
-          >
-          </app-enhanced-feature-card>
-        }
-      </div>
-    </div>
-
-    <!-- Backend Technologies -->
-    <div class="mb-12">
-      <h2 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 flex items-center">
-        <ng-icon name="heroCog6Tooth" size="1.25rem" class="text-teal-700 dark:text-teal-200 mr-3"></ng-icon>
-        Backend &amp; Database
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @for (tech of backendTechnologies; track $index; let i = $index) {
-          <app-enhanced-feature-card
-            [feature]="tech"
-            variant="highlighted"
-            size="md"
-            iconPosition="left"
-            [colorTheme]="i === 0 ? 'teal' : i === 1 ? 'sky' : 'amber'"
-            [hover]="true"
-          >
-          </app-enhanced-feature-card>
-        }
-      </div>
-    </div>
-
-    <!-- DevOps & Tools -->
-    <div class="mb-12">
-      <h2 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 flex items-center">
-        <ng-icon name="heroCommandLine" size="1.25rem" class="text-teal-700 dark:text-teal-200 mr-3"></ng-icon>
-        DevOps &amp; Development Tools
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
-          class="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl p-4 text-center shadow-sm"
-        >
-          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Docker</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Containerization</p>
-        </div>
-        <div
-          class="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl p-4 text-center shadow-sm"
-        >
-          <h3 class="font-bold text-slate-900 dark:text-white mb-2">GitHub Actions</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-400">CI/CD Pipelines</p>
-        </div>
-        <div
-          class="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl p-4 text-center shadow-sm"
-        >
-          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Git</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Version Control</p>
-        </div>
-        <div
-          class="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-xl p-4 text-center shadow-sm"
-        >
-          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Azure</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Cloud Platform</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Emerging Technologies -->
-    <div>
-      <h2 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 flex items-center">
-        <ng-icon name="heroLightBulb" size="1.25rem" class="text-teal-700 dark:text-teal-200 mr-3"></ng-icon>
-        Emerging Technologies &amp; Open Source
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        @for (tech of emergingTechnologies; track $index; let i = $index) {
-          <app-enhanced-feature-card
-            [feature]="tech"
-            variant="highlighted"
-            size="md"
-            iconPosition="left"
-            [colorTheme]="i === 0 ? 'teal' : 'amber'"
-            [hover]="true"
-          >
-          </app-enhanced-feature-card>
-        }
-      </div>
-    </div>
+<header class="page-banner studio">
+  <div class="page-width">
+    <div class="path">~/personal/resume/technology</div>
+    <h1>Technology Skills</h1>
+    <p>I build enterprise applications with Angular and .NET and maintain open-source tools in the Nix ecosystem.</p>
   </div>
-</div>
+</header>
 
-<router-outlet></router-outlet>
+<div class="page-width page-content space-y-9">
+  <div class="grid gap-9 md:grid-cols-2">
+    <section class="space-y-4">
+      <h2 class="section-title">Frontend</h2>
+      <p>
+        <strong>Angular</strong> is my main framework for building single-page applications, organizing components and
+        managing state.
+      </p>
+      <p>I use <strong>TypeScript</strong> to define the data that moves between components and APIs.</p>
+      <p>
+        I build responsive layouts with semantic <strong>HTML</strong>, <strong>CSS Grid</strong> and
+        <strong>Flexbox</strong>.
+      </p>
+    </section>
+    <section class="space-y-4">
+      <h2 class="section-title">Backend and databases</h2>
+      <p>I build web APIs and enterprise applications with <strong>C#</strong> and <strong>.NET</strong>.</p>
+      <p>In <strong>SQL Server</strong>, I design databases, write stored procedures and tune complex queries.</p>
+      <p>I’ve also worked on <strong>Java</strong> applications with <strong>Spring</strong> for consulting clients.</p>
+      <a class="text-link" routerLink="csharp">View C# projects</a>
+    </section>
+  </div>
+
+  <section class="space-y-4">
+    <h2 class="section-title">Development and deployment</h2>
+    <ul class="tech-tags">
+      <li>Docker · Containers</li>
+      <li>GitHub Actions · CI/CD</li>
+      <li>Git · Version control</li>
+      <li>Azure · Cloud hosting</li>
+    </ul>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="section-title">Open source and systems programming</h2>
+    <p class="max-w-prose">
+      I work on reproducible builds, declarative environments and plugin modules in the <strong>Nix</strong> ecosystem.
+      I’m also building my <strong>Rust</strong> and <strong>C++</strong> skills through performance-sensitive
+      applications and open-source projects.
+    </p>
+    <p class="text-(--color-muted)">My merged pull requests on GitHub as of {{ asOf }}:</p>
+    <ul class="tech-tags">
+      @for (metric of contributions; track metric.repo) {
+        <li>{{ metric.repo }}: {{ metric.mergedPrs }}</li>
+      }
+    </ul>
+  </section>
+  <a class="text-link" routerLink="/personal/resume">See full résumé</a>
+</div>
