@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Austin Horstman | Software Engineer &amp; Gamer</title>
+    <style>
+      @font-face {
+        font-family: Jersey;
+        src: url(jersey-10.woff2);
+      }
+      @font-face {
+        font-family: Space;
+        src: url(space-grotesk-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: Space;
+        src: url(space-grotesk-latin-600-normal.woff2);
+        font-weight: 600;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #090e22;
+        --panel: #131c37;
+        --type: #fff9ec;
+        --gold: #ffcc65;
+        --muted: #bdc8e5;
+        --rule: #354260;
+        --pixel: Jersey, monospace;
+        color-scheme: dark;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--type);
+        font:
+          16px/1.5 Space,
+          sans-serif;
+      }
+      button,
+      a {
+        cursor: pointer;
+        font: inherit;
+        text-decoration: none;
+        color: inherit;
+        touch-action: manipulation;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:hover,
+      a:hover {
+        color: var(--gold);
+      }
+      :focus-visible {
+        outline: 3px solid #7ffaff;
+        outline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      svg {
+        display: block;
+        flex: none;
+        width: 1.25em;
+        height: 1.25em;
+        fill: currentColor;
+      }
+      .wrap {
+        width: min(85%, 1260px);
+        margin: auto;
+      }
+      header {
+        background: #090e21;
+        border-bottom: 1px solid #303751;
+        position: relative;
+        z-index: 3;
+      }
+      .bar,
+      .brand,
+      nav,
+      .actions,
+      .btn,
+      .hud,
+      .section-title,
+      .section-title h2,
+      footer,
+      .more {
+        display: flex;
+        align-items: center;
+      }
+      .bar,
+      footer,
+      .section-title {
+        justify-content: space-between;
+      }
+      .bar {
+        height: 76px;
+        font-weight: 600;
+        gap: 20px;
+      }
+      .brand {
+        gap: 12px;
+        font: 32px/1 var(--pixel);
+      }
+      .brand svg {
+        width: 44px;
+        height: 36px;
+      }
+      nav {
+        gap: clamp(20px, 3vw, 52px);
+        height: 100%;
+      }
+      nav a,
+      nav button {
+        position: relative;
+        display: grid;
+        align-items: center;
+        height: 100%;
+        color: #dce1f3;
+      }
+      nav [aria-current] {
+        color: var(--gold);
+      }
+      nav [aria-current]:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gold);
+      }
+      .actions {
+        gap: 24px;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        height: 42px;
+        width: 42px;
+        font-size: 19px;
+      }
+      #sound[aria-pressed='true'] .mute,
+      #sound[aria-pressed='false'] .wave,
+      #menu {
+        display: none;
+      }
+      .contact {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #69789c;
+        padding: 8px 17px;
+        border-radius: 5px;
+      }
+      .contact:hover {
+        border-color: var(--gold);
+      }
+      .hero {
+        isolation: isolate;
+        position: relative;
+        background: #040927;
+        display: grid;
+        border-bottom: 2px solid #30395a;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      .scene > img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+      .scene > img:last-of-type {
+        opacity: 0;
+        transition: opacity 0.8s;
+      }
+      .night > img:last-of-type {
+        opacity: 1;
+      }
+      .intro {
+        padding: clamp(48px, 5.3vw, 95px) 0 clamp(54px, 6vw, 105px);
+        pointer-events: none;
+      }
+      .intro > * {
+        width: fit-content;
+        pointer-events: auto;
+      }
+      .hearts {
+        display: flex;
+        gap: 7px;
+      }
+      .hearts svg {
+        width: clamp(20px, 1.85vw, 31px);
+        height: auto;
+        aspect-ratio: 12/10;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: clamp(84px, 9.6vw, 164px)/0.765 var(--pixel);
+        margin: 0.125em 0 0.165em -0.015em;
+        text-shadow:
+          0 0.04em #9387b8,
+          0 0.075em #29224a,
+          0.035em 0.075em #10112f;
+      }
+      .role {
+        font-size: clamp(20px, 2vw, 34px);
+        letter-spacing: -0.03em;
+        font-weight: 600;
+        color: #edeffd;
+      }
+      .role span {
+        color: var(--gold);
+      }
+      .intro .actions {
+        margin-top: clamp(24px, 2.4vw, 42px);
+        gap: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        gap: 12px;
+        background: #131b38;
+        border: 2px solid #8290b8;
+        box-shadow: 0 4px #07091c;
+        border-radius: 5px;
+        padding: 0 23px;
+        height: 52px;
+        font-weight: 600;
+        font-size: 17px;
+      }
+      .btn:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+      }
+      .btn:active {
+        transform: translateY(3px);
+        box-shadow: none;
+      }
+      .gold {
+        background: var(--gold);
+        box-shadow:
+          0 4px #ad632e,
+          inset 0 2px #ffe9a6;
+        border-color: var(--gold);
+        color: #161127;
+      }
+      .gold:hover {
+        color: #161127;
+        background: #ffe097;
+      }
+      .gold svg {
+        width: 16px;
+      }
+      .star {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        transform: translate(-50%, -50%);
+        display: grid;
+        place-items: center;
+      }
+      .star svg {
+        filter: drop-shadow(0 0 6px #ffb836);
+        width: clamp(20px, 1.8vw, 34px);
+        height: auto;
+        aspect-ratio: 1;
+        animation: glint 3s ease-in-out 2;
+      }
+      .star:hover svg,
+      .star:focus-visible svg {
+        scale: 1.35;
+      }
+      .star:nth-of-type(1) {
+        left: 45%;
+        top: 36%;
+      }
+      .star:nth-of-type(2) {
+        left: 85%;
+        top: 18%;
+      }
+      .star:nth-of-type(3) {
+        left: 62%;
+        top: 76%;
+      }
+      @keyframes glint {
+        50% {
+          transform: translateY(-5px);
+          filter: drop-shadow(0 0 9px gold) brightness(1.25);
+        }
+      }
+      .hud {
+        position: absolute;
+        bottom: 5%;
+        right: 4%;
+        gap: 9px;
+        font: 23px/1 var(--pixel);
+        padding: 8px 14px;
+        border-radius: 5px;
+        background: #070924df;
+        border: 1px solid #8188a7;
+      }
+      .hud svg {
+        width: 20px;
+        height: 20px;
+      }
+      #projects {
+        padding: clamp(34px, 3.3vw, 58px) 0 64px;
+      }
+      .section-title {
+        gap: 15px;
+        margin-bottom: 24px;
+      }
+      h2 {
+        font: clamp(38px, 3.35vw, 56px)/1 var(--pixel);
+      }
+      .section-title h2 {
+        gap: 16px;
+      }
+      .section-title h2 svg {
+        width: 1em;
+        height: 1em;
+      }
+      .more {
+        gap: 10px;
+        color: var(--gold);
+        font-weight: 600;
+        min-height: 42px;
+      }
+      .more:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      .more svg {
+        width: 16px;
+      }
+      .more[aria-expanded='true'] svg {
+        transform: rotate(90deg);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 32px);
+      }
+      .card {
+        background: var(--panel);
+        border: 2px solid var(--rule);
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.18s,
+          border-color 0.18s;
+      }
+      .card:hover,
+      .card:focus-visible {
+        transform: translateY(-5px);
+        border-color: var(--gold);
+      }
+      .art {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2.35;
+        background-image: url(worlds.webp);
+        background-size: auto 304%;
+        background-position: 50% 0.3%;
+        border-bottom: 1px solid var(--rule);
+      }
+      .ice {
+        background-position: 50% 50%;
+      }
+      .book {
+        background-position: 50% 99.7%;
+      }
+      .summary {
+        display: grid;
+        gap: 7px;
+        padding: 20px 22px 24px;
+      }
+      .summary strong {
+        font: clamp(28px, 2.35vw, 40px)/1 var(--pixel);
+      }
+      .summary small,
+      footer,
+      .panel p {
+        color: var(--muted);
+      }
+      .summary small {
+        font-size: 15px;
+      }
+      #library {
+        margin-top: 24px;
+      }
+      #library a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--rule);
+        gap: 15px;
+      }
+      #library small {
+        display: block;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 26px 0;
+        gap: 12px;
+        font-size: 14px;
+      }
+      footer a {
+        color: var(--type);
+      }
+      dialog {
+        width: min(92%, 570px);
+        padding: 0;
+        max-height: 90%;
+        background: var(--panel);
+        color: var(--type);
+        border: 2px solid #63749c;
+        border-radius: 10px;
+        box-shadow: 0 20px 80px #020514aa;
+      }
+      dialog::backdrop {
+        background: #03071acd;
+        backdrop-filter: blur(5px);
+      }
+      .close {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        background: var(--ink);
+        border: 1px solid #63749c;
+        border-radius: 5px;
+      }
+      .panel {
+        padding: 34px;
+        display: grid;
+        gap: 20px;
+      }
+      .panel h2 {
+        margin-right: 28px;
+      }
+      .panel p {
+        line-height: 1.65;
+      }
+      .panel a {
+        justify-self: start;
+      }
+      .panel strong {
+        color: var(--type);
+        font-weight: 600;
+      }
+      .panel .actions {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      @media (min-width: 1800px) {
+        .hero {
+          min-height: 36vw;
+          align-items: center;
+        }
+        .wrap {
+          width: 80%;
+          max-width: 1600px;
+        }
+      }
+      @media (max-width: 1050px) {
+        .wrap {
+          width: 90%;
+        }
+        .bar {
+          height: 68px;
+          font-size: 15px;
+        }
+        .brand {
+          font-size: 28px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 37px;
+        }
+        .actions {
+          gap: 12px;
+        }
+        .btn {
+          font-size: 15px;
+          height: 46px;
+          padding: 0 17px;
+        }
+        .intro {
+          padding-block: 4.8vw 5.8vw;
+        }
+        .summary {
+          padding: 16px;
+        }
+        .summary small {
+          font-size: 14px;
+        }
+        .art {
+          aspect-ratio: 2;
+        }
+      }
+      @media (max-width: 850px) {
+        .bar {
+          gap: 10px;
+          height: 62px;
+        }
+        .contact {
+          padding: 6px 11px;
+        }
+        .bar .actions {
+          gap: 4px;
+        }
+        nav {
+          gap: 17px;
+        }
+        .intro {
+          padding-block: 32px 40px;
+        }
+        h1 {
+          font-size: 10.6vw;
+        }
+        .intro .actions {
+          gap: 10px;
+          margin-top: 20px;
+        }
+        .btn {
+          font-size: 14px;
+          gap: 8px;
+          padding: 0 14px;
+          height: 43px;
+        }
+        .role {
+          font-size: 19px;
+        }
+        .hearts svg {
+          width: 18px;
+        }
+        .summary {
+          padding: 14px;
+        }
+        .summary strong {
+          font-size: 25px;
+        }
+        .summary small {
+          font-size: 13px;
+        }
+        .section-title {
+          margin-bottom: 17px;
+        }
+        .star:nth-of-type(1) {
+          top: 25%;
+          left: 47%;
+        }
+      }
+      @media (max-width: 700px) {
+        #menu {
+          display: grid;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          height: auto;
+          padding: 12px 5%;
+          background: var(--ink);
+          border-bottom: 1px solid var(--rule);
+        }
+        nav.open {
+          display: grid;
+          gap: 0;
+        }
+        nav a,
+        nav button {
+          text-align: left;
+          min-height: 46px;
+        }
+        nav [aria-current]:after {
+          display: none;
+        }
+        .bar {
+          font-size: 14px;
+        }
+        .brand {
+          font-size: 25px;
+          gap: 7px;
+        }
+        .brand svg {
+          width: 32px;
+        }
+        .bar .actions {
+          gap: 0;
+        }
+        .contact {
+          border: 0;
+          padding: 8px;
+        }
+        .contact svg {
+          display: none;
+        }
+        .scene {
+          position: relative;
+          height: 55vw;
+          margin-top: 14px;
+          overflow: hidden;
+        }
+        .scene > img {
+          width: 153%;
+          left: -53%;
+        }
+        .scene:after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(#040927, transparent 26%);
+          pointer-events: none;
+        }
+        .intro {
+          padding: 29px 0 0;
+          text-align: center;
+        }
+        .intro > * {
+          margin-inline: auto;
+        }
+        .hearts {
+          gap: 5px;
+        }
+        .hearts svg {
+          width: 17px;
+        }
+        h1 {
+          font-size: clamp(52px, 12.8vw, 75px);
+          line-height: 0.95;
+          margin: 0.16em auto 0.12em;
+        }
+        h1 br {
+          display: none;
+        }
+        .role {
+          font-size: 18px;
+        }
+        .intro .actions {
+          margin-top: 16px;
+        }
+        .star:nth-of-type(1) {
+          left: 17%;
+          top: 40%;
+        }
+        .star:nth-of-type(2) {
+          left: 75%;
+          top: 22%;
+        }
+        .star:nth-of-type(3) {
+          left: 42%;
+          top: 77%;
+        }
+        .hud {
+          right: 12px;
+          bottom: 10px;
+          padding: 6px 9px;
+          font-size: 20px;
+          gap: 6px;
+        }
+        .hud svg {
+          width: 16px;
+          height: 16px;
+        }
+        #projects {
+          padding: 26px 0 36px;
+        }
+        .section-title {
+          gap: 6px;
+        }
+        .section-title h2 {
+          gap: 9px;
+          font-size: clamp(26px, 7.3vw, 36px);
+        }
+        .more {
+          font-size: 14px;
+          gap: 6px;
+        }
+        .more svg {
+          width: 12px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .summary {
+          padding: 18px;
+        }
+        .summary strong {
+          font-size: 30px;
+        }
+        .summary small {
+          font-size: 15px;
+        }
+        .art {
+          aspect-ratio: 2.55;
+        }
+        .panel {
+          padding: 24px;
+        }
+        .panel h2 {
+          font-size: 34px;
+        }
+        footer {
+          flex-wrap: wrap;
+          font-size: 12px;
+        }
+        footer .actions {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand {
+          font-size: 22px;
+        }
+        .contact {
+          padding: 5px;
+        }
+        .icon {
+          width: 36px;
+        }
+        h1 {
+          font-size: 14vw;
+        }
+        .more {
+          font-size: 12px;
+        }
+        .btn {
+          padding: 0 11px;
+        }
+        .section-title h2 {
+          font-size: 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="home">
+    <svg style="display: none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="heart" viewBox="0 0 12 10">
+        <path fill="#b32b53" d="M1 1h1V0h3v1h2V0h3v1h1v1h1v3h-1v1h-1v1H9v1H8v1H7v1H5V9H4V8H3V7H2V6H1V5H0V2h1z" />
+        <path fill="#fc4b61" d="M1 1h1V0h3v1h2V0h3v1h1v3h-1v1H9v1H8v1H7v1H5V7H4V6H3V5H2V4H1z" />
+        <path fill="#ffb3a9" d="M2 2h1V1h2v1H3v1H2z" />
+      </symbol>
+      <symbol id="gem" viewBox="0 0 16 16">
+        <path fill="#a0552d" d="M7 0h2v2h1v2h1v1h5v3h-2v2h-2v2h1v4h-3v-1H9v-1H7v1H6v1H3v-4h1v-2H2V8H0V5h5V4h1V2h1z" />
+        <path fill="#ffcc36" d="M7 1h2v2h1v2h1v1h4v1h-2v2h-2v3h1v3h-1v-1H9v-1H7v1H5v1H4v-3h1V9H3V7H1V6h4V5h1V3h1z" />
+        <path fill="#fff8b1" d="M7 1h2v3H8v2H7v1H4V6h1V5h1V3h1zM1 6h2v1H1zM5 9h1v2H5z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 16 16"><path d="M0 7h12L8 3l1.5-1.5L16 8l-6.5 6.5L8 13l4-4H0z" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.19c-3.21.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home">
+          <svg viewBox="0 0 22 16" aria-hidden="true">
+            <path
+              fill="#7770c4"
+              d="M2 3h1V2h5v1h6V2h5v1h1v2h1v4h1v5h-1v1h-4v-1h-1v-1h-1v-1H7v1H6v1H5v1H1v-1H0V9h1V5h1z"
+            />
+            <path
+              fill="#d9dcff"
+              d="M2 2h1V1h5v1h6V1h5v1h1v3h1v4h1v3h-1v1h-3v-1h-1v-1h-1v-1H6v1H5v1H4v1H1v-1H0V9h1V5h1z"
+            />
+            <path fill="#fff" d="M3 1h5v1H4v1H3zm11 0h5v1h-5z" />
+            <path fill="#25224c" d="M5 4h2v2h2v2H7v2H5V8H3V6h2zM10 8h2v1h-2z" />
+            <path fill="#fa5070" d="M16 4h2v2h-2z" />
+            <path fill="#7763d9" d="M14 6h2v2h-2z" />
+            <path fill="#1595b6" d="M16 8h2v2h-2z" />
+            <path fill="#f39321" d="M18 6h2v2h-2z" /></svg
+          >khaneliman</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a
+          ><button data-panel="about">About</button><button data-panel="resume">Résumé</button>
+        </nav>
+        <div class="actions">
+          <button id="sound" class="icon" aria-label="Sound effects" aria-pressed="false" title="Sound effects">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 9h4l6-5v16l-6-5H2z" />
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path class="mute" d="m16 9 6 6m0-6-6 6" />
+                <path class="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+              </g>
+            </svg>
+          </button>
+          <button class="contact" data-panel="contact">
+            <svg viewBox="0 0 20 16" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.7" d="M1 1h18v14H1zM1 2l9 7 9-7" /></svg
+            >Contact
+          </button>
+          <button class="icon" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h18v2H1zm0 5h18v2H1zm0 5h18v2H1z" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <div class="wrap intro">
+          <div class="hearts" aria-hidden="true">
+            <svg><use href="#heart" /></svg><svg><use href="#heart" /></svg><svg><use href="#heart" /></svg>
+          </div>
+          <h1>Austin <br />Horstman</h1>
+          <p class="role">Software Engineer <span>&amp;</span> Gamer</p>
+          <div class="actions">
+            <a class="btn gold" href="#projects"
+              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 0h2v1h2v2h3v2h3v2h3v2h-3v2H9v2H6v2H4v1H2z" /></svg
+              >View projects</a
+            >
+            <a class="btn" href="https://github.com/khaneliman"
+              ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
+            >
+          </div>
+        </div>
+        <div class="scene">
+          <img src="sunset.webp" alt="An adventurer coding by a campfire overlooking a castle in the mountains." />
+          <img src="night.webp" alt="" />
+          <button class="star" aria-label="Collect mountain star">
+            <svg aria-hidden="true"><use href="#gem" /></svg>
+          </button>
+          <button class="star" aria-label="Collect sky star">
+            <svg aria-hidden="true"><use href="#gem" /></svg>
+          </button>
+          <button class="star" aria-label="Collect river star">
+            <svg aria-hidden="true"><use href="#gem" /></svg>
+          </button>
+          <button class="hud" title="Star hunt instructions" aria-label="0 / 3 stars collected. Star hunt instructions">
+            <svg aria-hidden="true"><use href="#gem" /></svg><span aria-live="polite">0 / 3</span>
+          </button>
+        </div>
+      </section>
+      <section id="projects" class="wrap" aria-labelledby="featured" tabindex="-1">
+        <div class="section-title">
+          <h2 id="featured">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#753538" d="M2 6h2V4h16v2h2v14H2z" />
+              <path fill="#c66330" d="M3 6h2V5h14v1h2v5H3zm0 8h18v5H3z" />
+              <path
+                fill="#ffcc55"
+                d="M3 6h1V4h16v2h1v4h-2V6h-2v4h-2V6H9v4H7V6H5v4H3zm-1 5h20v2H2zm1 3h2v4h14v-4h2v6H3z"
+              />
+              <path fill="#331c33" d="M9 10h6v6H9z" />
+              <path fill="#ffeb92" d="M10 11h4v4h-4z" />
+              <path fill="#713832" d="M11 12h2v2h-2z" /></svg
+            >Featured projects
+          </h2>
+          <button class="more" aria-expanded="false" aria-controls="library">
+            <span>See more</span><svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div class="grid">
+          <button class="card" data-panel="farm">
+            <span class="art"></span
+            ><span class="summary"
+              ><strong>FarmLink Modernization</strong
+              ><small>A Blazor front end for a 40-year-old rating system.</small></span
+            >
+          </button>
+          <button class="card" data-panel="nix">
+            <span class="art ice"></span
+            ><span class="summary"
+              ><strong>Khanelinix</strong><small>One Nix setup for Linux, macOS and WSL.</small></span
+            >
+          </button>
+          <button class="card" data-panel="desk">
+            <span class="art book"></span
+            ><span class="summary"
+              ><strong>Underwriting Workbench</strong
+              ><small>From email attachments to records underwriters can review.</small></span
+            >
+          </button>
+        </div>
+        <div id="library" hidden>
+          <a href="https://github.com/khaneliman/khanelivim"
+            ><span>Khanelivim<small>My Neovim setup, built with Nixvim</small></span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <a href="https://austinhorstman.dev/projects/professional/nri-na/tax-document-analysis"
+            ><span>Tax Document Analysis<small>Summarizing the impact of tax changes across jurisdictions</small></span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <a href="https://austinhorstman.dev/projects/professional/corebts/kroger"
+            ><span>Kroger<small>Modernizing a retail platform with Angular and NgRx</small></span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <a class="more" href="https://austinhorstman.dev/projects"
+            >Full project archive<svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Austin Horstman</span>
+      <div class="actions">
+        <a href="https://linkedin.com/in/austin-horstman-94963a76">LinkedIn</a
+        ><button data-panel="contact">Contact</button><a href="#home">Back to top</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="panel-title">
+      <button class="icon close" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path stroke="currentColor" stroke-width="2" d="m4 4 12 12M16 4 4 16" />
+        </svg>
+      </button>
+      <div id="detail"></div>
+    </dialog>
+    <template id="about"
+      ><div class="panel">
+        <h2>About me</h2>
+        <p>
+          I’m Austin, a solution architect in Fox Crossing, Wisconsin. I work with teams at NRI-NA to move older
+          software onto the web.
+        </p>
+        <p>
+          At home, I go by <strong>khaneliman</strong>. When I’m not gaming, I work on the Nix packages and Neovim
+          plugins I use every day.
+        </p>
+        <a class="btn gold" href="https://austinhorstman.dev/personal/about">More about me</a>
+      </div></template
+    >
+    <template id="resume"
+      ><div class="panel">
+        <h2>Résumé</h2>
+        <p>
+          <strong>Solution Architect, NRI-NA</strong><br />2017 to present, starting at Skyline Technologies and
+          continuing through Core BTS. I design .NET and Angular applications and help teams modernize their software.
+        </p>
+        <p><strong>Programmer, West Corporation</strong><br />2015 to 2017</p>
+        <p><strong>Advanced Repair Agent, Geek Squad</strong><br />2013 to 2015</p>
+        <a class="btn gold" href="https://austinhorstman.dev/personal/resume">Full résumé</a>
+      </div></template
+    >
+    <template id="contact"
+      ><div class="panel">
+        <h2>Get in touch</h2>
+        <p>
+          Want to talk about a project or compare Nix setups? Message me on LinkedIn about consulting or find my
+          open-source work on GitHub.
+        </p>
+        <div class="actions">
+          <a class="btn gold" href="https://linkedin.com/in/austin-horstman-94963a76">LinkedIn</a
+          ><a class="btn" href="https://github.com/khaneliman">GitHub</a>
+        </div>
+      </div></template
+    >
+    <template id="farm"
+      ><div class="art"></div>
+      <div class="panel">
+        <h2>FarmLink Modernization</h2>
+        <p>
+          Our team of six replaced the desktop front end of SECURA’s 40-year-old rating and quoting system with Blazor
+          and .NET in 90 days.
+        </p>
+        <p>
+          All <strong>1,369 automated tests</strong> passed without a single rating changing. The project won a 2026
+          Insurance Technology Impact Award.
+        </p>
+        <a class="btn gold" href="https://austinhorstman.dev/projects/professional/nri-na/farmlink-modernization"
+          >Read case study</a
+        >
+      </div></template
+    >
+    <template id="nix"
+      ><div class="art ice"></div>
+      <div class="panel">
+        <h2>Khanelinix</h2>
+        <p>
+          I keep my desktop, shell and development tools in one Nix configuration. I can rebuild my setup on NixOS,
+          macOS or Windows Subsystem for Linux without retracing a list of manual steps.
+        </p>
+        <p>Home Manager handles my user settings. Machine-specific modules cover the differences between systems.</p>
+        <a class="btn gold" href="https://github.com/khaneliman/khanelinix">View repository</a>
+      </div></template
+    >
+    <template id="desk"
+      ><div class="art book"></div>
+      <div class="panel">
+        <h2>Underwriting Workbench</h2>
+        <p>
+          Underwriters at SECURA had to copy information from emails and attachments into spreadsheets. My team built a
+          workbench that turns those files into structured records.
+        </p>
+        <p>
+          I worked on the interface and APIs. AI classifies the incoming files, and underwriters review and correct the
+          results.
+        </p>
+        <a class="btn gold" href="https://austinhorstman.dev/projects/professional/nri-na/underwriting-workbench"
+          >Read case study</a
+        >
+      </div></template
+    >
+    <template id="hunt"
+      ><div class="panel">
+        <h2>Star hunt</h2>
+        <p>
+          Collect the three gold stars in the landscape to see the northern lights. Click or tap a star, or use Tab and
+          Enter.
+        </p>
+        <p>Look above the mountain, high in the sky and down by the river.</p>
+      </div></template
+    >
+    <script>
+      const dialog = document.querySelector('dialog');
+      const nav = document.querySelector('nav');
+      const menu = document.querySelector('#menu');
+      const sound = document.querySelector('#sound');
+      const scene = document.querySelector('.scene');
+      const hud = document.querySelector('.hud');
+      const more = document.querySelector('button.more');
+      let audio;
+      function chime(...notes) {
+        if (sound.ariaPressed !== 'true') return;
+        notes.forEach((frequency, i) => {
+          const tone = audio.createOscillator(),
+            volume = audio.createGain();
+          const time = audio.currentTime + i * 0.085;
+          tone.type = 'square';
+          tone.frequency.value = frequency;
+          volume.gain.setValueAtTime(0.025, time);
+          volume.gain.exponentialRampToValueAtTime(0.0001, time + 0.16);
+          tone.connect(volume).connect(audio.destination);
+          tone.start(time);
+          tone.stop(time + 0.17);
+        });
+      }
+      sound.hidden = !window.AudioContext;
+      sound.onclick = () => {
+        audio ??= new AudioContext();
+        audio.resume();
+        sound.ariaPressed = sound.ariaPressed !== 'true';
+        chime(523, 784);
+      };
+      function setMenu(open) {
+        menu.ariaExpanded = open;
+        nav.classList.toggle('open', open);
+        if (open) nav.querySelector('a').focus();
+      }
+      menu.onclick = () => setMenu(!nav.classList.contains('open'));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target)) setMenu(false);
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!nav.contains(event.target) && event.target !== menu) setMenu(false);
+      });
+      function showPanel(id) {
+        if (nav.classList.contains('open')) menu.focus();
+        const detail = document.querySelector('#detail');
+        detail.replaceChildren(document.getElementById(id).content.cloneNode(true));
+        detail.querySelector('h2').id = 'panel-title';
+        dialog.showModal();
+        chime(392, 523);
+      }
+      document
+        .querySelectorAll('[data-panel]')
+        .forEach((button) => (button.onclick = () => showPanel(button.dataset.panel)));
+      dialog.querySelector('.close').onclick = () => dialog.close();
+      dialog.onclick = (event) => {
+        if (event.target === dialog) dialog.close();
+      };
+      more.onclick = () => {
+        const library = document.querySelector('#library');
+        library.hidden = !library.hidden;
+        more.ariaExpanded = !library.hidden;
+        more.querySelector('span').textContent = library.hidden ? 'See more' : 'See less';
+        if (!library.hidden) {
+          library.scrollIntoView({ block: 'nearest' });
+          if (more.matches(':focus-visible')) library.querySelector('a').focus({ preventScroll: true });
+        }
+        chime(523);
+      };
+      function updateNav() {
+        const current = location.hash === '#projects' ? '#projects' : '#home';
+        nav.querySelectorAll('a').forEach((link) => {
+          if (link.hash === current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('hashchange', updateNav);
+      updateNav();
+      const stars = scene.querySelectorAll('.star');
+      let collected = 0;
+      function switchSky() {
+        const night = scene.classList.toggle('night');
+        hud.querySelector('span').textContent = night ? 'Sunset' : 'Night';
+        hud.title = night ? 'Switch to sunset' : 'Switch to night';
+        hud.setAttribute('aria-label', hud.title);
+      }
+      for (const star of stars) {
+        star.onclick = () => {
+          const keyboard = star.matches(':focus-visible');
+          star.hidden = true;
+          collected++;
+          const progress = collected + ' / ' + stars.length;
+          hud.querySelector('span').textContent = progress;
+          hud.setAttribute('aria-label', progress + ' stars collected. Star hunt instructions');
+          if (collected === stars.length) {
+            switchSky();
+            chime(523, 659, 784, 1047);
+          } else chime(523, 784);
+          if (keyboard) (scene.querySelector('.star:not([hidden])') ?? hud).focus({ preventScroll: true });
+        };
+      }
+      hud.onclick = () => {
+        if (collected < stars.length) showPanel('hunt');
+        else {
+          switchSky();
+          chime(784, 523);
+        }
+      };
+    </script>
+  </body>
+</html>
