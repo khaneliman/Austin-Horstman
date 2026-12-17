@@ -1,566 +1,97 @@
-<section
-  class="relative overflow-hidden border-b border-stone-200 bg-[linear-gradient(135deg,var(--color-hero-start)_0%,var(--color-hero-mid)_70%,var(--color-paper)_70%,var(--color-paper)_100%)] pt-28 pb-16 dark:border-slate-800 dark:bg-[linear-gradient(135deg,var(--color-hero-start)_0%,var(--color-hero-mid)_70%,var(--color-night)_70%,var(--color-night)_100%)]"
->
-  <div
-    class="absolute inset-x-0 top-0 h-24 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.08)_0_1px,transparent_1px_80px)]"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
-      <div>
-        <p
-          class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white shadow-sm backdrop-blur"
-        >
-          <ng-icon name="heroDocumentText" size="1rem"></ng-icon>
-          Resume Snapshot
-        </p>
-        <h1 class="max-w-4xl text-4xl font-black leading-none text-white sm:text-6xl">
-          Solution architect for modernization, delivery, and open-source systems.
-        </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-100">
-          I combine enterprise .NET and Angular delivery with Nix ecosystem maintenance, AI-assisted migration
-          workflows, and practical team leadership.
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          @for (action of resumeActions; track action.text) {
-            <a
-              [routerLink]="action.route"
-              class="inline-flex min-h-12 items-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-xl"
-              [class]="
-                action.style === 'primary'
-                  ? 'bg-amber-300 text-slate-950 shadow-amber-950/20 hover:bg-amber-200'
-                  : 'border border-white/25 bg-white/10 text-white hover:bg-white/20'
-              "
-            >
-              <ng-icon [name]="action.icon" size="1.05rem"></ng-icon>
-              {{ action.text }}
-            </a>
-          }
-        </div>
-      </div>
-
-      <aside class="relative">
-        <div class="absolute -left-5 top-8 h-28 w-28 border-8 border-teal-300/45" aria-hidden="true"></div>
-        <div class="absolute -right-4 bottom-10 h-16 w-16 bg-[var(--color-decor)]/80" aria-hidden="true"></div>
-
-        <div class="relative border border-white/15 bg-[var(--color-night)] p-6 text-white shadow-2xl">
-          <div class="mb-6 flex items-center justify-between gap-4 border-b border-white/15 pb-5">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-[0.22em] text-amber-200">Evidence File</p>
-              <h2 class="mt-2 text-2xl font-black">Resume proof, condensed.</h2>
-            </div>
-            <span
-              class="hidden rounded-md border border-teal-200/30 bg-teal-200/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-teal-100 sm:inline-flex"
-            >
-              2026
-            </span>
-          </div>
-
-          <dl class="grid grid-cols-[auto_1fr] gap-x-4 divide-y divide-white/10">
-            @for (highlight of resumeHighlights; track highlight.label) {
-              <div class="col-span-2 grid grid-cols-subgrid py-5 first:pt-0 last:pb-0">
-                <dt
-                  class="flex h-16 min-w-24 items-center justify-center whitespace-nowrap border border-white/15 bg-white/5 px-3 text-2xl font-black text-amber-200 sm:text-3xl"
-                >
-                  {{ highlight.value }}
-                </dt>
-                <dd>
-                  <p class="text-sm font-bold uppercase tracking-wide text-teal-100">{{ highlight.label }}</p>
-                  <p class="mt-2 text-sm leading-6 text-slate-300">{{ highlight.description }}</p>
-                </dd>
-              </div>
-            }
-          </dl>
-        </div>
-      </aside>
+<header class="page-banner">
+  <div class="page-width">
+    <div class="path">~/personal/resume</div>
+    <h1>
+      <span>{{ profile.name }} · </span>Résumé
+    </h1>
+    <p>{{ profile.title }} · {{ profile.yearsOfExperience }}+ years in tech · {{ profile.location }}</p>
+    <div class="actions">
+      <a class="action-primary" [routerLink]="currentCompany.experienceRoute">Current Role</a>
+      <a class="action-secondary" routerLink="/projects">Project Case Studies</a>
+      <a class="action-secondary" routerLink="/personal/contact">Contact</a>
     </div>
   </div>
-</section>
+</header>
 
-<nav
-  class="sticky top-16 z-30 border-b border-stone-200/80 bg-[var(--color-surface)]/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90"
-  aria-label="Resume sections"
->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="-mx-1 flex items-center justify-between overflow-x-auto px-1 py-3 sm:justify-start sm:gap-2">
-      <button
-        type="button"
-        (click)="scrollToSection('education')"
-        class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-teal-50 hover:text-teal-900 sm:px-3 sm:text-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-teal-200"
-      >
-        Education
-      </button>
-      <button
-        type="button"
-        (click)="scrollToSection('employment')"
-        class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-teal-50 hover:text-teal-900 sm:px-3 sm:text-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-teal-200"
-      >
-        Employment
-      </button>
-      <button
-        type="button"
-        (click)="scrollToSection('projects')"
-        class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-teal-50 hover:text-teal-900 sm:px-3 sm:text-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-teal-200"
-      >
-        Projects
-      </button>
-      <button
-        type="button"
-        (click)="scrollToSection('technology')"
-        class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-teal-50 hover:text-teal-900 sm:px-3 sm:text-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-teal-200"
-      >
-        Technology
-      </button>
-    </div>
-  </div>
+<nav aria-label="Resume sections">
+  <button type="button" (click)="jumpTo(employment)">Employment</button>
+  <button type="button" (click)="jumpTo(projectsSection)">Projects</button>
+  <button type="button" (click)="jumpTo(technology)">Technology</button>
+  <button type="button" (click)="jumpTo(education)">Education</button>
 </nav>
 
-<section
-  id="education"
-  class="relative scroll-mt-32 bg-[var(--color-paper)] pt-16 pb-16 overflow-hidden dark:bg-slate-950"
->
-  <!-- Animated background elements -->
-  <app-decorative-background [elements]="educationBackgroundElements"></app-decorative-background>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
-    <div class="text-center mb-10">
-      <div class="flex items-center justify-center mb-6">
-        <div
-          class="w-14 h-14 bg-teal-50 dark:bg-teal-950/50 rounded-xl flex items-center justify-center border border-teal-200 dark:border-teal-800 shadow-sm"
-        >
-          <ng-icon name="heroPencil" size="1.5rem" class="text-teal-800 dark:text-teal-200"></ng-icon>
-        </div>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-slate-50 mb-4">Education</h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-teal-400 to-amber-300 rounded-full mx-auto"></div>
-    </div>
-
-    <!-- Education Card -->
-    <div class="max-w-3xl mx-auto">
-      <app-card
-        title="Fox Valley Technical College"
-        imgSrc="assets/images/foxvalley.jpg"
-        [imgDark]="false"
-        description="Associate of Applied Science – IT Software Developer"
-        superText="2013 - 2015"
-        link="education/foxvalley"
-        linkText="Learn more"
-      >
-      </app-card>
-    </div>
-  </div>
-
-  <!-- Modern separator -->
-  <app-wave-separator
-    waveStyle="slant"
-    direction="bottom"
-    height="lg"
-    color="white"
-    darkColor="rgb(15 23 42)"
-  ></app-wave-separator>
-</section>
-<!-- Employment Section -->
-<section id="employment" class="relative scroll-mt-32 bg-[var(--color-paper)] dark:bg-slate-950 py-16 overflow-hidden">
-  <!-- Animated background elements -->
-  <app-decorative-background [elements]="employmentBackgroundElements"></app-decorative-background>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
-    <div class="text-center mb-12">
-      <div class="flex items-center justify-center mb-6">
-        <div
-          class="w-14 h-14 bg-teal-300/15 rounded-xl flex items-center justify-center border border-teal-300/40 shadow-sm"
-        >
-          <ng-icon name="heroBuildingOffice" size="1.5rem" color="rgb(94 234 212)"></ng-icon>
-        </div>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">Employment</h2>
-      <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-        Computer Repair Agent, Programmer, Software Engineer, Senior Software Engineer, and Solution Architect
+<div class="page-width page-content">
+  <section id="employment">
+    <h2 #employment class="section-title" tabindex="-1">Employment</h2>
+    <app-career-timeline [companies]="allCompanies" />
+    <article>
+      <h3>{{ currentCompany.displayName }} · {{ currentCompany.department }}</h3>
+      <p>
+        I joined Skyline Technologies and stayed through two acquisitions, first by Core BTS, then by NRI-NA. Over
+        {{ currentCompany.stats.years }} years, I’ve progressed from software engineer to solution architect. I lead
+        .NET and Angular delivery, design cloud applications, and use AI to help teams migrate legacy software.
       </p>
-      <div class="w-24 h-1 bg-gradient-to-r from-teal-300 to-amber-300 rounded-full mx-auto mt-4"></div>
-    </div>
-
-    <!-- Career Timeline -->
-    <div class="mb-8">
-      <div class="mb-6 flex items-center justify-center">
-        <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-slate-600 dark:text-slate-400">
-          Career Timeline
-        </span>
-      </div>
-      <app-career-timeline [companies]="allCompanies"></app-career-timeline>
-    </div>
-
-    <hr class="editorial-rule max-w-3xl" aria-hidden="true" />
-
-    <!-- Current Position - Featured -->
-    <div class="mb-12">
-      <div class="max-w-5xl mx-auto">
-        <div class="mb-4 flex justify-center">
-          <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 dark:text-teal-300">
-            Current Role
-          </span>
-        </div>
-        <div
-          class="bg-white dark:bg-white/[0.04] rounded-xl p-8 border border-stone-200/80 dark:border-white/10 border-t-4 border-t-teal-300 shadow-2xl shadow-black/20"
-        >
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Company Logo & Basic Info -->
-            <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <div class="w-28 h-28 bg-white rounded-xl p-4 shadow-md mb-4 flex items-center justify-center">
-                <img
-                  [src]="currentCompany.logoSrc"
-                  [alt]="currentCompany.logoAlt"
-                  class="max-w-full max-h-full object-contain"
-                />
-              </div>
-              <h3 class="text-3xl font-bold text-slate-950 dark:text-white mb-2">
-                {{ currentCompany.displayName }}
-              </h3>
-              <p class="text-xl font-medium text-teal-700 dark:text-teal-200 mb-2">
-                {{ currentCompany.position }}
-              </p>
-              <p class="text-slate-600 mb-2 dark:text-slate-400">{{ currentCompany.location }}</p>
-              <p class="text-slate-600 font-medium mb-4 dark:text-slate-400">
-                {{ getDateRange(currentCompany) }}
-              </p>
-
-              <!-- Stats -->
-              <div class="flex gap-6 mt-4">
-                <div class="text-center">
-                  <div class="text-2xl font-bold text-slate-950 dark:text-white">
-                    {{ currentCompany.stats.years }}
-                  </div>
-                  <div class="text-sm text-slate-600 dark:text-slate-400">Years</div>
-                </div>
-                <div class="text-center">
-                  <div class="text-2xl font-bold text-slate-950 dark:text-white">
-                    {{ currentCompany.stats.projects.value }}
-                  </div>
-                  <div class="text-sm text-slate-600 dark:text-slate-400">
-                    {{ currentCompany.stats.projects.label }}
-                  </div>
-                </div>
-                <div class="text-center">
-                  <div class="text-2xl font-bold text-slate-950 dark:text-white">
-                    {{ currentCompany.stats.clients.value }}
-                  </div>
-                  <div class="text-sm text-slate-600 dark:text-slate-400">
-                    {{ currentCompany.stats.clients.label }}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Description & Key Achievements -->
-            <div class="lg:col-span-2">
-              <h4 class="text-xl font-semibold text-slate-900 dark:text-white mb-4">About the Role</h4>
-              <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                {{ currentCompany.description }}
-              </p>
-
-              <h4 class="text-xl font-semibold text-slate-900 dark:text-white mb-4">Key Achievements</h4>
-              <div class="space-y-3 mb-6">
-                @for (achievement of currentCompany.achievements?.slice(0, 4); track $index) {
-                  <div class="flex items-start gap-3">
-                    <div class="w-2 h-2 bg-teal-300 rounded-full mt-2 flex-shrink-0"></div>
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                      {{ achievement }}
-                    </p>
-                  </div>
-                }
-              </div>
-
-              <!-- Action Button -->
-              <a
-                [routerLink]="currentCompany.experienceRoute"
-                class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white px-6 py-3 rounded-lg font-medium transition-colors"
-              >
-                <ng-icon name="heroBriefcase" size="1.125rem"></ng-icon>
-                Employment Details
-              </a>
-            </div>
-          </div>
-
-          <!-- Acquisition History (nested under current company) -->
-          @if (getAcquisitionChainCompanies().length > 0) {
-            <div class="mt-6 border-t border-slate-200 dark:border-white/20 pt-6">
-              <h4 class="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                <ng-icon
-                  name="heroArrowPathRoundedSquare"
-                  size="1.125rem"
-                  class="text-teal-700 dark:text-teal-200"
-                ></ng-icon>
-                Company History (Same Employment)
-              </h4>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                @for (company of getAcquisitionChainCompanies(); track company.id) {
-                  <div
-                    class="bg-stone-50 dark:bg-white/[0.02] rounded-xl p-4 border border-stone-200 dark:border-white/10 border-l-4 border-l-amber-300"
-                  >
-                    <div class="flex items-start gap-4">
-                      <div
-                        [class]="
-                          'w-12 h-12 rounded-lg p-2 shadow-sm flex items-center justify-center flex-shrink-0 ' +
-                          (company.logoBackground === 'white'
-                            ? 'bg-white'
-                            : company.logoBackground === 'dark'
-                              ? 'bg-gray-900'
-                              : 'bg-black')
-                        "
-                      >
-                        <img
-                          [src]="company.logoSrc"
-                          [alt]="company.logoAlt"
-                          class="max-w-full max-h-full object-contain"
-                        />
-                      </div>
-                      <div class="flex-1 min-w-0">
-                        <h5 class="text-base font-semibold text-slate-900 dark:text-white">
-                          {{ company.displayName }}
-                        </h5>
-                        <p class="text-sm text-teal-700 dark:text-teal-200">{{ company.position }}</p>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">{{ getDateRange(company) }}</p>
-                        <div class="flex gap-2 mt-2">
-                          <a
-                            [routerLink]="company.experienceRoute"
-                            class="inline-flex items-center gap-1 bg-teal-700 hover:bg-teal-800 text-white dark:bg-white/10 dark:hover:bg-white/20 dark:text-white px-3 py-1 rounded-lg text-xs font-medium transition-colors"
-                          >
-                            <ng-icon name="heroInformationCircle" size="0.875rem"></ng-icon>
-                            Details
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                }
-              </div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-4 italic">
-                These represent the same continuous employment through company acquisitions
-              </p>
-            </div>
-          }
-        </div>
-      </div>
-    </div>
-
-    <!-- Previous Positions - Grid Layout -->
-    <div class="max-w-5xl mx-auto">
-      <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-8 text-center">Previous Positions</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        @for (company of previousCompanies; track company.id) {
-          <div
-            class="bg-white dark:bg-white/[0.04] rounded-xl p-6 border border-stone-200 dark:border-white/10 border-t-4 border-t-amber-300 shadow-lg hover:shadow-xl transition-all duration-200 hover:border-teal-300/30"
-          >
-            <div class="flex justify-center mb-4">
-              <div
-                [class]="
-                  'w-16 h-16 rounded-lg p-3 shadow-sm flex items-center justify-center ' +
-                  (company.logoBackground === 'white'
-                    ? 'bg-white'
-                    : company.logoBackground === 'dark'
-                      ? 'bg-gray-900'
-                      : 'bg-black')
-                "
-              >
-                <img [src]="company.logoSrc" [alt]="company.logoAlt" class="max-w-full max-h-full object-contain" />
-              </div>
-            </div>
-            <div class="text-center">
-              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                {{ company.displayName }}
-              </h4>
-              <p [class]="'text-sm font-medium mb-1 ' + getCompanyTextClass(company.colorScheme.primary)">
-                {{ company.position }}
-              </p>
-              <p class="text-sm text-slate-600 mb-2 dark:text-slate-400">{{ company.location }}</p>
-              <p class="text-sm text-slate-600 dark:text-slate-300 font-medium mb-4">
-                {{ getDateRange(company) }}
-              </p>
-              <div class="flex justify-center gap-4 mb-4">
-                <div class="text-center">
-                  <div [class]="'text-lg font-bold ' + getCompanyTextClass(company.colorScheme.primary)">
-                    {{ company.stats.years }}
-                  </div>
-                  <div class="text-xs text-slate-600 dark:text-slate-400">
-                    {{ company.stats.years === '1' ? 'Year' : 'Years' }}
-                  </div>
-                </div>
-                <div class="text-center">
-                  <div [class]="'text-lg font-bold ' + getCompanyTextClass(company.colorScheme.primary)">
-                    {{ company.stats.projects.value }}
-                  </div>
-                  <div class="text-xs text-slate-600 dark:text-slate-400">
-                    {{ company.stats.projects.label }}
-                  </div>
-                </div>
-              </div>
-              <a
-                [routerLink]="company.experienceRoute"
-                [class]="
-                  'inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 ' +
-                  getCompanyTextClass(company.colorScheme.primary)
-                "
-              >
-                <ng-icon name="heroBriefcase" size="1rem"></ng-icon>
-                Employment Details
-              </a>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-
-  <!-- Modern separator -->
-  <app-wave-separator
-    waveStyle="slant"
-    direction="bottom"
-    height="lg"
-    color="white"
-    darkColor="rgb(15 23 42)"
-  ></app-wave-separator>
-</section>
-<!-- Projects Section -->
-<section id="projects" class="relative scroll-mt-32 bg-[var(--color-paper)] dark:bg-slate-950 py-16 overflow-hidden">
-  <!-- Animated background elements -->
-  <app-decorative-background [elements]="projectsBackgroundElements"></app-decorative-background>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
-    <div class="text-center mb-10">
-      <div class="flex items-center justify-center mb-6">
-        <div
-          class="w-14 h-14 bg-teal-50 dark:bg-teal-950/50 rounded-xl flex items-center justify-center border border-teal-200 dark:border-teal-800 shadow-sm"
-        >
-          <ng-icon name="heroRectangleStack" size="1.5rem" class="text-teal-800 dark:text-teal-200"></ng-icon>
-        </div>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-slate-50 mb-4">Selected Projects</h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-teal-400 to-amber-300 rounded-full mx-auto"></div>
-    </div>
-
-    <!-- Featured Projects Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      @for (project of featuredProjects; track project.id; let i = $index) {
-        <app-floating-card
-          [title]="project.title"
-          [icon]="project.icon"
-          [status]="getProjectAccent(i)"
-          [description]="project.description"
-          [tags]="project.technologies"
-          [link]="project.route"
-          linkText="Learn more"
-        ></app-floating-card>
-      }
-    </div>
-
-    <!-- Personal & Open Source Projects -->
-    <div class="mt-16">
-      <div class="text-center mb-10">
-        <h3 class="text-2xl md:text-3xl font-bold text-slate-950 dark:text-slate-50 mb-4">Personal & Open Source</h3>
-        <div class="w-20 h-1 bg-gradient-to-r from-teal-400 to-amber-300 rounded-full mx-auto"></div>
-      </div>
-
-      <ul class="max-w-5xl mx-auto space-y-4">
-        @for (project of personalProjects; track project.route) {
-          <li class="bg-white dark:bg-white/[0.04] rounded-xl p-5 border border-stone-200 dark:border-white/10">
-            <h4 class="font-semibold text-teal-800 dark:text-teal-200">
-              <a [routerLink]="project.route">{{ project.name }}</a>
-            </h4>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ project.description }}</p>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ project.technologies.join(', ') }}</p>
-          </li>
+      <ul class="achievements">
+        @for (achievement of currentCompany.achievements?.slice(0, 4); track achievement) {
+          <li>{{ achievement }}</li>
         }
       </ul>
-    </div>
+      <a class="text-link" [routerLink]="currentCompany.experienceRoute">Employment Details</a>
+    </article>
+  </section>
 
-    <!-- View All Projects CTA -->
-    <div class="text-center mt-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-        <div
-          class="bg-stone-100 dark:bg-slate-950 rounded-xl p-6 border border-slate-300 dark:border-slate-800 border-t-4 border-t-teal-300"
-        >
-          <h3 class="text-xl font-bold text-slate-950 dark:text-white mb-3">Professional Portfolio</h3>
-          <p class="text-sm text-slate-700 dark:text-slate-300 mb-5">
-            Explore enterprise projects and technical implementations from my professional career.
-          </p>
-          <a
-            routerLink="/projects/professional"
-            class="inline-flex px-5 py-2.5 bg-teal-700 text-white rounded-lg hover:bg-teal-800 transition-colors font-semibold"
-          >
-            View Professional →
-          </a>
+  <section id="projects">
+    <h2 #projectsSection class="section-title" tabindex="-1">Projects</h2>
+    @for (project of projects; track project.route) {
+      <a class="project" [routerLink]="project.route" [attr.aria-label]="project.title">
+        <span class="glyph"><ng-icon [name]="project.icon" aria-hidden="true" /></span>
+        <div>
+          <h3>{{ project.title }}</h3>
+          <small>{{ project.company }}</small>
+          <p>{{ project.description }}</p>
         </div>
-
-        <div
-          class="bg-stone-100 dark:bg-slate-950 rounded-xl p-6 border border-slate-300 dark:border-slate-800 border-t-4 border-t-amber-300"
-        >
-          <h3 class="text-xl font-bold text-slate-950 dark:text-white mb-3">Personal Projects</h3>
-          <p class="text-sm text-slate-700 dark:text-slate-300 mb-5">
-            Discover open source contributions and personal development projects.
-          </p>
-          <a
-            routerLink="/projects/personal"
-            class="inline-flex px-5 py-2.5 bg-amber-300 text-slate-950 hover:bg-amber-200 transition-colors font-semibold"
-          >
-            View Personal →
-          </a>
+        <div class="tech-tags">
+          @for (tech of project.technologies; track tech) {
+            <span>{{ tech }}</span>
+          }
         </div>
-      </div>
+        <ng-icon name="heroChevronRight" aria-hidden="true" />
+      </a>
+    }
+    <div class="actions">
+      <a class="text-link" routerLink="/projects/professional">View professional projects</a>
+      <a class="text-link" routerLink="/projects/personal">View personal projects</a>
     </div>
-  </div>
-</section>
-<!-- Technology Summary Section -->
-<section id="technology" class="relative scroll-mt-32 bg-stone-100 dark:bg-slate-950 py-16 overflow-hidden">
-  <!-- Animated background elements -->
-  <app-decorative-background [elements]="technologyBackgroundElements"></app-decorative-background>
+  </section>
 
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
-    <div class="text-center mb-10">
-      <div class="flex items-center justify-center mb-6">
-        <div
-          class="w-14 h-14 bg-teal-300/15 rounded-xl flex items-center justify-center border border-teal-300/40 shadow-sm"
-        >
-          <ng-icon name="heroCog6Tooth" size="1.5rem" color="rgb(94 234 212)"></ng-icon>
-        </div>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-950 dark:text-white mb-4">Technology Summary</h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-teal-300 to-amber-300 rounded-full mx-auto"></div>
-    </div>
+  <section id="technology">
+    <h2 #technology class="section-title" tabindex="-1">Technology</h2>
+    <p>{{ technologyCount }} technologies across enterprise applications, Nix systems, and developer tools.</p>
+    @for (group of skillGroups; track group.title) {
+      <article>
+        <h3>{{ group.title }}</h3>
+        <ul class="tech-tags">
+          @for (tech of group.skills; track tech.name) {
+            <li>
+              {{ tech.name }}
+              @if (tech.skillLevel !== undefined) {
+                ({{ tech.skillLevel }}/5)
+              }
+            </li>
+          }
+        </ul>
+      </article>
+    }
+    <a class="text-link" routerLink="technology">View technology details</a>
+  </section>
 
-    <p class="text-center mb-6">
-      <a routerLink="/personal/resume/technology" class="font-semibold text-teal-800 dark:text-teal-200"
-        >View technology details</a
-      >
-    </p>
-    <div class="max-w-5xl mx-auto space-y-4">
-      @for (
-        group of [
-          { title: 'Proficient', skills: proficientTechnologies },
-          { title: 'Learned', skills: learnedTechnologies },
-          { title: 'Interested', skills: interestedTechnologies },
-        ];
-        track group.title
-      ) {
-        <div class="bg-white dark:bg-white/[0.04] rounded-xl p-5 border border-stone-200 dark:border-white/10">
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white mb-3">{{ group.title }}</h3>
-          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700 dark:text-slate-200">
-            @for (tech of group.skills; track tech.name) {
-              <li>
-                {{ tech.name }}
-                @if (tech.skillLevel !== undefined) {
-                  <span class="text-slate-600 dark:text-slate-400"> ({{ tech.skillLevel }}/5)</span>
-                }
-              </li>
-            }
-          </ul>
-        </div>
-      }
-    </div>
-  </div>
-</section>
+  <section id="education">
+    <h2 #education class="section-title" tabindex="-1">Education</h2>
+    <article>
+      <small>2013 - 2015</small>
+      <h3>Fox Valley Technical College</h3>
+      <p>Associate of Applied Science in IT Software Development</p>
+      <a class="text-link" routerLink="education/foxvalley">Education details</a>
+    </article>
+  </section>
+</div>

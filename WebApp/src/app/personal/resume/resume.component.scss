@@ -1,11 +1,179 @@
+:host {
+  display: block;
+  --jump-height: 3.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em 1em;
+  margin-top: 1.25em;
+}
+
+@media screen {
+  h1 span {
+    display: none;
+  }
+}
+
+nav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 2;
+  display: flex;
+  justify-content: safe center;
+  gap: 4vw;
+  overflow-x: auto;
+  background: var(--color-surface);
+
+  button {
+    min-height: var(--jump-height);
+    font-weight: 600;
+    cursor: pointer;
+    outline-offset: -2px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-link);
+    }
+  }
+}
+
+section + section {
+  margin-top: 2.75em;
+}
+
+section,
+h2,
+section a {
+  scroll-margin-top: calc(var(--header-height) + var(--jump-height) + 1rem);
+}
+
+article {
+  margin-block: 1.5em;
+}
+
+h3 {
+  font-size: 1.14em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+article .tech-tags,
+article .text-link {
+  margin-top: 0.7em;
+}
+
+section p,
+.achievements {
+  max-width: 72ch;
+  margin-top: 0.45em;
+  color: var(--color-muted);
+}
+
+.achievements {
+  padding-left: 1.25em;
+  list-style: square;
+
+  li {
+    margin-top: 0.6em;
+  }
+
+  li::marker {
+    color: var(--color-link);
+  }
+}
+
+small {
+  color: var(--color-info);
+  font: 0.84em/1.5 var(--font-mono);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 32% auto;
+  align-items: center;
+  gap: 1.4em;
+  padding-block: 1.15em;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-surface);
+  }
+
+  p {
+    font-size: 0.92em;
+  }
+
+  .tech-tags {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  > ng-icon {
+    color: var(--color-muted);
+  }
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  color: var(--color-info);
+  background: color-mix(in srgb, currentColor 10%, var(--color-paper));
+}
+
+@media (max-width: 800px) {
+  nav {
+    font-size: clamp(0.75rem, 3.1vw, 1rem);
+    gap: 3vw;
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.7em;
+
+    > ng-icon {
+      grid-area: 1 / 2;
+    }
+  }
+
+  .glyph {
+    display: none;
+  }
+}
+
 @media print {
-  :host ::ng-deep app-decorative-background,
-  :host ::ng-deep app-wave-separator {
+  nav,
+  .actions,
+  .text-link,
+  .glyph,
+  .project > ng-icon {
     display: none;
   }
 
-  section {
-    overflow: visible;
-    padding-block: 1rem;
+  section + section,
+  article {
+    margin-block: 1em;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .project {
+    grid-template-columns: 1fr 32%;
+    padding-block: 0.6em;
+  }
+
+  .project,
+  li,
+  article {
+    break-inside: avoid;
   }
 }
