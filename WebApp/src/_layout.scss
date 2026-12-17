@@ -1,0 +1,160 @@
+.page-width {
+  width: min(90%, 70rem);
+  margin-inline: auto;
+}
+
+.page-content {
+  padding-block: clamp(1.75rem, 3.3vw, 3.5rem);
+}
+
+.section-title {
+  font-size: clamp(1.45rem, 2.15vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.page-banner {
+  // The artwork needs a dark backing even when the surrounding page is light.
+  --color-link: #79f4dc;
+  position: relative;
+  isolation: isolate;
+  background: #090e26;
+  color: #fff;
+  padding-block: clamp(1.625rem, 3.7vw, 4rem);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/assets/images/skyline.webp') right 55% / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent 20%, #0002 55%, black);
+  }
+
+  &.studio::before,
+  &.rain::before {
+    background-image: url('/assets/images/studio.webp');
+    background-position: right 52%;
+    background-size: 52% auto;
+    mask-image: linear-gradient(90deg, transparent 49%, black 85%);
+  }
+
+  &.rain::before {
+    background-position: right 7%;
+  }
+
+  &.story::before {
+    background-position: right 68%;
+    mask-image: linear-gradient(90deg, transparent 15%, #0001 59%, #000b);
+  }
+
+  .path {
+    color: var(--color-link);
+    font: 0.9rem/1.5 var(--font-mono);
+  }
+
+  h1 {
+    margin-block: 0.17em 0.22em;
+    max-width: 80%;
+    font: clamp(2.8rem, 5.65vw, 5.75rem)/0.95 var(--font-pixel);
+    text-shadow: 0 0.045em #75678e;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  p:not(.path) {
+    color: #e2eafa;
+    max-width: min(62ch, 59%);
+    text-shadow: 0 1px 3px #090e26;
+  }
+
+  @media (max-width: 44rem) {
+    &::before,
+    &.story::before,
+    &.studio::before,
+    &.rain::before {
+      background-size: cover;
+      mask-image: linear-gradient(90deg, transparent, #0005);
+    }
+
+    h1,
+    p:not(.path) {
+      max-width: 100%;
+    }
+  }
+
+  @media print {
+    padding-block: 0;
+    &::before {
+      display: none;
+    }
+    h1 {
+      font: 600 2rem/1.15 var(--font-sans);
+    }
+    p:not(.path) {
+      max-width: none;
+    }
+  }
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  > :is(span, li) {
+    font: 0.8rem/1.5 var(--font-mono);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+}
+
+.text-link,
+.action-primary,
+.action-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-link {
+  color: var(--color-link);
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.action-primary,
+.action-secondary {
+  justify-content: center;
+  border-radius: 0.4rem;
+  padding: 0.65em 1.1em;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: currentColor;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.65;
+  }
+}
+
+.action-primary {
+  background: var(--color-link);
+  color: var(--color-paper);
+  border-color: transparent;
+  &:hover {
+    box-shadow: 0 0 0 2px var(--color-link);
+  }
+}
