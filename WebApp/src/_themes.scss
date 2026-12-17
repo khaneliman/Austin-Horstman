@@ -35,17 +35,14 @@
 }
 
 // --- Classic -----------------------------------------------------------------
-// Pre-Catppuccin look. Semantic tokens only; the Tailwind default ramp provides
-// every `bg-slate-*` / `text-teal-*` etc. Values reconstructed from the state
-// prior to commit ef0bb90e.
 $classic-light: (
-  'color-paper': #f7f3ea,
-  'color-surface': #fbf8f1,
+  'color-paper': #f5f8ff,
+  'color-surface': #edf2fc,
   'color-surface-raised': #ffffff,
-  'color-surface-muted': #f0ece1,
-  'color-ink': #17212b,
-  'color-muted': #475569,
-  'color-border': #e7e5e4,
+  'color-surface-muted': #e5ecf7,
+  'color-ink': #141c35,
+  'color-muted': #43546c,
+  'color-border': #c5cfdf,
   'color-night': #020617,
   'color-on-night': #f8fafc,
   'color-accent': #0d9488,
@@ -56,15 +53,17 @@ $classic-light: (
   'color-hero-start': #111827,
   'color-hero-mid': #102f34,
   'color-decor': #f43f5e,
+  'color-link': #006858,
+  'color-info': #194e96,
 );
 $classic-dark: (
-  'color-paper': #0f172a,
-  'color-surface': #0f172a,
-  'color-surface-raised': #1e293b,
-  'color-surface-muted': #020617,
-  'color-ink': #f1f5f9,
-  'color-muted': #cbd5e1,
-  'color-border': #1e293b,
+  'color-paper': #090e20,
+  'color-surface': #101931,
+  'color-surface-raised': #17233c,
+  'color-surface-muted': #0c142b,
+  'color-ink': #f6f4ff,
+  'color-muted': #b8c6dd,
+  'color-border': #26344e,
   'color-night': #020617,
   'color-on-night': #f8fafc,
   'color-accent': #5eead4,
@@ -75,6 +74,8 @@ $classic-dark: (
   'color-hero-start': #020617,
   'color-hero-mid': #12343a,
   'color-decor': #fb7185,
+  'color-link': #68f5ce,
+  'color-info': #87cfff,
 );
 @include theme-tokens('classic', $classic-light, $classic-dark);
 

@@ -6,13 +6,18 @@
 /* Dark mode variant configuration for Tailwind v4 */
 @variant dark (&:where(.dark, .dark *));
 
-/* Custom global styles */
 :root {
   color-scheme: light;
+  --header-height: clamp(62px, 5.7vw, 88px);
+  --color-link: color-mix(in srgb, var(--color-accent-cyan) 65%, black);
+  --color-info: color-mix(in srgb, var(--color-accent) 70%, black);
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 .dark {
   color-scheme: dark;
+  --color-link: color-mix(in srgb, var(--color-accent-cyan) 76%, white);
+  --color-info: color-mix(in srgb, var(--color-accent) 76%, white);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -39,24 +44,15 @@ body {
   color: var(--color-ink);
 }
 
-.dark body {
-  background: var(--color-night);
-  color: var(--color-on-night);
-}
-
 ::selection {
   background: color-mix(in srgb, var(--color-accent-cyan) 28%, transparent);
 }
 
 /* Global keyboard focus ring: visible only when navigating by keyboard. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent-cyan);
+  outline: 2px solid var(--color-link);
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-.dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline-color: var(--color-accent-cyan);
 }
 
 /* Skip-to-content: visually hidden until focused via keyboard. */
@@ -67,8 +63,8 @@ body {
   z-index: 200;
   padding: 0.625rem 1rem;
   border-radius: 0.5rem;
-  background: var(--color-accent-cyan);
-  color: var(--color-night);
+  background: var(--color-link);
+  color: var(--color-paper);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -148,6 +144,8 @@ body {
   }
 
   body * {
+    color: black !important;
+    background: transparent !important;
     text-shadow: none !important;
   }
 
