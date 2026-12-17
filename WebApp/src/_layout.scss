@@ -14,9 +14,17 @@
   line-height: 1.2;
 }
 
+// Artwork stays dark, even when the surrounding page is light.
+.artwork,
 .page-banner {
-  // The artwork needs a dark backing even when the surrounding page is light.
-  --color-link: #79f4dc;
+  --color-link: #70f7d1;
+  --color-paper: #081629;
+  --color-ink: white;
+  --color-surface: #0c102ce8;
+  --color-border: #8d9bcf;
+}
+
+.page-banner {
   position: relative;
   isolation: isolate;
   background: #090e26;
