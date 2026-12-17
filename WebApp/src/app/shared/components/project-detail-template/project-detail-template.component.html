@@ -13,6 +13,9 @@
     </div>
     <h1>{{ study.title }}</h1>
     <p>{{ study.description }}</p>
+    @if (study.outcome) {
+      <p class="mt-3 font-semibold">{{ study.outcome }}</p>
+    }
   </div>
 </header>
 
@@ -44,9 +47,6 @@
         <p>{{ introduction }}</p>
       }
       <ng-container *ngTemplateOutlet="prose; context: { $implicit: study.overview }" />
-      @if (study.outcome) {
-        <p>{{ study.outcome }}</p>
-      }
     </section>
 
     @if (study.features.length) {
