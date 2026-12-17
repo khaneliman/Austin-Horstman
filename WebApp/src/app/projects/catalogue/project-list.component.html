@@ -2,7 +2,7 @@
   <article class="entry" [class.compact]="layout() === 'compact'">
     <span class="glyph"><ng-icon [svg]="glyphs[i % glyphs.length]" size="1.28em" aria-hidden="true" /></span>
     <div>
-      <a [routerLink]="card.route">
+      <a data-card-anchor [routerLink]="card.route">
         @if (layout() === 'catalogue') {
           <h2>{{ card.title }}</h2>
         } @else {

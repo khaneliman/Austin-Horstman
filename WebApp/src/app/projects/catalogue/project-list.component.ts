@@ -9,6 +9,8 @@ import {
   heroSquare3Stack3d,
 } from '@ng-icons/heroicons/outline';
 
+import { GridKeyboardNavDirective } from '../../shared/directives/grid-keyboard-nav.directive';
+
 interface ProjectRow {
   title: string;
   route: string;
@@ -21,6 +23,7 @@ interface ProjectRow {
 @Component({
   selector: 'app-project-list',
   imports: [RouterLink, NgIcon],
+  hostDirectives: [GridKeyboardNavDirective],
   templateUrl: './project-list.component.html',
   styleUrl: './project-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

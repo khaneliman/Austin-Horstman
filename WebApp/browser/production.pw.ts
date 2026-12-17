@@ -200,6 +200,20 @@ runtimeTest('single-key preference persists without disabling modifier shortcuts
   await page.keyboard.press('Escape');
 });
 
+runtimeTest('arrow keys move through project links without single-key shortcuts', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('single-key-shortcuts', 'off'));
+  await page.goto('/home');
+  const first = page.getByRole('link', { name: 'MuleSoft Migrator', exact: true });
+  const second = page.getByRole('link', { name: 'Underwriting Workbench', exact: true });
+  await first.focus();
+  for (const key of ['ArrowRight', 'ArrowLeft', 'ArrowDown']) {
+    await page.keyboard.press(key);
+    await expect(key === 'ArrowLeft' ? first : second).toBeFocused();
+  }
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/nri-na\/underwriting-workbench$/);
+});
+
 runtimeTest('contact prepares an exact draft without sending', async ({ page }) => {
   await page.goto('/personal/contact');
   await expect(page.getByRole('button', { name: 'Prepare Message' })).toBeDisabled();

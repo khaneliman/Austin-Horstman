@@ -158,11 +158,6 @@ export class KeyboardShortcutsService {
   }
 
   private activateHintTarget(el: HTMLElement): void {
-    if (el.matches('[data-card-anchor]')) {
-      const primary = el.querySelector<HTMLElement>('[data-card-primary]');
-      primary?.click();
-      return;
-    }
     el.focus({ preventScroll: false });
     el.click();
   }
