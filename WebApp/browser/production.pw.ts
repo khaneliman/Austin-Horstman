@@ -171,6 +171,27 @@ runtimeTest('command palette restores focus on dismissal', async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+runtimeTest('choosing a palette keeps focus in the navigation disclosure', async ({ page }) => {
+  await page.goto('/home');
+  const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
+  await toggle.click();
+  const picker = page.getByRole('button', { name: 'Choose color theme' });
+  await picker.click();
+  const theme = page.getByRole('button', { name: 'Tokyo Night' });
+  await expect(theme).toBeInViewport();
+  await theme.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'tokyo-night');
+  await expect(picker).toBeFocused();
+  await picker.press('Enter');
+  await expect(theme).toHaveAttribute('aria-pressed', 'true');
+  await theme.press('Escape');
+  await expect(picker).toBeFocused();
+  await expect(picker).toHaveAttribute('aria-expanded', 'false');
+  await picker.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
 runtimeTest('theme persists and applies before application bootstrap', async ({ page }) => {
   await page.goto('/home');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

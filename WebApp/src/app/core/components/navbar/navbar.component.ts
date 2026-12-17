@@ -38,7 +38,7 @@ import { activeTab, NAV_TABS } from './navbar.helpers';
   host: {
     '(document:click)': 'closeIfOutside($event)',
     '(document:focusin)': 'closeIfOutside($event)',
-    '(keydown.escape)': 'onEscape()',
+    '(keydown.escape)': 'closeMenu()',
   },
 })
 export class NavbarComponent {
@@ -71,16 +71,8 @@ export class NavbarComponent {
     if (!path.includes(menu) && !path.includes(this.toggle().nativeElement)) this.menuOpen.set(false);
   }
 
-  protected onEscape(): void {
-    const menu = this.menu()?.nativeElement;
-    // The inner palette picker handles the first Escape.
-    if (!menu) return;
-    const picker = menu.querySelector<HTMLButtonElement>('app-theme-picker button[aria-expanded="true"]');
-    if (picker) picker.focus();
-    else this.closeMenu();
-  }
-
-  private closeMenu(): void {
+  protected closeMenu(): void {
+    if (!this.menuOpen()) return;
     this.menuOpen.set(false);
     this.toggle().nativeElement.focus();
   }
