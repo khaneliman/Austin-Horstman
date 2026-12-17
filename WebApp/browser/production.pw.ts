@@ -172,6 +172,7 @@ runtimeTest('command palette restores focus on dismissal', async ({ page }) => {
 });
 
 runtimeTest('choosing a palette keeps focus in the navigation disclosure', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/home');
   const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
   await toggle.click();
@@ -181,6 +182,7 @@ runtimeTest('choosing a palette keeps focus in the navigation disclosure', async
   await expect(theme).toBeInViewport();
   await theme.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'tokyo-night');
+  await expect(picker).toHaveCSS('transition-duration', '0s');
   await expect(picker).toBeFocused();
   await picker.press('Enter');
   await expect(theme).toHaveAttribute('aria-pressed', 'true');
