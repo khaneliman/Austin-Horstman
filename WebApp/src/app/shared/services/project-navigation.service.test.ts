@@ -38,6 +38,12 @@ describe('ProjectNavigationService', () => {
     });
   });
 
+  it('uses the company’s canonical project path even with a fragment', () => {
+    const path = '/projects/professional/geeksquad/stat-tracker';
+    const items = new ProjectNavigationService().getNavigationItems('bestbuy', path + '#overview');
+    expect(items.find((item) => item.isActive)?.route).toBe(path);
+  });
+
   it('should generate correct routes', () => {
     const service = new ProjectNavigationService();
     const navigation = service.getNavigationItems('corebts');
