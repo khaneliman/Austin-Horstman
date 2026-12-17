@@ -8,7 +8,15 @@ import {
   heroDocumentText,
   heroSquare3Stack3d,
 } from '@ng-icons/heroicons/outline';
-import type { professionalCards } from './catalogue';
+
+interface ProjectRow {
+  title: string;
+  route: string;
+  company: string;
+  description: string;
+  technologies: readonly string[];
+  isNew?: boolean;
+}
 
 @Component({
   selector: 'app-project-list',
@@ -18,8 +26,8 @@ import type { professionalCards } from './catalogue';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectListComponent {
-  readonly projects = input.required<Readonly<typeof professionalCards>>();
-  readonly compact = input(false);
+  readonly projects = input.required<readonly ProjectRow[]>();
+  readonly layout = input<'catalogue' | 'compact' | 'resume'>('catalogue');
   protected readonly glyphs = [heroArrowPath, heroSquare3Stack3d, heroCodeBracket, heroDocumentText];
   protected readonly chevron = heroChevronRight;
 }

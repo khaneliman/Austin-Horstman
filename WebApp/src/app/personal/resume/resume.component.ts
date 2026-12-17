@@ -1,17 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import {
-  heroArrowPathRoundedSquare,
-  heroChevronRight,
-  heroCodeBracket,
-  heroDocumentText,
-} from '@ng-icons/heroicons/outline';
+import { selectedProjects } from '../../projects/catalogue/catalogue';
+import { ProjectListComponent } from '../../projects/catalogue/project-list.component';
 import { CareerTimelineComponent } from '../../shared/components/career-timeline/career-timeline.component';
 import { getAllCompanies, getCompanyWithCalculatedStats } from '../../shared/data/companies';
 import { GITHUB_METRICS } from '../../shared/data/github-metrics';
 import { getPersonalProfile } from '../../shared/data/profile';
-import { getResumeProjectCards, selectProjectCards } from '../../shared/data/projects';
 import {
   getAllTechnologyNames,
   getInterestedTechnologies,
@@ -28,8 +22,7 @@ const nixpkgsMergedPrs = GITHUB_METRICS.repoMetrics.find((metric) => metric.repo
   selector: 'app-resume',
   templateUrl: './resume.component.html',
   styleUrl: './resume.component.scss',
-  imports: [RouterLink, CareerTimelineComponent, NgIconComponent],
-  providers: [provideIcons({ heroArrowPathRoundedSquare, heroChevronRight, heroCodeBracket, heroDocumentText })],
+  imports: [RouterLink, CareerTimelineComponent, ProjectListComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResumeComponent {
@@ -37,18 +30,13 @@ export class ResumeComponent {
   protected readonly currentCompany = getCompanyWithCalculatedStats('nri-na');
   readonly allCompanies = getAllCompanies();
 
-  readonly featuredProjects = selectProjectCards(getResumeProjectCards(), [
-    'nri-na/mulesoft-migrator',
-    'nri-na/underwriting-workbench',
-    'nri-na/farmlink-modernization',
-  ]);
+  readonly featuredProjects = selectedProjects.filter((project) => !project.isNew);
 
   protected readonly projects = [
     ...this.featuredProjects,
     {
       title: 'Home Manager',
       company: 'Open source',
-      icon: 'heroCodeBracket',
       description:
         'I contributed SSH and Hyprland improvements, module reliability fixes, and maintenance for stable releases and continuous integration.',
       technologies: ['Nix', 'Open Source', 'Configuration Management'],
@@ -57,7 +45,6 @@ export class ResumeComponent {
     {
       title: 'Nixvim',
       company: 'Open source',
-      icon: 'heroCodeBracket',
       description:
         'I added AI and language server plugin modules and fixed runtime issues with LSP attach events and VIMINIT output loading.',
       technologies: ['Nix', 'Neovim', 'Lua'],
@@ -66,7 +53,6 @@ export class ResumeComponent {
     {
       title: 'Nixpkgs',
       company: 'Open source',
-      icon: 'heroCodeBracket',
       description: `I maintain packages, metadata, and Lua and Neovim plugins. As of ${formatIsoDate(GITHUB_METRICS.asOf)}, ${nixpkgsMergedPrs} of my pull requests had merged.`,
       technologies: ['Nix', 'Darwin', 'Package Management'],
       route: '/projects/personal/nixpkgs',
