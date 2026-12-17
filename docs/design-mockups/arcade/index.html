@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Austin Horstman | Portfolio arcade</title>
+    <style>
+      @font-face {
+        font-family: Space;
+        src: url(../quest/space-grotesk-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: Space;
+        src: url(../quest/space-grotesk-latin-600-normal.woff2);
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: Jersey;
+        src: url(../quest/jersey-10.woff2);
+      }
+      @font-face {
+        font-family: Anton;
+        src: url(anton.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+      }
+      body[data-theme='garage'] {
+        background: var(--ink);
+      }
+      body[data-theme='pocket'] {
+        background: #b7a9f4;
+      }
+      body {
+        font:
+          16px/1.45 Space,
+          sans-serif;
+      }
+      button,
+      a {
+        color: inherit;
+        cursor: pointer;
+        padding: 0;
+        border: 0;
+        background: none;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+      a,
+      button {
+        font: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ff9c20;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      button,
+      nav,
+      header,
+      .row,
+      .switcher,
+      .switcher a,
+      .link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6em;
+      }
+      svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        width: 1.2em;
+        height: 1.2em;
+        flex: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .switcher {
+        background: #13151e;
+        color: #c6c8d9;
+        padding: 11px 0;
+        gap: 5px;
+        position: relative;
+        border-bottom: 1px solid #323440;
+      }
+      .switcher a {
+        font-size: 14px;
+        padding: 8px 18px;
+        font-weight: 600;
+        border-radius: 6px;
+      }
+      .switcher a[aria-current] {
+        background: #fff;
+        color: #181920;
+      }
+      .switcher a:not([aria-current]):hover {
+        background: #303342;
+        color: #fff;
+      }
+      main {
+        position: relative;
+        overflow: hidden;
+      }
+      header {
+        justify-content: space-between;
+        padding: 0 5%;
+        min-height: clamp(62px, 5.5vw, 90px);
+        font-size: clamp(14px, 1.25vw, 19px);
+        font-weight: 600;
+      }
+      nav {
+        gap: clamp(18px, 3.2vw, 54px);
+      }
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+      }
+      nav svg {
+        width: 1em;
+      }
+      nav .contact {
+        padding: 8px 18px;
+        border: 1px solid currentColor;
+      }
+      dialog {
+        margin: auto;
+        width: min(92%, 530px);
+        max-height: 90%;
+        padding: clamp(22px, 4vw, 42px);
+        background: var(--paper);
+        color: var(--ink);
+        border: 2px solid var(--accent);
+        box-shadow: 0 15px 60px #0006;
+      }
+      dialog::backdrop {
+        background: #0c0916b8;
+        backdrop-filter: blur(5px);
+      }
+      dialog .close {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        padding: 8px;
+      }
+      dialog h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        margin: 10px 22px 20px 0;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      dialog p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 1em;
+      }
+      dialog .link {
+        background: var(--accent);
+        color: var(--paper);
+        font-weight: 600;
+        padding: 12px 18px;
+        width: fit-content;
+        margin-top: 24px;
+      }
+      dialog .link:hover {
+        opacity: 0.85;
+      }
+      dialog .link + a {
+        display: inline-block;
+        margin-top: 14px;
+        text-decoration: underline;
+      }
+      dialog .list button {
+        color: inherit;
+      }
+      .list button {
+        width: 100%;
+        justify-content: space-between;
+        text-align: left;
+        padding: 15px 0;
+        border-top: 1px solid;
+        font-weight: 600;
+      }
+      .list button:hover {
+        color: var(--accent);
+      }
+      /* Night Shift */
+      [data-theme='studio'] {
+        --ink: #f3faf9;
+        --paper: #07161e;
+        --accent: #57f6cc;
+      }
+      #studio {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .handle {
+        font: 600 1.18em Space;
+        letter-spacing: -0.05em;
+        gap: 0.45em;
+      }
+      .handle svg {
+        stroke-width: 2.5;
+        color: var(--accent);
+        width: 1.25em;
+        height: 1.25em;
+      }
+      #studio nav :is(a, button):hover {
+        color: var(--accent);
+      }
+      #studio .contact {
+        border-radius: 6px;
+        color: var(--accent);
+      }
+      .room {
+        position: relative;
+        isolation: isolate;
+      }
+      .room img {
+        display: block;
+        width: 100%;
+      }
+      .room::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 73%, var(--paper));
+      }
+      .pin {
+        white-space: nowrap;
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font: 600 clamp(13px, 1.1vw, 18px) Space;
+        gap: 8px;
+        padding: 9px 13px;
+        background: #07161ef5;
+        border-radius: 6px;
+        border: 1px solid #91fbeb;
+        color: white;
+        box-shadow: 0 3px 14px #00111bbe;
+      }
+      .pin::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 1px;
+        height: clamp(14px, 2vw, 36px);
+        background: #bffff6;
+      }
+      .pin::before {
+        content: '';
+        position: absolute;
+        top: calc(100% + clamp(14px, 2vw, 36px));
+        left: 50%;
+        transform: translate(-45%, -20%);
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background: white;
+        box-shadow:
+          0 0 0 5px #53e3cf80,
+          0 0 20px 6px #16cdbd9c;
+      }
+      .pin:hover,
+      .pin[aria-pressed='true'] {
+        background: var(--accent);
+        color: #001613;
+      }
+      .hit {
+        position: absolute;
+        top: 100%;
+        height: 9vw;
+        width: 11vw;
+        left: 50%;
+        translate: -50% 0;
+      }
+      #terminal .hit {
+        width: 29vw;
+      }
+      #radio {
+        left: 12.6%;
+        top: 45%;
+      }
+      #terminal {
+        left: 47.5%;
+        top: 40%;
+      }
+      #cat {
+        left: 84.5%;
+        top: 32%;
+      }
+      #love {
+        position: absolute;
+        left: 85%;
+        top: 45%;
+        color: #ff697e;
+        font: 46px/1 Jersey;
+        text-shadow: 2px 2px #901849;
+        pointer-events: none;
+      }
+      #love svg {
+        fill: currentColor;
+        stroke: #fff;
+        width: 30px;
+      }
+      #love:not([hidden]) {
+        animation: float 1.8s both;
+      }
+      @keyframes float {
+        to {
+          transform: translate(25px, -54px);
+          opacity: 0;
+        }
+      }
+      .desk {
+        display: grid;
+        grid-template-columns: 1.18fr 1fr;
+        align-items: center;
+        gap: 6%;
+        padding: 0 6% clamp(42px, 5vw, 88px);
+        position: relative;
+        margin-top: -1.2%;
+      }
+      .desk h1 {
+        font-size: clamp(36px, 5.2vw, 88px);
+        letter-spacing: -0.078em;
+        line-height: 1.1;
+      }
+      .desk h1::after {
+        content: '';
+        width: 0.37em;
+        height: 0.085em;
+        background: var(--accent);
+        display: inline-block;
+        margin-left: 0.075em;
+      }
+      .desk p {
+        font-size: clamp(15px, 1.45vw, 24px);
+        color: #c3d5de;
+        max-width: 38ch;
+        margin-top: 1em;
+      }
+      .desk .list button {
+        border-color: #2b424c;
+        font-size: clamp(14px, 1.3vw, 21px);
+        padding: 1em 0;
+        gap: 1em;
+      }
+      .desk .list button:last-child {
+        border-bottom: 1px solid #2b424c;
+      }
+      .desk .list button::before {
+        content: '>';
+        color: var(--accent);
+        font-family: monospace;
+      }
+      .desk .list svg {
+        margin-left: auto;
+        color: var(--accent);
+      }
+      @media (max-width: 660px) {
+        header {
+          font-size: 14px;
+          min-height: 60px;
+        }
+        nav {
+          gap: 15px;
+        }
+        nav a {
+          display: none;
+        }
+        nav .contact {
+          padding: 6px 10px;
+        }
+        .switcher a {
+          font-size: 13px;
+          padding: 8px 12px;
+        }
+        .desk {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          margin-top: 0;
+          padding: 12px 6% 32px;
+        }
+        .desk h1 {
+          font-size: 9.6vw;
+        }
+        .desk p {
+          margin-top: 10px;
+        }
+        .desk .list button {
+          font-size: 16px;
+        }
+        .room img {
+          height: 52vw;
+          object-fit: fill;
+          width: 112%;
+          margin-left: -6%;
+        }
+        .hit {
+          height: 14vw;
+        }
+        .pin {
+          font-size: 12px;
+          gap: 5px;
+          padding: 8px;
+        }
+        #radio {
+          left: 10%;
+          top: 39%;
+        }
+        #cat {
+          left: 88%;
+          top: 26%;
+        }
+        #terminal {
+          top: 31%;
+        }
+        #love {
+          left: 86%;
+        }
+      }
+      @media (max-width: 440px) {
+        .handle {
+          font-size: 15px;
+        }
+        .handle svg {
+          width: 17px;
+        }
+        .handle {
+          gap: 4px;
+        }
+        nav {
+          gap: 12px;
+          font-size: 13px;
+        }
+        .switcher a {
+          padding: 8px;
+          gap: 5px;
+        }
+        .switcher svg {
+          width: 14px;
+        }
+        .pin svg {
+          display: none;
+        }
+        #radio {
+          left: 12%;
+        }
+        #cat {
+          left: 86%;
+        }
+      }
+      @media (max-width: 360px) {
+        .switcher svg {
+          display: none;
+        }
+        nav {
+          gap: 8px;
+        }
+        nav .contact {
+          padding-inline: 6px;
+        }
+        .handle svg {
+          display: none;
+        }
+      }
+      /* Redline */
+      [data-theme='garage'] {
+        --paper: #faf6ea;
+        --ink: #19191b;
+        --accent: #c42117;
+      }
+      #garage {
+        background: var(--paper);
+        color: var(--ink);
+        --paint: #ed3024;
+      }
+      #garage header {
+        border-bottom: 2px solid var(--ink);
+        margin: 0 4%;
+        padding: 0;
+        text-transform: uppercase;
+        font: 600 clamp(13px, 1.15vw, 18px) Space;
+      }
+      .badge,
+      .race-name,
+      .garage-info h2,
+      [data-theme='garage'] dialog h2 {
+        font-family: Anton, sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        transform: skewX(-10deg);
+        line-height: 1.05;
+      }
+      .badge {
+        font-size: 2.05em;
+        letter-spacing: -0.055em;
+        display: flex;
+        gap: 0.14em;
+        align-items: center;
+        margin-left: 0.14em;
+      }
+      .badge::before {
+        content: '';
+        display: block;
+        transform: skew(-18deg);
+        height: 0.84em;
+        width: 0.84em;
+        background: repeating-linear-gradient(90deg, var(--paint) 0 23%, transparent 23% 34%);
+      }
+      #garage nav button {
+        text-transform: inherit;
+      }
+      #garage .contact {
+        background: var(--ink);
+        color: white;
+        border: 0;
+        transform: skew(-10deg);
+      }
+      #garage nav :is(a, button):hover {
+        color: var(--accent);
+      }
+      #garage nav .contact:hover {
+        background: var(--accent);
+        color: white;
+      }
+      .poster {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .race-name {
+        font-size: 13.1vw;
+        letter-spacing: -0.04em;
+        text-align: center;
+        margin: 2.8vw 0 0;
+        word-spacing: 0.07em;
+        padding-right: 1vw;
+      }
+      .poster img {
+        display: block;
+        position: relative;
+        width: 62%;
+        margin: -3.1% auto 0;
+        filter: hue-rotate(var(--hue, 0deg));
+        transition: filter 0.35s;
+        z-index: 1;
+      }
+      .poster:before,
+      .poster:after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        left: -5%;
+        right: -5%;
+        height: 10vw;
+        top: 49%;
+        background: var(--paint);
+        transform: rotate(-7deg);
+        transition: background 0.35s;
+      }
+      .poster:after {
+        top: 43%;
+        height: 4vw;
+        background: repeating-linear-gradient(0deg, var(--paint) 0 0.33vw, transparent 0.33vw 0.95vw);
+      }
+      .race-strip {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        margin: 1.5vw 4% 2.5vw;
+        gap: 8px;
+        font-size: clamp(14px, 1.4vw, 26px);
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .race-strip span:last-child {
+        text-align: right;
+      }
+      .checker {
+        width: 7em;
+        height: 1.4em;
+        transform: skew(-12deg);
+        background: repeating-conic-gradient(var(--ink) 0 25%, transparent 25% 50%) 0 0/0.933em 0.933em;
+      }
+      .garage-info {
+        background: var(--ink);
+        color: white;
+        padding: clamp(27px, 3.3vw, 68px) 5%;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 5%;
+      }
+      .shifter {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-weight: 600;
+      }
+      .shifter button {
+        border: 1px solid #888;
+        min-width: 42px;
+        height: 46px;
+        transform: skew(-8deg);
+      }
+      .shifter button:hover {
+        background: white;
+        color: var(--ink);
+      }
+      .shifter button:first-child svg {
+        transform: rotate(180deg);
+      }
+      .garage-info h2 {
+        font-size: clamp(28px, 3vw, 60px);
+        letter-spacing: 0.005em;
+        margin-bottom: 0.28em;
+      }
+      .garage-info p {
+        color: #dbdad7;
+        font-size: clamp(14px, 1.25vw, 24px);
+      }
+      #read {
+        background: var(--paper);
+        color: var(--ink);
+        transform: skew(-9deg);
+        padding: 14px 22px;
+        font-weight: 600;
+      }
+      #read:hover {
+        background: #ded7ca;
+      }
+      @media (max-width: 850px) {
+        .garage-info {
+          gap: 4%;
+        }
+        .shifter {
+          gap: 8px;
+          font-size: 14px;
+        }
+        .shifter button {
+          min-width: 36px;
+          height: 40px;
+        }
+        #read {
+          padding: 12px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 660px) {
+        #garage header {
+          font-size: 12px;
+        }
+        .race-name {
+          font-size: 22vw;
+          line-height: 0.96;
+          letter-spacing: -0.025em;
+          margin: 7vw 0 0;
+        }
+        .race-name span {
+          display: block;
+        }
+        .poster img {
+          width: 96%;
+          margin-top: -5%;
+        }
+        .poster:before {
+          top: 64%;
+          height: 21vw;
+        }
+        .poster:after {
+          top: 60%;
+        }
+        .race-strip {
+          font-size: 11px;
+          margin: 14px 5% 22px;
+        }
+        .checker {
+          width: 4em;
+        }
+        .garage-info {
+          grid-template-columns: 1fr auto;
+          gap: 21px 8px;
+          padding: 28px 6% 34px;
+        }
+        .garage-info article {
+          grid-area: 1/1/2/3;
+        }
+        .garage-info h2 {
+          font-size: 8.1vw;
+        }
+        .garage-info p {
+          font-size: 15px;
+        }
+      }
+      /* Pocket */
+      [data-theme='pocket'] {
+        --paper: #e4f6ae;
+        --ink: #1a3827;
+        --accent: #284b30;
+      }
+      #pocket {
+        background-color: #b7a9f4;
+        background-image:
+          linear-gradient(90deg, #ffffff26 1px, transparent 1px), linear-gradient(#ffffff26 1px, transparent 1px);
+        background-size: 38px 38px;
+        color: #282344;
+        padding: clamp(28px, 4vw, 75px) 0;
+        position: relative;
+      }
+      #pocket:before,
+      #pocket:after {
+        content: '';
+        position: absolute;
+        background: #fff4bb;
+        clip-path: polygon(50% 0, 63% 35%, 100% 50%, 63% 65%, 50% 100%, 37% 65%, 0 50%, 37% 35%);
+        width: 5vw;
+        height: 6vw;
+        left: 8%;
+        top: 5%;
+        transform: rotate(12deg);
+      }
+      #pocket:after {
+        left: auto;
+        top: auto;
+        bottom: 5%;
+        right: 8%;
+        transform: rotate(-14deg);
+      }
+      .pocket-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font: clamp(31px, 4vw, 70px)/1 Jersey;
+        letter-spacing: -0.01em;
+      }
+      .pocket-title svg {
+        width: 0.7em;
+        height: 0.7em;
+        stroke-width: 2.6;
+      }
+      .device {
+        --case: #ffe9b9;
+        --shadow: #d49762;
+        --well: #e0bb88;
+        container-type: inline-size;
+        position: relative;
+        width: min(90%, 1120px);
+        margin: clamp(30px, 4vw, 75px) auto clamp(40px, 5vw, 80px);
+        background: var(--case);
+        border: clamp(3px, 0.38vw, 6px) solid #282344;
+        border-radius: 9% / 20%;
+        box-shadow:
+          inset 0 7px #fff9,
+          0 10px var(--shadow),
+          0 15px #282344,
+          0 24px 0 #3f256440;
+        display: grid;
+        grid-template-columns: 20% 60% 20%;
+        align-items: center;
+        padding: 3.3% 0;
+      }
+      .device:before,
+      .device:after {
+        position: absolute;
+        content: '';
+        width: 13%;
+        height: 4%;
+        top: -5%;
+        left: 7%;
+        border-radius: 15px 15px 0 0;
+        background: #696482;
+        border: 3px solid #282344;
+        z-index: 0;
+      }
+      .device:after {
+        right: 7%;
+        left: auto;
+      }
+      .bezel {
+        background: #36324f;
+        border: solid 0.45cqw #241d37;
+        border-radius: 3.8cqw;
+        padding: 2.7cqw;
+        box-shadow:
+          inset 0 0.5cqw #504865,
+          0 0.5cqw #fff8;
+      }
+      .lcd {
+        color: var(--ink);
+        position: relative;
+        background: #ccdf84;
+        box-shadow: inset 0 0.5cqw 0 #2c452865;
+        overflow: hidden;
+        border: solid 0.45cqw #1d1b29;
+        border-radius: 0.8cqw;
+        padding: 1.7cqw 2cqw 2.5cqw;
+        font: 3cqw/1 Jersey;
+      }
+      .lcd:after {
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(#2331000a 0 1px, transparent 1px 3px);
+      }
+      .status {
+        justify-content: space-between;
+        border-bottom: 0.25cqw solid;
+        padding-bottom: 0.8cqw;
+        font-size: 2.3cqw;
+      }
+      .status svg {
+        width: 1.5em;
+        height: 1em;
+      }
+      .home-screen h2 {
+        font: 6.25cqw/0.8 Jersey;
+        position: relative;
+        margin: 2.2cqw 0 1.7cqw;
+        z-index: 1;
+      }
+      .lcd img {
+        width: 52%;
+        position: absolute;
+        right: 0;
+        bottom: 9%;
+        mix-blend-mode: darken;
+      }
+      #choices {
+        position: relative;
+        display: grid;
+        width: 45%;
+        gap: 0.3cqw;
+      }
+      #choices button {
+        gap: 0.5em;
+        justify-content: flex-start;
+        padding: 0.25cqw 0.6cqw;
+        border-radius: 0.25cqw;
+        font-size: 2.9cqw;
+        line-height: 1.06;
+      }
+      #choices button[aria-current] {
+        background: var(--ink);
+        color: #d8eb95;
+      }
+      #choices button:before {
+        content: '';
+        width: 0;
+        height: 0;
+        border: 0.3em solid transparent;
+        border-left: 0.4em solid currentColor;
+        visibility: hidden;
+      }
+      #choices button[aria-current]:before {
+        visibility: visible;
+      }
+      #choices button:hover {
+        text-decoration: underline;
+      }
+      .pad,
+      .keys {
+        position: relative;
+        aspect-ratio: 1;
+        width: 78%;
+        margin: auto;
+      }
+      .pad {
+        border-radius: 50%;
+        background: var(--well);
+        box-shadow:
+          0 0.45cqw #fff9,
+          inset 0 0.4cqw #37224424;
+      }
+      .pad button {
+        position: absolute;
+        width: 29%;
+        height: 30%;
+        top: 6%;
+        left: 35.5%;
+        background: #38364d;
+        color: #bbb8d5;
+        border: 0.4cqw solid #211e35;
+        border-bottom: 0;
+        transform-origin: 50% 147%;
+        border-radius: 0.7cqw 0.7cqw 0 0;
+      }
+      .pad button:before {
+        content: '';
+        width: 0;
+        height: 0;
+        border: 1cqw solid transparent;
+        border-bottom: 1.4cqw solid currentColor;
+        margin-top: -1.3cqw;
+      }
+      .pad button:nth-child(2) {
+        transform: rotate(90deg);
+      }
+      .pad button:nth-child(3) {
+        transform: rotate(180deg);
+      }
+      .pad button:nth-child(4) {
+        transform: rotate(270deg);
+      }
+      .pad:after {
+        content: '';
+        position: absolute;
+        inset: 35%;
+        background: radial-gradient(#242337 45%, #38364d 48%);
+        pointer-events: none;
+      }
+      .pad button:hover {
+        color: white;
+        background: #504c6d;
+      }
+      .keys button {
+        position: absolute;
+        top: 42%;
+        left: 3%;
+        width: 44%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #9745dc;
+        color: white;
+        font: 4cqw/1 Jersey;
+        border: 0.45cqw solid #272139;
+        box-shadow:
+          inset 0 0.5cqw #fff5,
+          0 0.7cqw #58257b,
+          0 1cqw #282344,
+          0 0 0 0.8cqw var(--well);
+      }
+      .keys button:last-child {
+        background: #e73562;
+        box-shadow:
+          inset 0 0.5cqw #fff5,
+          0 0.7cqw #971f43,
+          0 1cqw #282344,
+          0 0 0 0.8cqw var(--well);
+        top: 10%;
+        left: 52%;
+      }
+      .keys button:active {
+        translate: 0 0.6cqw;
+      }
+      .keys button:hover {
+        filter: brightness(1.1);
+      }
+      .led {
+        position: absolute;
+        top: 13%;
+        left: 9%;
+        width: 1.6cqw;
+        height: 1.6cqw;
+        background: #6ee690;
+        border: 0.32cqw solid #322c45;
+        border-radius: 100%;
+      }
+      .speaker {
+        position: absolute;
+        bottom: 12%;
+        right: 6%;
+        width: 8%;
+        height: 9%;
+        transform: skew(-17deg);
+        background: repeating-linear-gradient(90deg, #342b48 0 0.65cqw, transparent 0.65cqw 1.55cqw);
+      }
+      .lcd:has(#reader:not([hidden])) .home-screen {
+        visibility: hidden;
+      }
+      #reader {
+        position: absolute;
+        inset: 1.4cqw 1.6cqw;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1cqw;
+      }
+      #reader h2 {
+        font: 3.5cqw/1 Jersey;
+      }
+      #reader .list {
+        display: grid;
+        gap: 0.45cqw;
+      }
+      #reader .list button,
+      #reader .back {
+        border: none;
+        font-weight: 400;
+        font-size: 2.7cqw;
+        line-height: 1.1;
+        padding: 0.45cqw 0.7cqw;
+        border-radius: 0.3cqw;
+      }
+      #reader .list button[aria-current],
+      #reader .back[aria-current] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .reading-actions {
+        display: flex;
+        gap: 0.8cqw;
+        align-items: center;
+        margin-top: auto;
+      }
+      #reader .back {
+        gap: 0.3em;
+        margin-right: auto;
+      }
+      #reader a[aria-current] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      #reader .back svg {
+        transform: rotate(180deg);
+        width: 1em;
+        height: 1em;
+      }
+      #reader .link,
+      #reader a {
+        font: 2.7cqw/1 Jersey;
+        display: inline-flex;
+        padding: 0.5cqw 0.6cqw;
+        text-decoration: underline;
+        align-items: center;
+      }
+      #reader .copy {
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        font:
+          clamp(14px, 1.6cqw, 20px)/1.36 Space,
+          sans-serif;
+      }
+      #reader p {
+        margin-bottom: 0.6em;
+      }
+      #reader .list button:hover,
+      #reader .back:hover {
+        text-decoration: underline;
+      }
+      #reader .copy:has(.list) {
+        font: inherit;
+      }
+      .pocket-help {
+        font-weight: 600;
+        gap: 1em;
+        flex-wrap: wrap;
+        font-size: clamp(14px, 1.3vw, 20px);
+      }
+      .pocket-help button {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        min-height: 36px;
+      }
+      [data-theme='pocket'] dialog {
+        border: 4px solid var(--ink);
+        box-shadow: 6px 6px var(--ink);
+      }
+      [data-theme='pocket'] dialog h2 {
+        font: 40px/0.9 Jersey;
+        letter-spacing: 0;
+      }
+      @media (max-width: 660px) {
+        .device {
+          max-width: 430px;
+          padding: 5% 0 9%;
+          grid-template-columns: 1fr 1fr;
+          gap: 4cqw 0;
+          border-radius: 9% 9% 16% 9% / 6% 6% 12% 6%;
+        }
+        .device:before,
+        .device:after {
+          height: 2%;
+          top: -2.8%;
+        }
+        .bezel {
+          grid-area: 1/1/2/3;
+          margin: 0 5%;
+          padding: 4cqw;
+          border-width: 0.8cqw;
+        }
+        .lcd {
+          padding: 3cqw 4cqw 4cqw;
+        }
+        .home-screen h2 {
+          font-size: 10cqw;
+          margin: 3cqw 0;
+        }
+        .status {
+          font-size: 4.2cqw;
+          padding-bottom: 1.8cqw;
+        }
+        #choices button {
+          font-size: 5.3cqw;
+          min-height: 8.8cqw;
+        }
+        #reader {
+          inset: 3cqw;
+          gap: 2cqw;
+        }
+        #reader h2 {
+          font-size: 6.5cqw;
+        }
+        #reader .list button,
+        #reader .back,
+        #reader .link,
+        #reader a {
+          font-size: 5cqw;
+          min-height: 8.5cqw;
+        }
+        #reader .list button,
+        #reader .back {
+          padding: 0.7cqw 1cqw;
+        }
+        .pad,
+        .keys {
+          width: 68%;
+        }
+        .pad button {
+          border-width: 0.7cqw;
+        }
+        .pad button:before {
+          border-width: 2cqw;
+          border-bottom-width: 3cqw;
+          margin-top: -3cqw;
+        }
+        .keys button {
+          font-size: 8cqw;
+          border-width: 0.7cqw;
+        }
+        .speaker {
+          bottom: 4%;
+          right: 10%;
+          height: 5%;
+          width: 14%;
+        }
+        .led {
+          display: none;
+        }
+        .pocket-help {
+          gap: 0 1em;
+          margin-inline: 7%;
+        }
+        .pocket-help span {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="studio">
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="prompt" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8" /></symbol>
+      <symbol id="dpad" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" /></symbol>
+      <symbol id="flag" viewBox="0 0 24 24">
+        <path d="M5 22V3c5-5 9 4 15 0v12c-6 4-10-5-15 0M10 3v11m5-9v10M5 9c5-5 9 4 15 0" />
+      </symbol>
+    </svg>
+    <nav class="switcher" aria-label="Compare designs">
+      <a href="#studio" aria-current="page">
+        <svg aria-hidden="true"><use href="#prompt" /></svg>
+        Night Shift
+      </a>
+      <a href="#garage">
+        <svg aria-hidden="true"><use href="#flag" /></svg>
+        Redline
+      </a>
+      <a href="#pocket">
+        <svg aria-hidden="true"><use href="#dpad" /></svg>
+        Pocket
+      </a>
+    </nav>
+    <main>
+      <section id="studio">
+        <header>
+          <span class="handle row">
+            <svg aria-hidden="true"><use href="#prompt" /></svg>
+            khaneliman
+          </span>
+        </header>
+        <div class="room">
+          <img
+            src="studio.webp"
+            alt="A rain-soaked city beyond a desk with two monitors, a radio and a cat on the windowsill."
+          />
+          <button id="radio" class="pin" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 17V5l11-2v12M9 9l11-2" />
+              <ellipse cx="6" cy="17" rx="3" ry="2.5" />
+              <ellipse cx="17" cy="15" rx="3" ry="2.5" />
+            </svg>
+            <span>Radio</span>
+            <i class="hit" aria-hidden="true"></i>
+          </button>
+          <button id="terminal" class="pin" data-page="projects">
+            <svg aria-hidden="true"><use href="#prompt" /></svg>
+            Projects
+            <i class="hit" aria-hidden="true"></i>
+          </button>
+          <button id="cat" class="pin">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20S2 14 2 8.5A5 5 0 0 1 12 7a5 5 0 0 1 10 1.5C22 14 12 20 12 20Z" />
+            </svg>
+            Pet cat
+            <i class="hit" aria-hidden="true"></i>
+          </button>
+          <span id="love" hidden role="status" aria-label="The cat purrs">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20S2 14 2 8.5A5 5 0 0 1 12 7a5 5 0 0 1 10 1.5C22 14 12 20 12 20Z" />
+            </svg>
+          </span>
+        </div>
+        <div class="desk">
+          <div>
+            <h1>Austin Horstman</h1>
+            <p>
+              Software engineer and gamer in Wisconsin. I modernize .NET apps at work and build open-source tools at
+              home.
+            </p>
+          </div>
+          <div class="list" aria-label="Featured projects"></div>
+        </div>
+      </section>
+      <section id="garage" hidden>
+        <header><div class="badge" aria-label="AH">AH</div></header>
+        <div class="poster">
+          <h1 class="race-name">
+            Austin
+            <span>Horstman</span>
+          </h1>
+          <img src="coupe.webp" alt="Illustrated number 07 race car with a lightning stripe." />
+        </div>
+        <div class="race-strip">
+          <span>Software engineer</span>
+          <span class="checker"></span>
+          <span>Gamer</span>
+        </div>
+        <div class="garage-info">
+          <div class="shifter">
+            <button aria-label="Previous project">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <span id="counter"></span>
+            <button aria-label="Next project">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <article aria-live="polite">
+            <h2></h2>
+            <p></p>
+          </article>
+          <button id="read">
+            View project
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <section id="pocket" hidden>
+        <h1 class="pocket-title">
+          <svg aria-hidden="true"><use href="#dpad" /></svg>
+          Pocket Portfolio
+        </h1>
+        <div class="device">
+          <span class="led"></span>
+          <div class="pad" aria-label="Directional pad">
+            <button aria-label="Up"></button>
+            <button aria-label="Right"></button>
+            <button aria-label="Down"></button>
+            <button aria-label="Left"></button>
+          </div>
+          <div class="bezel">
+            <div class="lcd">
+              <div class="home-screen">
+                <div class="row status">
+                  Software engineer &amp; gamer
+                  <svg viewBox="0 0 30 18" aria-hidden="true">
+                    <path d="M2 2h24v14H2zM29 7v4M6 5v8m4-8v8m4-8v8m4-8v8m4-8v8" />
+                  </svg>
+                </div>
+                <h2>
+                  Austin
+                  <br />
+                  Horstman
+                </h2>
+                <img src="bot.webp" alt="Pixel robot wearing headphones and coding on a laptop." />
+                <div id="choices">
+                  <button data-page="projects">Projects</button>
+                  <button data-page="about">About</button>
+                  <button data-page="resume">Résumé</button>
+                  <button data-page="contact">Contact</button>
+                </div>
+              </div>
+              <div id="reader" hidden>
+                <h2 id="screen-title"></h2>
+                <div class="copy" tabindex="0" role="region" aria-labelledby="screen-title"></div>
+                <div class="reading-actions">
+                  <button class="back">
+                    <svg aria-hidden="true"><use href="#arrow" /></svg>
+                    Back
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="keys">
+            <button aria-label="B: Back">B</button>
+            <button aria-label="A: Open selection">A</button>
+          </div>
+          <span class="speaker"></span>
+        </div>
+        <div class="row pocket-help">
+          <span>Tap the screen or use the arrow keys and Enter.</span>
+          <button id="color">Change shell</button>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+      </button>
+      <h2 id="title"></h2>
+      <div id="details"></div>
+    </dialog>
+    <template id="links">
+      <nav aria-label="Portfolio">
+        <button data-page="about">About</button>
+        <button data-page="resume">Résumé</button>
+        <a href="https://github.com/khaneliman">
+          GitHub
+          <svg aria-hidden="true"><use href="#out" /></svg>
+        </a>
+        <button class="contact" data-page="contact">Contact</button>
+      </nav>
+    </template>
+    <template id="projectList">
+      <button>
+        <span></span>
+        <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </button>
+    </template>
+    <script>
+      const pages = {
+        farm: {
+          title: 'FarmLink Modernization',
+          summary: 'A new web interface for a 40-year-old insurance platform.',
+          body: 'Our six-person team replaced SECURA’s desktop rating and quoting interface in 90 days using Blazor and .NET. All 1,369 parity tests passed without a single rating changing.',
+          url: 'https://austinhorstman.dev/projects/professional/nri-na/farmlink-modernization',
+          link: 'Read case study',
+          paint: '#ed3024',
+          hue: 0,
+        },
+        nix: {
+          title: 'Khanelinix',
+          summary: 'One Nix configuration for macOS, NixOS and WSL.',
+          body: 'I keep my desktop, shell and development tools in one repository. Home Manager handles my user settings, while separate modules cover the differences between machines.',
+          url: 'https://github.com/khaneliman/khanelinix',
+          link: 'View repository',
+          paint: '#146098',
+          hue: 206,
+        },
+        desk: {
+          title: 'Underwriting Workbench',
+          summary: 'Turning incoming email and attachments into structured records.',
+          body: 'I helped build the interface and APIs for SECURA’s underwriting team. AI classifies the incoming files, and underwriters can review and correct the results instead of copying details into spreadsheets.',
+          url: 'https://austinhorstman.dev/projects/professional/nri-na/underwriting-workbench',
+          link: 'Read case study',
+          paint: '#642cb1',
+          hue: 260,
+        },
+        about: {
+          title: 'About me',
+          body: 'I’m Austin Horstman, a solution architect at NRI-NA in Wisconsin. I help teams bring older software to the web. Outside work, I’m a gamer and a contributor to Nixpkgs, Home Manager and Nixvim.',
+          url: 'https://austinhorstman.dev/personal/about',
+          link: 'More about me',
+        },
+        resume: {
+          title: 'Résumé',
+          body: 'I started out repairing computers at Geek Squad and worked as a programmer at West Corporation. In 2017 I joined Skyline Technologies. Through Core BTS and now NRI-NA, I’ve gone from software engineer to solution architect.',
+          url: 'https://austinhorstman.dev/personal/resume',
+          link: 'Full résumé',
+        },
+        contact: {
+          title: 'Contact',
+          body: 'For project and consulting conversations, reach me on LinkedIn. For Nix and developer tools, you can find me on GitHub as khaneliman.',
+          url: 'https://linkedin.com/in/austin-horstman-94963a76',
+          link: 'LinkedIn',
+        },
+        projects: { title: 'Projects' },
+      };
+      const projects = ['farm', 'nix', 'desk'];
+      const $ = (selector) => document.querySelector(selector);
+      const dialog = $('dialog');
+      for (const header of document.querySelectorAll('header')) header.append($('#links').content.cloneNode(true));
+      for (const key of projects) {
+        const item = $('#projectList').content.cloneNode(true);
+        item.querySelector('button').dataset.page = key;
+        item.querySelector('span').textContent = pages[key].title;
+        $('.list').append(item);
+      }
+      function fillPage(key, detail, links = detail) {
+        const page = pages[key];
+        detail.replaceChildren();
+        if (key === 'projects') {
+          detail.append($('.list').cloneNode(true));
+        } else {
+          for (const copy of [page.summary, page.body]) {
+            if (!copy) continue;
+            const p = document.createElement('p');
+            p.textContent = copy;
+            detail.append(p);
+          }
+          const link = document.createElement('a');
+          link.href = page.url;
+          link.className = 'link';
+          link.textContent = page.link;
+          links.append(link);
+          if (key === 'contact') links.append($('#studio nav a').cloneNode(true));
+        }
+      }
+      function showPage(key) {
+        if (!$('#pocket').hidden) {
+          openScreen(key);
+          return;
+        }
+        $('#title').textContent = pages[key].title;
+        fillPage(key, $('#details'));
+        if (!dialog.open) dialog.showModal();
+        $('.close').focus();
+      }
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-page]');
+        if (trigger) showPage(trigger.dataset.page);
+      });
+      $('.close').onclick = () => dialog.close();
+      dialog.onclick = (event) => {
+        if (event.target === dialog) dialog.close();
+      };
+
+      let heartTimer;
+      $('#cat').onclick = () => {
+        clearTimeout(heartTimer);
+        $('#love').hidden = false;
+        $('#love')
+          .getAnimations()
+          .forEach((animation) => {
+            animation.currentTime = 0;
+          });
+        heartTimer = setTimeout(() => ($('#love').hidden = true), 1800);
+      };
+      const radio = $('#radio');
+      let audio, beat;
+      function stopRadio() {
+        clearInterval(beat);
+        audio?.close();
+        audio = null;
+        radio.ariaPressed = false;
+        radio.querySelector('span').textContent = 'Radio';
+      }
+      radio.hidden = !window.AudioContext;
+      radio.onclick = () => {
+        if (audio) return stopRadio();
+        audio = new AudioContext();
+        radio.ariaPressed = true;
+        radio.querySelector('span').textContent = 'Stop';
+        const notes = [
+          220, 329.63, 440, 493.88, 392, 329.63, 246.94, 196, 174.61, 261.63, 329.63, 392, 293.66, 261.63, 196, 164.81,
+        ];
+        let i = 0;
+        function play() {
+          const tone = audio.createOscillator(),
+            volume = audio.createGain(),
+            now = audio.currentTime;
+          tone.frequency.value = notes[i];
+          i = (i + 1) % notes.length;
+          volume.gain.setValueAtTime(0, now);
+          volume.gain.linearRampToValueAtTime(0.055, now + 0.08);
+          volume.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+          tone.connect(volume).connect(audio.destination);
+          tone.start();
+          tone.stop(now + 1.8);
+        }
+        play();
+        beat = setInterval(play, 360);
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopRadio();
+      });
+
+      let project = 0;
+      function shift(delta) {
+        project = (project + delta + projects.length) % projects.length;
+        const item = pages[projects[project]];
+        $('#counter').textContent = [project + 1, projects.length].map((n) => String(n).padStart(2, '0')).join(' / ');
+        $('#garage h2').textContent = item.title;
+        $('#garage p').textContent = item.summary;
+        $('#garage').style.setProperty('--paint', item.paint);
+        $('#garage').style.setProperty('--hue', item.hue + 'deg');
+      }
+      $('.shifter button').onclick = () => shift(-1);
+      $('.shifter button:last-child').onclick = () => shift(1);
+      $('#read').onclick = () => showPage(projects[project]);
+      shift(0);
+
+      const reader = $('#reader');
+      const copy = $('#reader .copy');
+      let screenKey = 'home';
+      let choices = [...document.querySelectorAll('#choices button')];
+      let selection = 0;
+      function select(index) {
+        selection = (index + choices.length) % choices.length;
+        choices.forEach((item, i) => {
+          if (i === selection) item.setAttribute('aria-current', 'true');
+          else item.removeAttribute('aria-current');
+        });
+      }
+      select(0);
+      function openScreen(key, selected = 0) {
+        screenKey = key;
+        reader.hidden = key === 'home';
+        if (!reader.hidden) {
+          $('#reader h2').textContent = pages[key].title;
+          const actions = $('.reading-actions');
+          actions.querySelectorAll('a').forEach((link) => link.remove());
+          fillPage(key, copy, actions);
+          copy.scrollTop = 0;
+        }
+        choices = [...document.querySelectorAll(reader.hidden ? '#choices button' : '#reader button,#reader a')];
+        select(selected);
+        choices[selection].focus();
+      }
+      function back() {
+        if (projects.includes(screenKey)) openScreen('projects', projects.indexOf(screenKey));
+        else if (screenKey === 'home') select(selection - 1);
+        else
+          openScreen(
+            'home',
+            [...document.querySelectorAll('#choices button')].findIndex((choice) => choice.dataset.page === screenKey),
+          );
+      }
+      function move(direction, vertical) {
+        if (vertical && screenKey !== 'home' && screenKey !== 'projects') {
+          copy.scrollBy({ top: direction * copy.clientHeight * 0.75 });
+          return;
+        }
+        select(selection + direction);
+        choices[selection].focus();
+      }
+      $('.device').addEventListener('focusin', (event) => {
+        const index = choices.indexOf(event.target);
+        if (index >= 0) select(index);
+      });
+      document.querySelectorAll('.pad button').forEach((button, i) => {
+        button.onclick = () => move([-1, 1, 1, -1][i], i % 2 === 0);
+      });
+      $('.keys button:last-child').onclick = () => choices[selection].click();
+      $('.keys button').onclick = back;
+      $('#reader .back').onclick = back;
+      const finishes = [
+        ['#a4efd9', '#448c83', '#74c0b4'],
+        ['#ffb6ca', '#bc668b', '#db8ca8'],
+        ['#ffe9b9', '#d49762', '#e0bb88'],
+      ];
+      let finish = 0;
+      $('#color').onclick = () => {
+        const tokens = ['--case', '--shadow', '--well'];
+        tokens.forEach((token, i) => $('.device').style.setProperty(token, finishes[finish][i]));
+        finish = (finish + 1) % finishes.length;
+      };
+      document.addEventListener('keydown', (event) => {
+        if (dialog.open || event.altKey || event.metaKey || event.ctrlKey || event.target.closest('.switcher')) return;
+        if (!$('#pocket').hidden) {
+          if (['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'].includes(event.key)) {
+            event.preventDefault();
+            move(['ArrowUp', 'ArrowLeft'].includes(event.key) ? -1 : 1, ['ArrowUp', 'ArrowDown'].includes(event.key));
+          } else if (event.key === 'Escape' && screenKey !== 'home') back();
+          else if (event.key === 'Enter' && event.target === document.body) choices[selection].click();
+        }
+        if (!$('#garage').hidden) {
+          if (event.key === 'ArrowLeft') shift(-1);
+          if (event.key === 'ArrowRight') shift(1);
+        }
+      });
+      function switchDesign(hash) {
+        const target = ['#pocket', '#garage'].includes(hash) ? hash : '#studio';
+        if (target !== '#studio') stopRadio();
+        document.body.dataset.theme = target.slice(1);
+        for (const section of document.querySelectorAll('main>section')) section.hidden = '#' + section.id !== target;
+        for (const link of document.querySelectorAll('.switcher a')) {
+          if (link.hash === target) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        if (dialog.open) dialog.close();
+        window.scrollTo(0, 0);
+      }
+      document.querySelectorAll('.switcher a').forEach(
+        (link) =>
+          (link.onclick = (event) => {
+            if (window !== window.top || link.hash === location.hash) {
+              event.preventDefault();
+              switchDesign(link.hash);
+            }
+          }),
+      );
+      window.addEventListener('hashchange', () => switchDesign(location.hash));
+      switchDesign(location.hash);
+    </script>
+  </body>
+</html>
