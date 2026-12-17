@@ -1,4 +1,4 @@
-@if (isOpen()) {
+@if (terminal.isOpen()) {
   <div
     class="term-backdrop fixed inset-0 z-[120] flex items-center justify-center bg-[var(--color-night)]/70 p-4 backdrop-blur-sm"
     (click)="onBackdropClick($event)"
@@ -8,7 +8,7 @@
       class="term-window flex h-[28rem] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-teal-500/30 bg-[var(--color-night)] font-mono text-sm text-teal-100 shadow-2xl shadow-[color:var(--color-night)]/60"
       role="dialog"
       aria-modal="true"
-      aria-label="Hidden terminal"
+      aria-label="Terminal"
     >
       <div class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
         <span class="h-3 w-3 rounded-full bg-rose-500/80" aria-hidden="true"></span>
@@ -17,7 +17,7 @@
         <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-slate-400">khaneliman&#64;portfolio: ~</span>
         <button
           type="button"
-          (click)="close()"
+          (click)="terminal.close()"
           class="ml-auto rounded px-1.5 text-[11px] uppercase tracking-widest text-slate-500 hover:text-slate-200"
           aria-label="Close terminal"
         >
@@ -41,7 +41,7 @@
           #cmdInput
           type="text"
           [value]="command()"
-          (input)="command.set($any($event.target).value)"
+          (input)="command.set(cmdInput.value)"
           (keydown.enter)="submit()"
           autocomplete="off"
           autocapitalize="off"

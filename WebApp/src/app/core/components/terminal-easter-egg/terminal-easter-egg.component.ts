@@ -1,6 +1,16 @@
-import { ChangeDetectionStrategy, Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { isEditableTarget } from '../../../shared/services/keyboard-shortcuts.helpers';
+import { TerminalService } from '../../../shared/services/terminal.service';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { matchesSequence, pushKey } from './konami';
 import { runTerminalCommand } from './terminal-commands';
@@ -10,12 +20,6 @@ interface TerminalLine {
   text: string;
 }
 
-/**
- * Hidden shell revealed by the Konami code (↑↑↓↓←→←→ B A). A global keydown
- * listener accumulates a rolling buffer while closed; once open, the input
- * owns keys. Escape or the close button dismisses it. The boot/cursor motion
- * is disabled under prefers-reduced-motion in the stylesheet.
- */
 @Component({
   selector: 'app-terminal-easter-egg',
   templateUrl: './terminal-easter-egg.component.html',
@@ -23,7 +27,7 @@ interface TerminalLine {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown)': 'onKeydown($event)',
-    '(document:keydown.escape)': 'onEscape()',
+    '(document:keydown.escape)': 'terminal.close()',
   },
 })
 export class TerminalEasterEggComponent {
@@ -32,7 +36,7 @@ export class TerminalEasterEggComponent {
   private readonly commandInput = viewChild<ElementRef<HTMLInputElement>>('cmdInput');
   private readonly scrollRegion = viewChild<ElementRef<HTMLElement>>('scrollRegion');
 
-  readonly isOpen = signal(false);
+  protected readonly terminal = inject(TerminalService);
   readonly lines = signal<TerminalLine[]>([]);
   readonly command = signal('');
 
@@ -40,30 +44,30 @@ export class TerminalEasterEggComponent {
 
   constructor() {
     effect(() => {
+      if (!this.terminal.isOpen()) return;
+      this.buffer = [];
+      this.command.set('');
+      this.lines.set([
+        { kind: 'out', text: 'khanelinix tty' },
+        { kind: 'out', text: "type 'help' for commands, 'exit' to leave." },
+      ]);
+    });
+
+    afterRenderEffect(() => {
       this.lines();
-      if (!this.isOpen()) return;
-      queueMicrotask(() => {
-        this.commandInput()?.nativeElement.focus();
-        const region = this.scrollRegion()?.nativeElement;
-        if (region) region.scrollTop = region.scrollHeight;
-      });
+      this.commandInput()?.nativeElement.focus();
+      const region = this.scrollRegion()?.nativeElement;
+      if (region) region.scrollTop = region.scrollHeight;
     });
   }
 
   onKeydown(event: KeyboardEvent): void {
-    if (this.isOpen()) return;
+    if (this.terminal.isOpen()) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (isEditableTarget(event.target)) return;
 
     this.buffer = pushKey(this.buffer, event.key);
-    if (matchesSequence(this.buffer)) {
-      this.buffer = [];
-      this.boot();
-    }
-  }
-
-  onEscape(): void {
-    if (this.isOpen()) this.close();
+    if (matchesSequence(this.buffer)) this.terminal.open();
   }
 
   submit(): void {
@@ -79,25 +83,12 @@ export class TerminalEasterEggComponent {
     if (result.toggleTheme) this.theme.toggleTheme();
     if (result.setPalette) this.theme.setThemeName(result.setPalette);
     if (result.navigate) void this.router.navigateByUrl(result.navigate);
-    if (result.close) this.close();
+    if (result.close) this.terminal.close();
 
     this.command.set('');
-  }
-
-  close(): void {
-    this.isOpen.set(false);
   }
 
   onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) this.close();
-  }
-
-  private boot(): void {
-    this.lines.set([
-      { kind: 'out', text: 'khanelinix tty — you found the secret shell.' },
-      { kind: 'out', text: "type 'help' for commands, 'exit' to leave." },
-    ]);
-    this.command.set('');
-    this.isOpen.set(true);
+    if (event.target === event.currentTarget) this.terminal.close();
   }
 }
