@@ -417,6 +417,7 @@ $tokyo-night-light: theme-map(
       'surface': 'bg',
       'surface-raised': 'bg',
       'surface-muted': 'bg_dark',
+      'muted': color.mix(map.get($tokyo-night-night, 'bg_dark'), map.get($tokyo-night-day, 'fg_dark'), 25%),
       'night': map.get($tokyo-night-night, 'bg_dark'),
       'on-night': map.get($tokyo-night-night, 'fg'),
       'hero-start': map.get($tokyo-night-night, 'bg'),
@@ -578,8 +579,8 @@ $gruvbox-dark: theme-map(
 // --- Solarized -----------------------------------------------------------------
 // altercation/solarized. Usage notes: light mode is base3 background, base2
 // highlights, base00 body text, base01 emphasis, base1 comments; dark mode
-// inverts to base03, base02, base0, base1, base01. Secondary text uses the body
-// tone because the comment tone (2.5:1) is meant for code comments.
+// inverts to base03, base02, base0, base1, base01. Use the emphasis tones
+// for text, adjusted to retain 4.5:1 contrast on raised surfaces.
 $solarized: (
   'base03': #002b36,
   'base02': #073642,
@@ -638,8 +639,8 @@ $solarized-light: theme-map(
       'surface': 'base2',
       'surface-raised': 'base3',
       'surface-muted': 'base2',
-      'ink': 'base00',
-      'muted': 'base00',
+      'ink': 'base03',
+      'muted': color.mix(map.get($solarized, 'base03'), map.get($solarized, 'base01'), 10%),
       'border': 'base2',
       'white': 'base3',
       'black': 'base03',
@@ -658,8 +659,8 @@ $solarized-dark: theme-map(
       'surface': 'base03',
       'surface-raised': 'base02',
       'surface-muted': 'base03',
-      'ink': 'base0',
-      'muted': 'base0',
+      'ink': 'base2',
+      'muted': 'base1',
       'border': 'base02',
       'white': 'base1',
       'black': #000000,
