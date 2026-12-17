@@ -1,0 +1,12 @@
+@use '../../../../reader';
+
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+}
+
+h3 .text-link {
+  display: inline;
+}

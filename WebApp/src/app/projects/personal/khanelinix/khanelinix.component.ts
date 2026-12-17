@@ -1,156 +1,74 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import {
-  heroCalendar,
-  heroCodeBracket,
-  heroCog6Tooth,
-  heroComputerDesktop,
-  heroGlobeAlt,
-  heroHome,
-  heroShieldCheck,
-  heroUsers,
-  heroWrenchScrewdriver,
-} from '@ng-icons/heroicons/outline';
-import { BulletListComponent, BulletListItem } from '../../../shared/components/bullet-list/bullet-list.component';
-import {
-  PersonalCaseStudyMeta,
-  PersonalCaseStudyShellComponent,
-  PersonalCaseStudyStat,
-} from '../shared/personal-case-study-shell.component';
+import { PersonalCaseStudy, PersonalCaseStudyShellComponent } from '../shared/personal-case-study-shell.component';
 
-const keyFeatures: BulletListItem[] = [
-  {
-    text: 'Modular system configuration across macOS, NixOS, and Windows Subsystem for Linux (WSL).',
-  },
-  {
-    text: 'Comprehensive Home Manager configurations for reproducible user environments.',
-  },
-  {
-    text: 'Custom Neovim configuration integration (Khanelivim).',
-  },
-  {
-    text: 'Secret management with sops-nix for secure configuration.',
-  },
-  {
-    text: 'Continuous integration and caching support with Cachix.',
-  },
-  {
-    text: 'Organization through flake-parts for modular maintainability.',
-  },
+const supportedPlatforms = [
+  'macOS with nix-darwin integration.',
+  'NixOS with custom system configurations.',
+  'Windows Subsystem for Linux (WSL).',
 ];
-
-const technicalHighlights: BulletListItem[] = [
-  {
-    text: 'Advanced declarative system configuration with Nix flakes.',
-  },
-  {
-    text: 'Cross-platform consistency across Linux/macOS/WSL boundaries.',
-  },
-  {
-    text: 'Custom library functions extending nixpkgs and system behavior.',
-  },
-  {
-    text: 'Reproducible development environment setup for day-to-day workflows.',
-  },
-  {
-    text: 'Modern desktop configurations using Hyprland and Wayland.',
-  },
-];
-
-const supportedPlatforms: BulletListItem[] = [
-  {
-    text: 'macOS with nix-darwin integration.',
-  },
-  {
-    text: 'NixOS with custom system configurations.',
-  },
-  {
-    text: 'Windows Subsystem for Linux (WSL).',
-  },
-  {
-    text: 'Consistent Home Manager behavior across all supported systems.',
-  },
-];
-
-const khanelinixTechnologies = [
-  'Nix',
-  'NixOS',
-  'Nix-Darwin',
-  'Home Manager',
-  'Flake Parts',
-  'Hyprland',
-  'Wayland',
-  'sops-nix',
-  'Cachix',
-];
-
-const khanelinixStarted = 'March 2023';
 
 @Component({
   selector: 'app-khanelinix',
-  templateUrl: './khanelinix.component.html',
+  imports: [PersonalCaseStudyShellComponent],
+  template: '<app-personal-case-study-shell [study]="study" />',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIconComponent, BulletListComponent, PersonalCaseStudyShellComponent],
-  providers: [
-    provideIcons({
-      heroCodeBracket,
-      heroCog6Tooth,
-      heroComputerDesktop,
-      heroGlobeAlt,
-      heroHome,
-      heroShieldCheck,
-      heroCalendar,
-      heroUsers,
-      heroWrenchScrewdriver,
-    }),
-  ],
 })
 export class KhanelinixComponent {
-  readonly title = 'Khanelinix';
-  readonly description =
-    'A personal Nix system that unifies workstation and user environment management across macOS, NixOS, and WSL with explicit modular boundaries.';
-  readonly repositoryUrl = 'https://github.com/khaneliman/khanelinix';
-  readonly technologies = khanelinixTechnologies;
-
-  readonly evidence: PersonalCaseStudyMeta[] = [
-    {
-      label: 'Platforms',
-      value: `${supportedPlatforms.length}`,
-      icon: 'heroGlobeAlt',
-    },
-    {
-      label: 'Configuration Scope',
-      value: 'System + User',
-      icon: 'heroHome',
-    },
-    {
-      label: 'Primary Domain',
-      value: 'Infrastructure',
-      icon: 'heroCodeBracket',
-    },
-    {
-      label: 'Started',
-      value: khanelinixStarted,
-      icon: 'heroCalendar',
-    },
-  ];
-
-  readonly sideStats: PersonalCaseStudyStat[] = [
-    {
-      label: 'Systems Focus',
-      value: `${khanelinixTechnologies.length} technologies selected to support a consistent multi-platform workflow.`,
-    },
-    {
-      label: 'Design Direction',
-      value: 'Modular flakes and reusable patterns to keep environments predictable across OS boundaries.',
-    },
-    {
-      label: 'Practical Impact',
-      value: 'A single configuration model for desktop, terminal, and dotfiles that travels with your tools.',
-    },
-  ];
-
-  readonly keyFeatures = keyFeatures;
-  readonly technicalHighlights = technicalHighlights;
-  readonly supportedPlatforms = supportedPlatforms;
+  protected readonly study: PersonalCaseStudy = {
+    title: 'Khanelinix',
+    description:
+      'A personal Nix system that unifies workstation and user environment management across macOS, NixOS, and WSL with explicit modular boundaries.',
+    repositoryUrl: 'https://github.com/khaneliman/khanelinix',
+    technologies: [
+      'Nix',
+      'NixOS',
+      'Nix-Darwin',
+      'Home Manager',
+      'Flake Parts',
+      'Hyprland',
+      'Wayland',
+      'sops-nix',
+      'Cachix',
+    ],
+    facts: [
+      { label: 'Platforms', value: `${supportedPlatforms.length}` },
+      { label: 'Configuration Scope', value: 'System + User' },
+      { label: 'Primary Domain', value: 'Infrastructure' },
+      { label: 'Started', value: 'March 2023' },
+    ],
+    overview:
+      'Khanelinix is a personal Nix-based system for reproducible cross-platform environments. It coordinates system and user configuration using Nix flakes and modular composition patterns across macOS, NixOS, and WSL. Home Manager keeps my desktop, terminal, and dotfiles consistent across those systems.',
+    sections: [
+      {
+        title: 'Key Features',
+        items: [
+          'Modular system configuration across macOS, NixOS, and Windows Subsystem for Linux (WSL).',
+          'Comprehensive Home Manager configurations for reproducible user environments.',
+          'Custom Neovim configuration integration (Khanelivim).',
+          'Secret management with sops-nix for secure configuration.',
+          'Continuous integration and caching support with Cachix.',
+          'Organization through flake-parts for modular maintainability.',
+        ],
+      },
+      {
+        title: 'Technical Architecture',
+        items: [
+          'Advanced declarative system configuration with Nix flakes.',
+          'Cross-platform consistency across Linux/macOS/WSL boundaries.',
+          'Custom library functions extending nixpkgs and system behavior.',
+          'Reproducible development environment setup for day-to-day workflows.',
+          'Modern desktop configurations using Hyprland and Wayland.',
+        ],
+      },
+      { title: 'Supported Platforms', items: supportedPlatforms },
+      {
+        title: 'Practical Impact',
+        items: [
+          'Kept configurations portable across Linux/macOS/WSL for smoother workstation resets and lower setup overhead.',
+          'Encapsulated secret handling and activation behavior into reproducible modules.',
+          'Reduced system drift by expressing environment setup as composable, reviewable code.',
+        ],
+      },
+    ],
+  };
 }
