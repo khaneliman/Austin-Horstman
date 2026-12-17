@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Austin Horstman | Skyline</title>
+    <style>
+      /*styles*/
+    </style>
+  </head>
+  <body>
+    <!--icons-->
+    <div id="site">
+      <header>
+        <div class="wrap bar">
+          <a href="#/home" class="brand" aria-label="khaneliman home">
+            <svg aria-hidden="true"><use href="#nix" /></svg>
+            khaneliman
+          </a>
+          <nav aria-label="Main" id="navigation"></nav>
+          <div class="tools">
+            <button id="search" aria-label="Search pages and projects" title="Search (Ctrl K)"></button>
+            <button id="terminal" title="Terminal" aria-label="Open terminal"></button>
+            <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="navigation"></button>
+          </div>
+        </div>
+        <div id="progress" aria-hidden="true"></div>
+      </header>
+      <main tabindex="-1"></main>
+      <footer class="wrap">
+        <button id="keys">
+          Keyboard shortcuts
+          <kbd>?</kbd>
+        </button>
+        <button id="colors">Change theme</button>
+        <a href="#/personal/contact">Contact</a>
+      </footer>
+    </div>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="dialog-head">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close"></button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <script type="application/json" id="snapshot">
+      /*data*/
+    </script>
+    <script>
+      /*bundle*/
+    </script>
+  </body>
+</html>
