@@ -2,15 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  heroArrowPath,
-  heroArrowRight,
-  heroArrowUpRight,
-  heroChevronRight,
-  heroCodeBracket,
-  heroDocumentText,
-  heroSquare3Stack3d,
-} from '@ng-icons/heroicons/outline';
+import { heroArrowPath, heroArrowRight, heroArrowUpRight } from '@ng-icons/heroicons/outline';
 import {
   CatalogueFilters,
   catalogueQuery,
@@ -20,10 +12,12 @@ import {
   technologies,
 } from './catalogue';
 
+import { ProjectListComponent } from './project-list.component';
+
 @Component({
   selector: 'app-project-catalogue',
-  imports: [RouterLink, NgIcon],
-  providers: [provideIcons({ heroArrowPath, heroArrowRight, heroArrowUpRight, heroChevronRight })],
+  imports: [RouterLink, NgIcon, ProjectListComponent],
+  providers: [provideIcons({ heroArrowPath, heroArrowRight, heroArrowUpRight })],
   styleUrl: './catalogue.component.scss',
   templateUrl: './catalogue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,7 +32,6 @@ export class CatalogueComponent {
       : this.route.snapshot.data['catalogueDefault'] === 'personal'
         ? 'personal'
         : 'all';
-  protected readonly glyphs = [heroArrowPath, heroSquare3Stack3d, heroCodeBracket, heroDocumentText];
   protected readonly selectors = [
     {
       key: 'kind',

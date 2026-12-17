@@ -28,33 +28,7 @@
   @if (!count()) {
     <p class="empty">No projects match these filters. Try another company or technology, or reset the filters.</p>
   }
-  @for (card of results().professional; track card.id; let i = $index) {
-    <article>
-      <a
-        class="entry"
-        [routerLink]="card.route"
-        [attr.aria-labelledby]="card.id"
-        [attr.aria-describedby]="card.id + '-context'"
-      >
-        <span class="glyph"><ng-icon [svg]="glyphs[i % glyphs.length]" size="1.28em" aria-hidden="true" /></span>
-        <div>
-          <h2 [id]="card.id">{{ card.title }}</h2>
-          <small [id]="card.id + '-context'"
-            >Professional · {{ card.company }}{{ card.isNew ? ' · New · In development' : '' }}</small
-          >
-          <p>{{ card.description }}</p>
-        </div>
-        <ng-icon name="heroChevronRight" size="1.28em" aria-hidden="true" />
-        @if (card.technologies.length) {
-          <ul class="tech-tags">
-            @for (technology of card.technologies; track technology) {
-              <li>{{ technology }}</li>
-            }
-          </ul>
-        }
-      </a>
-    </article>
-  }
+  <app-project-list [projects]="results().professional" />
   @for (card of results().personal; track card.id) {
     <article class="personal">
       <small>Personal · {{ card.category }} · {{ card.status }}</small>

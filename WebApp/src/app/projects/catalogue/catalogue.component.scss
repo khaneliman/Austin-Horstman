@@ -46,7 +46,6 @@ button {
 }
 
 button:hover,
-.entry:hover h2,
 summary:hover {
   color: var(--color-link);
 }
@@ -74,48 +73,6 @@ small {
 article p {
   max-width: 72ch;
   margin-top: 0.55em;
-  color: var(--color-muted);
-}
-
-.entry {
-  display: grid;
-  align-items: center;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.7em 1.4em;
-  padding-block: 1.55em;
-
-  &:hover {
-    background: var(--color-surface);
-  }
-
-  > ng-icon {
-    color: var(--color-muted);
-  }
-
-  .tech-tags {
-    grid-column: 2;
-  }
-}
-
-.glyph {
-  display: grid;
-  place-items: center;
-  width: 2.75em;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  color: var(--color-info);
-  background: color-mix(in srgb, currentColor 10%, var(--color-paper));
-}
-
-article:nth-of-type(4n + 2) .glyph {
-  color: var(--color-pink, #d85d9e);
-}
-
-article:nth-of-type(4n + 3) .glyph {
-  color: var(--color-link);
-}
-
-article:nth-of-type(4n + 4) .glyph {
   color: var(--color-muted);
 }
 
@@ -155,18 +112,6 @@ details ul {
 
     label:last-child {
       grid-column: 1 / -1;
-    }
-  }
-
-  .entry {
-    grid-template-columns: minmax(0, 1fr) auto;
-
-    .glyph {
-      display: none;
-    }
-
-    .tech-tags {
-      grid-column: 1;
     }
   }
 }

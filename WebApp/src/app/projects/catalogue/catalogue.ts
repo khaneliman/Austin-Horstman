@@ -7,13 +7,13 @@ export interface CatalogueFilters {
   technology: string;
 }
 const cards = getResumeProjectCards();
-const selected = selectProjectCards(cards, [
+export const selectedProjects = selectProjectCards(cards, [
   'nri-na/mulesoft-migrator',
   'nri-na/underwriting-workbench',
   'nri-na/farmlink-modernization',
   'nri-na/accident-health',
 ]);
-export const professionalCards = [...selected, ...cards.filter((card) => !selected.includes(card))];
+export const professionalCards = [...selectedProjects, ...cards.filter((card) => !selectedProjects.includes(card))];
 export const personalCards = generatePersonalProjectsGrid();
 export const companies = [...new Set(cards.map((card) => card.company))].sort();
 export const technologies = [

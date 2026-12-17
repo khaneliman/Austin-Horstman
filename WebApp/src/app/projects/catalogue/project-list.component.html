@@ -1,0 +1,37 @@
+@for (card of projects(); track card.id; let i = $index) {
+  <article>
+    <a
+      class="entry"
+      [class.compact]="compact()"
+      [routerLink]="card.route"
+      [attr.aria-labelledby]="card.id"
+      [attr.aria-describedby]="card.id + '-context'"
+    >
+      <span class="glyph"><ng-icon [svg]="glyphs[i % glyphs.length]" size="1.28em" aria-hidden="true" /></span>
+      <div>
+        @if (compact()) {
+          <h3 [id]="card.id">{{ card.title }}</h3>
+        } @else {
+          <h2 [id]="card.id">{{ card.title }}</h2>
+        }
+        <small [id]="card.id + '-context'"
+          >{{ compact() ? '' : 'Professional · ' }}{{ card.company
+          }}{{ card.isNew ? ' · New · In development' : '' }}</small
+        >
+        @if (!compact()) {
+          <p>{{ card.description }}</p>
+        }
+      </div>
+      <ng-icon [svg]="chevron" size="1.28em" aria-hidden="true" />
+      @if (card.technologies.length) {
+        <ul class="tech-tags">
+          @for (technology of card.technologies; track technology) {
+            @if (!compact() || $index < 2) {
+              <li>{{ technology }}</li>
+            }
+          }
+        </ul>
+      }
+    </a>
+  </article>
+}
