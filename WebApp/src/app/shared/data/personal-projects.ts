@@ -1,5 +1,24 @@
-import { PersonalProject } from '../components/personal-projects-grid/personal-projects-grid.component';
 import { GITHUB_METRICS } from './github-metrics';
+
+export interface PersonalProject {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  technologies: string[];
+  featured: boolean;
+  githubUrl?: string;
+  liveUrl?: string;
+  status: string;
+  startDate: string;
+  projects: {
+    name: string;
+    description: string;
+    route: string;
+    technologies: string[];
+  }[];
+  highlights: string[];
+}
 
 const [nixpkgsMetrics, homeManagerMetrics, nixvimMetrics, waybarMetrics] = [
   GITHUB_METRICS.repoMetrics.find((metric) => metric.repo === 'Nixpkgs'),

@@ -82,48 +82,6 @@ body {
   }
 }
 
-/* Editorial rule: hairline divider with a centered teal diamond marker.
-   Use within long sections where wave-separator would be too dramatic. */
-.editorial-rule {
-  position: relative;
-  height: 1px;
-  margin: 2.5rem auto;
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in srgb, var(--color-ink) 14%, transparent) 30%,
-    color-mix(in srgb, var(--color-ink) 14%, transparent) 70%,
-    transparent
-  );
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    background: var(--color-accent-cyan);
-    transform: translate(-50%, -50%) rotate(45deg);
-    box-shadow: 0 0 0 4px var(--color-paper);
-  }
-}
-
-.dark .editorial-rule {
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in srgb, var(--color-on-night) 16%, transparent) 30%,
-    color-mix(in srgb, var(--color-on-night) 16%, transparent) 70%,
-    transparent
-  );
-
-  &::after {
-    background: var(--color-accent-cyan);
-    box-shadow: 0 0 0 4px var(--color-night);
-  }
-}
-
 /* Print: hide app chrome and force ink-on-paper rendering globally. */
 @media print {
   app-navbar,
