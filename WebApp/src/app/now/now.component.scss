@@ -1,71 +1,81 @@
-.now-card {
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at top right,
-      color-mix(in srgb, var(--color-accent-cyan) 10%, transparent),
-      transparent 60%
-    );
-    opacity: 0;
-    transition: opacity 200ms ease-out;
-    pointer-events: none;
+section {
+  margin-bottom: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+article,
+.graph {
+  margin-block: 1.5em;
+}
+
+h3 {
+  font-size: 1.14em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+small {
+  color: var(--color-info);
+}
+
+p {
+  max-width: 72ch;
+  margin-top: 0.45em;
+  color: var(--color-muted);
+}
+
+.graph a {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr) 4ch auto;
+  gap: clamp(0.5em, 2vw, 1.5em);
+  align-items: center;
+  min-height: 3em;
+
+  &:hover {
+    color: var(--color-link);
   }
 
-  &:hover::before {
-    opacity: 1;
+  strong {
+    text-align: right;
+    font-family: var(--font-mono);
   }
 }
 
-.now-tag {
-  --tag-bg: color-mix(in srgb, var(--color-muted) 14%, transparent);
-  --tag-fg: var(--color-muted);
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-
-  &--release {
-    --tag-bg: color-mix(in srgb, var(--color-accent-warm) 18%, transparent);
-    --tag-fg: var(--color-amber-800);
+.track {
+  background: var(--color-surface-raised);
+  &,
+  span {
+    display: block;
+    height: 0.75em;
+    border-radius: 3px;
   }
-
-  &--feature {
-    --tag-bg: color-mix(in srgb, var(--color-accent-cyan) 18%, transparent);
-    --tag-fg: var(--color-teal-800);
-  }
-
-  &--workflow {
-    --tag-bg: color-mix(in srgb, var(--color-accent-strong) 16%, transparent);
-    --tag-fg: var(--color-purple-800);
-  }
-
-  &--upstream {
-    --tag-bg: color-mix(in srgb, var(--color-green-500) 16%, transparent);
-    --tag-fg: var(--color-green-800);
+  span {
+    background: linear-gradient(90deg, var(--color-info), var(--color-link));
   }
 }
 
-:host-context(.dark) .now-tag {
-  --tag-bg: color-mix(in srgb, var(--color-slate-300) 14%, transparent);
-  --tag-fg: var(--color-slate-50);
+details {
+  margin-top: 1.2em;
+}
 
-  &--release {
-    --tag-bg: color-mix(in srgb, var(--color-accent-warm) 16%, transparent);
-    --tag-fg: var(--color-amber-300);
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  &:hover {
+    color: var(--color-link);
   }
+}
 
-  &--feature {
-    --tag-bg: color-mix(in srgb, var(--color-accent-cyan) 18%, transparent);
-    --tag-fg: var(--color-teal-300);
-  }
+img {
+  margin-block: 1em;
+  padding: 1em;
+  background: white;
+  border-radius: 0.5em;
+}
 
-  &--workflow {
-    --tag-bg: color-mix(in srgb, var(--color-accent-strong) 18%, transparent);
-    --tag-fg: var(--color-purple-300);
-  }
-
-  &--upstream {
-    --tag-bg: color-mix(in srgb, var(--color-green-300) 18%, transparent);
-    --tag-fg: var(--color-green-300);
+@media (max-width: 40rem) {
+  .graph a {
+    grid-template-columns: 7.5em 1fr 4ch auto;
+    font-size: 0.9rem;
   }
 }

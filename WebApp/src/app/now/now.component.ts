@@ -1,31 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import {
-  heroArrowTopRightOnSquare,
-  heroBeaker,
-  heroBookOpen,
-  heroCodeBracket,
-  heroCpuChip,
-  heroSparkles,
-} from '@ng-icons/heroicons/outline';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroArrowUpRight } from '@ng-icons/heroicons/outline';
 import { GITHUB_METRICS } from '../shared/data/github-metrics';
 import { CountUpDirective } from '../shared/directives/count-up.directive';
 import { formatIsoDate } from '../shared/utils/date.utils';
 
-interface FocusItem {
-  eyebrow: string;
-  title: string;
-  body: string;
-  icon: string;
-}
-
-interface RepoActivity {
-  name: string;
-  href: string;
-  description: string;
-  mergedPrs: number;
-}
+const repositoryPaths: Record<string, string> = {
+  Nixpkgs: 'NixOS/nixpkgs',
+  'Home Manager': 'nix-community/home-manager',
+  Nixvim: 'nix-community/nixvim',
+  Waybar: 'Alexays/Waybar',
+};
 
 interface ShippedItem {
   title: string;
@@ -35,27 +21,13 @@ interface ShippedItem {
   tag: 'release' | 'feature' | 'maintenance' | 'workflow' | 'upstream';
 }
 
-interface ExploringItem {
-  title: string;
-  body: string;
-}
-
 @Component({
   selector: 'app-now',
   templateUrl: './now.component.html',
   styleUrl: './now.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgIconComponent, CountUpDirective],
-  providers: [
-    provideIcons({
-      heroSparkles,
-      heroCodeBracket,
-      heroBeaker,
-      heroBookOpen,
-      heroCpuChip,
-      heroArrowTopRightOnSquare,
-    }),
-  ],
+  imports: [RouterLink, NgIcon, CountUpDirective],
+  providers: [provideIcons({ heroArrowUpRight })],
 })
 export class NowComponent {
   readonly asOf = formatIsoDate(GITHUB_METRICS.asOf);
@@ -66,30 +38,22 @@ export class NowComponent {
   // matches the site accent and reads cleanly on both paper and slate.
   readonly heatmapUrl = `https://ghchart.rshah.org/179299/${this.githubUser}`;
 
-  readonly focusItems: FocusItem[] = [
+  readonly focusItems = [
     {
-      eyebrow: 'Day Job',
       title: 'Architecting an agentic legacy-modernization stack',
       body: 'Leading the SECURA Insurance MuleSoft → .NET migration at NRI-NA. Designing the analyze → document → implement → verify loop and the MCP servers, skills, and prompts that drive it.',
-      icon: 'heroCpuChip',
     },
     {
-      eyebrow: 'Open Source',
       title: 'Maintaining the Nix corner of the ecosystem',
-      body: 'Steady contributions across Nixpkgs, Home Manager, and Nixvim — module reliability, updater workflows, and contributor-facing quality work over headline features.',
-      icon: 'heroSparkles',
+      body: 'Steady contributions across Nixpkgs, Home Manager, and Nixvim: module reliability, updater workflows, and contributor-facing quality work over headline features.',
     },
     {
-      eyebrow: 'Tinkering',
-      title: 'Editorial portfolio rebuild',
-      body: 'Refining this site into a print-grade case-study reader. Recent work: split/compact/ledger variants, command palette, scroll-driven career timeline.',
-      icon: 'heroBeaker',
+      title: 'Rebuilding this portfolio',
+      body: 'Bringing the Skyline design into Angular, with keyboard navigation, a searchable command palette and a print-friendly résumé.',
     },
     {
-      eyebrow: 'Learning',
       title: 'Frontier-model behavior under repository-scale agents',
-      body: 'Tracking how Claude Sonnet 4.x, GPT-5.x, and Codex CLI handle long-context migrations — what holds, what drifts, where deterministic tooling has to step in.',
-      icon: 'heroBookOpen',
+      body: 'Tracking how Claude Sonnet 4.x, GPT-5.x, and Codex CLI handle long-context migrations: what holds, what drifts, where deterministic tooling has to step in.',
     },
   ];
 
@@ -146,7 +110,7 @@ export class NowComponent {
     upstream: 'Upstream',
   };
 
-  readonly exploring: ExploringItem[] = [
+  readonly exploring = [
     {
       title: 'Separated updater commits',
       body: 'Splitting batch-package updates into per-package commits so reviewers can land them independently and updaters can resume mid-batch.',
@@ -157,36 +121,21 @@ export class NowComponent {
     },
     {
       title: 'Portfolio reading-mode polish',
-      body: 'Pushing this site toward a print-grade case-study reader — progress bar, takeaways, and print stylesheet just landed.',
+      body: 'Making long case studies easier to read on screen and on paper, with a reading progress bar and key takeaways.',
     },
   ];
 
-  readonly openSourceRepos: RepoActivity[] = [
-    {
-      name: 'Nixpkgs',
-      href: 'https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Akhaneliman',
-      description: 'Package update bursts, metadata, updater + changelog workflows',
-      mergedPrs: GITHUB_METRICS.repoMetrics.find((r) => r.repo === 'Nixpkgs')?.mergedPrs ?? 0,
-    },
-    {
-      name: 'Home Manager',
-      href: 'https://github.com/nix-community/home-manager/pulls?q=is%3Apr+author%3Akhaneliman',
-      description: 'Module reliability, legacy compat, release workflow polish',
-      mergedPrs: GITHUB_METRICS.repoMetrics.find((r) => r.repo === 'Home Manager')?.mergedPrs ?? 0,
-    },
-    {
-      name: 'Nixvim',
-      href: 'https://github.com/nix-community/nixvim/pulls?q=is%3Apr+author%3Akhaneliman',
-      description: 'New plugin modules (AI/LSP), startup + runtime stability',
-      mergedPrs: GITHUB_METRICS.repoMetrics.find((r) => r.repo === 'Nixvim')?.mergedPrs ?? 0,
-    },
-    {
-      name: 'Waybar',
-      href: 'https://github.com/Alexays/Waybar/pulls?q=is%3Apr+author%3Akhaneliman',
-      description: 'Module fixes, new functionality, and runtime stability for the Wayland status bar',
-      mergedPrs: GITHUB_METRICS.repoMetrics.find((r) => r.repo === 'Waybar')?.mergedPrs ?? 0,
-    },
-  ];
+  readonly openSourceRepos = GITHUB_METRICS.repoMetrics.map(({ repo, mergedPrs }) => {
+    const query = encodeURIComponent(`is:pr is:merged author:${this.githubUser}`);
+    return {
+      name: repo,
+      mergedPrs,
+      href: repositoryPaths[repo]
+        ? `https://github.com/${repositoryPaths[repo]}/pulls?q=${query}`
+        : this.githubProfileUrl,
+    };
+  });
+  protected readonly largestCount = Math.max(1, ...this.openSourceRepos.map((repo) => repo.mergedPrs));
 
   formatShipDate(date: string): string {
     return formatIsoDate(date, 'short');
