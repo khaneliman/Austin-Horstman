@@ -122,7 +122,7 @@ export const COMPANIES = {
     id: 'corebts',
     displayName: 'Core BTS',
     name: 'Core BTS',
-    logoSrc: 'assets/images/corebts.png',
+    logoSrc: 'assets/images/corebts.webp',
     logoAlt: 'Core BTS logo',
     logoBackground: 'black',
     website: 'https://www.corebts.com',
