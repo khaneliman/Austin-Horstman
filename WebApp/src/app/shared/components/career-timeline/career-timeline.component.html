@@ -1,4 +1,10 @@
 <ol aria-label="Career timeline">
+  @if (showNextRole) {
+    <li class="upcoming">
+      <time datetime="2027-01">January 2027</time>
+      <span>A new role begins.</span>
+    </li>
+  }
   @for (entry of entries(); track entry.company.id) {
     @let company = entry.company;
     <li class="career-timeline__entry">

@@ -39,4 +39,5 @@ export function timelineEntries(companies: readonly CompanyInfo[]) {
 export class CareerTimelineComponent {
   readonly companies = input.required<readonly CompanyInfo[]>();
   readonly entries = computed(() => timelineEntries(this.companies()));
+  protected readonly showNextRole = new Date() < new Date('2027-02-01T00:00:00');
 }
