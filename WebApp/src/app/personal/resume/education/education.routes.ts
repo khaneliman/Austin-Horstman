@@ -9,5 +9,4 @@ export const EDUCATION_ROUTES: Routes = [
     data: { description: 'Austin Horstman’s education at Fox Valley Technical College.' },
     component: FoxvalleyComponent,
   },
-  { path: '**', redirectTo: 'foxvalley' },
 ];

@@ -48,5 +48,4 @@ export const RESUME_ROUTES: Routes = [
     path: 'technology',
     loadChildren: () => import('./technology/technology.routes').then((m) => m.TECHNOLOGY_ROUTES),
   },
-  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

@@ -36,5 +36,4 @@ export const PROFESSIONAL_ROUTES: Routes = [
     path: 'geeksquad',
     loadChildren: () => import('./geeksquad/geeksquad.routes').then((m) => m.GEEKSQUAD_ROUTES),
   },
-  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

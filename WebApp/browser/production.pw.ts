@@ -21,11 +21,18 @@ const runtimeTest = test.extend<{ runtimeErrors: string[] }>({
 });
 
 runtimeTest('legacy redirects and company entry points', async ({ page }) => {
-  await page.goto('/personal/resume/education');
-  await expect(page).toHaveURL(/\/personal\/resume\/education\/foxvalley$/);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.goto('/personal/resume/employment');
-  await expect(page).toHaveURL(/\/personal\/resume$/);
+  for (const [path, destination] of [
+    ['/', '/home'],
+    ['/index.html', '/home'],
+    ['/experience', '/experience/nri-na'],
+    ['/projects/professional/corebts/nope', '/experience/corebts'],
+    ['/personal/resume/education', '/personal/resume/education/foxvalley'],
+    ['/personal/resume/employment', '/personal/resume'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page).toHaveURL(destination);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
   for (const [company, legacy] of [
     ['bestbuy', 'geeksquad'],
     ['corebts', 'corebts'],
@@ -39,6 +46,25 @@ runtimeTest('legacy redirects and company entry points', async ({ page }) => {
     await expect(page).toHaveURL(new RegExp('/experience/' + company + '$'));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   }
+});
+
+runtimeTest('missing addresses stay visible and search returns to an indexable page', async ({ page }) => {
+  const robots = page.locator('meta[name="robots"]');
+  for (const path of ['/missing', '/projects/personal/missing', '/experience/missing']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    await expect(page).toHaveURL(path);
+    await expect(page).toHaveTitle('Page not found | Austin Horstman');
+    await expect(page.locator('app-navbar [aria-current="page"]')).toHaveCount(0);
+    await expect(robots).toHaveAttribute('content', 'noindex');
+  }
+
+  await page.getByRole('button', { name: 'Search portfolio' }).click();
+  const search = page.getByRole('combobox');
+  await search.fill('Resume');
+  await search.press('Enter');
+  await expect(page).toHaveURL('/personal/resume');
+  await expect(robots).toHaveAttribute('content', 'index, follow');
 });
 
 runtimeTest('employment counts projects without treating each as a separate client', async ({ page }) => {

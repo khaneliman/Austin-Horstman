@@ -49,9 +49,10 @@ export class NavbarComponent {
 
   protected readonly singleKeysEnabled = inject(KeyboardShortcutsService).singleKeysEnabled;
   protected readonly tabs = NAV_TABS;
-  protected readonly currentTab = computed(() =>
-    activeTab(this.router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? this.router.url)
-  );
+  protected readonly currentTab = computed(() => {
+    const url = this.router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? this.router.url;
+    return this.router.routerState.snapshot.root.firstChild?.routeConfig?.path === '**' ? undefined : activeTab(url);
+  });
   protected readonly menuOpen = linkedSignal({
     source: this.router.lastSuccessfulNavigation,
     computation: () => false,

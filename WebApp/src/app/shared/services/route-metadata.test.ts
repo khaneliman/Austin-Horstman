@@ -33,6 +33,7 @@ describe('route metadata', () => {
     expect(resolveRouteMetadata(snapshot)).toEqual({
       title: 'Resume',
       description: 'Resume description',
+      robots: 'index, follow',
       canonical: 'https://austinhorstman.khaneliman.com/personal/resume',
     });
   });

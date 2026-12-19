@@ -11,9 +11,10 @@ export class PortfolioTitleStrategy extends TitleStrategy {
   private readonly document = inject(DOCUMENT);
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
-    const { title, description, canonical } = resolveRouteMetadata(snapshot);
+    const { title, description, robots, canonical } = resolveRouteMetadata(snapshot);
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ name: 'robots', content: robots });
     for (const [property, content] of Object.entries({
       'og:title': title,
       'og:description': description,

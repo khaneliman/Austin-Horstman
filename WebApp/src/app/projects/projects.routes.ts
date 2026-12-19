@@ -19,5 +19,4 @@ export const PROJECTS_ROUTES: Routes = [
     path: 'personal',
     loadChildren: () => import('./personal/personal.routes').then((m) => m.PERSONAL_PROJECTS_ROUTES),
   },
-  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

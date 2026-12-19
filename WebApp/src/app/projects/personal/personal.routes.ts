@@ -47,5 +47,4 @@ export const PERSONAL_PROJECTS_ROUTES: Routes = [
     data: { description: 'Austin Horstman’s work on Khanelivim.' },
     loadComponent: () => import('./khanelivim/khanelivim.component').then((m) => m.KhanelivimComponent),
   },
-  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

@@ -3,6 +3,8 @@ import { HomeComponent } from './home/home.component';
 import { HOME_METADATA } from './shared/services/route-metadata';
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'index.html', redirectTo: 'home', pathMatch: 'full' },
   {
     path: 'home',
     title: HOME_METADATA.title,
@@ -27,5 +29,10 @@ export const routes: Routes = [
     path: 'experience',
     loadChildren: () => import('./experience/experience.routes').then((m) => m.EXPERIENCE_ROUTES),
   },
-  { path: '**', redirectTo: 'home', pathMatch: 'full' },
+  {
+    path: '**',
+    title: 'Page not found | Austin Horstman',
+    data: { description: 'Search Austin Horstman’s portfolio or browse his projects and résumé.', robots: 'noindex' },
+    loadComponent: () => import('./not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];

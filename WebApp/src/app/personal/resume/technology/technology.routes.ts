@@ -15,5 +15,4 @@ export const TECHNOLOGY_ROUTES: Routes = [
     data: { description: 'Austin Horstman’s C# development experience.' },
     component: CsharpComponent,
   },
-  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

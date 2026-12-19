@@ -25,5 +25,4 @@ export const PERSONAL_ROUTES: Routes = [
     data: { description: 'Contact Austin Horstman about software development and collaboration.' },
     component: ContactComponent,
   },
-  { path: '**', redirectTo: 'about', pathMatch: 'full' },
 ];

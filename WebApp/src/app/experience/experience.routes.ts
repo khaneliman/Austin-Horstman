@@ -3,18 +3,11 @@ import { CompanyProfileComponent } from '../shared/components/company-profile/co
 import { COMPANIES } from '../shared/data/companies';
 
 export const EXPERIENCE_ROUTES: Routes = [
+  { path: '', redirectTo: 'nri-na', pathMatch: 'full' },
   ...Object.values(COMPANIES).map(({ id, name }) => ({
     path: id,
-    children: [
-      {
-        path: '',
-        pathMatch: 'full' as const,
-        component: CompanyProfileComponent,
-        title: `${name} Experience | Austin Horstman`,
-        data: { companyId: id, description: `Austin Horstman’s professional experience at ${name}.` },
-      },
-      { path: '**', redirectTo: '' },
-    ],
+    component: CompanyProfileComponent,
+    title: `${name} Experience | Austin Horstman`,
+    data: { companyId: id, description: `Austin Horstman’s professional experience at ${name}.` },
   })),
-  { path: '**', redirectTo: 'nri-na' },
 ];
