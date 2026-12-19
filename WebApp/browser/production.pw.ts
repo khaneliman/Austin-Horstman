@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const publicOrigin = 'https://austinhorstman.khaneliman.com';
 
@@ -278,7 +278,7 @@ runtimeTest('contact prepares an exact draft without sending', async ({ page }) 
 });
 
 for (const mode of ['copied', 'denied', 'unavailable'] as const) {
-  runtimeTest(`contact draft copying: ${mode}`, async ({ page }) => {
+  async function mockClipboard(page: Page) {
     await page.addInitScript((mode) => {
       let copied = '';
       Object.defineProperty(navigator, 'clipboard', {
@@ -295,6 +295,35 @@ for (const mode of ['copied', 'denied', 'unavailable'] as const) {
               },
       });
     }, mode);
+  }
+
+  runtimeTest(`command palette link copying: ${mode}`, async ({ page }) => {
+    await mockClipboard(page);
+    await page.goto('/projects?kind=personal');
+    await page.getByRole('button', { name: 'Open command palette' }).click();
+    const search = page.getByRole('combobox', { name: 'Search pages, case studies, and projects' });
+    await search.fill('Copy link to this page');
+    await search.press('Enter');
+    if (mode === 'copied') {
+      await expect(page.getByText('Link copied.')).toBeVisible();
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+    } else {
+      const link = page.getByRole('textbox', { name: 'Page link' });
+      await expect(link).toBeFocused();
+      await expect(link).toHaveValue(page.url());
+      expect(await link.evaluate((input: HTMLInputElement) => [input.selectionStart, input.selectionEnd])).toEqual([
+        0,
+        page.url().length,
+      ]);
+      await page.keyboard.press('Shift+Tab');
+      await expect(search).toBeFocused();
+    }
+    await search.fill('Home');
+    await expect(page.getByText(/Link copied|Could not copy automatically/)).toBeHidden();
+  });
+
+  runtimeTest(`contact draft copying: ${mode}`, async ({ page }) => {
+    await mockClipboard(page);
     await page.goto('/personal/contact');
     await page.getByRole('textbox', { name: 'Your Name' }).fill('Smoke Visitor');
     await page.getByRole('textbox', { name: 'Email Address' }).fill('visitor@example.com');

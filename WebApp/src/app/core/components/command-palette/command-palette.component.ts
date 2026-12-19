@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -10,12 +11,14 @@ import {
   viewChildren,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { buildCommandIndex, CommandAction, CommandEntry, CommandKind } from '../../../shared/services/command-index';
+import { buildCommandIndex, CommandEntry, CommandKind } from '../../../shared/services/command-index';
 import { DialogService } from '../../../shared/services/dialog.service';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { AVAILABLE_THEMES } from '../../../shared/services/theme-palette';
 import { fuzzyMatch, highlightMatch } from '../../../shared/utils/fuzzy-match';
 import { SOCIAL_PROFILES } from '../../services/social-links.service';
+
+type CopyState = { kind: 'copying' } | { kind: 'copied' } | { kind: 'failed'; url: string };
 
 interface RankedEntry {
   entry: CommandEntry;
@@ -110,6 +113,8 @@ export class CommandPaletteComponent {
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private readonly pageLink = viewChild<ElementRef<HTMLInputElement>>('pageLink');
+  protected readonly copyState = signal<CopyState | null>(null);
 
   readonly isOpen = computed(() => this.dialogs.active() === 'search');
   readonly query = signal('');
@@ -159,8 +164,10 @@ export class CommandPaletteComponent {
         queueMicrotask(() => this.searchInput()?.nativeElement.focus());
       } else {
         this.query.set('');
+        this.copyState.set(null);
       }
     });
+    afterRenderEffect(() => this.pageLink()?.nativeElement.focus());
   }
 
   handleShortcut(event: KeyboardEvent): void {
@@ -171,7 +178,7 @@ export class CommandPaletteComponent {
       return;
     }
 
-    if (!this.isOpen()) return;
+    if (!this.isOpen() || event.target === this.pageLink()?.nativeElement) return;
 
     const max = this.results().length;
     if (!max) return;
@@ -189,38 +196,43 @@ export class CommandPaletteComponent {
   }
 
   onQueryChange(value: string): void {
+    this.copyState.set(null);
     this.query.set(value);
     this.activeIndex.set(0);
   }
 
   executeEntry(entry: CommandEntry): void {
     if (entry.action) {
-      this.runAction(entry.action);
-      this.dialogs.close();
-      return;
-    }
-    if (entry.external) {
+      switch (entry.action.kind) {
+        case 'copy-link':
+          void this.copyLink();
+          return;
+        case 'toggle-theme':
+          this.theme.toggleTheme();
+          break;
+        case 'set-palette':
+          this.theme.setThemeName(entry.action.palette);
+          break;
+      }
+    } else if (entry.external) {
       window.open(entry.external, '_blank', 'noopener,noreferrer');
-      this.dialogs.close();
-      return;
-    }
-    if (entry.route) {
+    } else if (entry.route) {
       void this.router.navigateByUrl(entry.route);
     }
     this.dialogs.close();
   }
 
-  private runAction(action: CommandAction): void {
-    switch (action.kind) {
-      case 'toggle-theme':
-        this.theme.toggleTheme();
-        break;
-      case 'copy-link':
-        void navigator.clipboard?.writeText(window.location.href);
-        break;
-      case 'set-palette':
-        this.theme.setThemeName(action.palette);
-        break;
+  private async copyLink(): Promise<void> {
+    if (this.copyState()?.kind === 'copying') return;
+
+    const url = window.location.href;
+    const pending: CopyState = { kind: 'copying' };
+    this.copyState.set(pending);
+    try {
+      await navigator.clipboard.writeText(url);
+      if (this.copyState() === pending) this.copyState.set({ kind: 'copied' });
+    } catch {
+      if (this.copyState() === pending) this.copyState.set({ kind: 'failed', url });
     }
   }
 

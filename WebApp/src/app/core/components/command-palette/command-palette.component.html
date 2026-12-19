@@ -33,6 +33,32 @@
         </kbd>
       </div>
 
+      <div role="status" class="shrink-0 text-sm text-(--color-ink)">
+        @if (copyState(); as copy) {
+          <div class="border-b border-(--color-border) px-5 py-3">
+            @switch (copy.kind) {
+              @case ('copying') {
+                Copying link…
+              }
+              @case ('copied') {
+                Link copied.
+              }
+              @case ('failed') {
+                Could not copy automatically. Copy the link below.
+                <input
+                  #pageLink
+                  aria-label="Page link"
+                  readonly
+                  [value]="copy.url"
+                  (focus)="pageLink.select()"
+                  class="mt-2 block w-full rounded border border-(--color-border) bg-(--color-surface) p-2"
+                />
+              }
+            }
+          </div>
+        }
+      </div>
+
       <div class="min-h-0 max-h-[60dvh] overflow-y-auto py-2">
         @if (!results().length) {
           <p class="px-5 py-8 text-center text-sm text-(--color-muted)">
@@ -78,7 +104,7 @@
         class="flex items-center justify-between border-t border-(--color-border) px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted)"
       >
         <span>↑ ↓ navigate · ⏎ open</span>
-        <span role="status">{{ results().length }} results</span>
+        <span aria-live="polite">{{ results().length }} results</span>
       </div>
     </div>
   </div>
