@@ -93,7 +93,7 @@ docker inspect --format '{{json .Mounts}}' "$webapp_container"
 docker port "$webapp_container"
 docker exec "$webapp_container" id
 
-curl --fail --silent --show-error https://austinhorstman.dev/health
+curl --fail --silent --show-error https://austinhorstman.khaneliman.com/health
 ```
 
 Expected results:

@@ -16,9 +16,11 @@ describe('route metadata', () => {
   it('canonicalizes aliases and strips catalogue filters, fragments, and matrix parameters', () => {
     expect(canonicalUrl('/home?company=nri-na#work')).toBe(canonicalUrl('/'));
     expect(canonicalUrl('/projects/professional;mode=grid?technology=Angular#results')).toBe(
-      'https://austinhorstman.dev/projects/professional'
+      'https://austinhorstman.khaneliman.com/projects/professional'
     );
-    expect(canonicalUrl('/projects/personal?company=all')).toBe('https://austinhorstman.dev/projects/personal');
+    expect(canonicalUrl('/projects/personal?company=all')).toBe(
+      'https://austinhorstman.khaneliman.com/projects/personal'
+    );
   });
 
   it('uses the deepest primary route and ignores named outlets', () => {
@@ -31,7 +33,7 @@ describe('route metadata', () => {
     expect(resolveRouteMetadata(snapshot)).toEqual({
       title: 'Resume',
       description: 'Resume description',
-      canonical: 'https://austinhorstman.dev/personal/resume',
+      canonical: 'https://austinhorstman.khaneliman.com/personal/resume',
     });
   });
 
@@ -59,7 +61,7 @@ describe('route metadata', () => {
     expect(project.canonical).not.toContain('?');
     expect(resolveRouteMetadata(state('/home'))).toEqual({
       ...HOME_METADATA,
-      canonical: 'https://austinhorstman.dev/',
+      canonical: 'https://austinhorstman.khaneliman.com/',
     });
   });
 });

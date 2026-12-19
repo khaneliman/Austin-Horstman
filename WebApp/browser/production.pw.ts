@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+const publicOrigin = 'https://austinhorstman.khaneliman.com';
+
 test.afterEach(async ({ page }, testInfo) => {
   if (testInfo.status === 'skipped') return;
   await expect(page.locator('h1')).toHaveCount(1);
@@ -328,6 +330,26 @@ runtimeTest('Home gateways have working destinations', async ({ page }) => {
   }
 });
 
+runtimeTest('public URLs are correct before and after Angular starts', async ({ page }) => {
+  await page.route('**/*.js', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('app-root')).toBeEmpty();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/`);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${publicOrigin}/`);
+  for (const selector of ['[property="og:image"]', '[name="twitter:image"]']) {
+    await expect(page.locator(selector)).toHaveAttribute('content', `${publicOrigin}/assets/images/austin2.jpg`);
+  }
+  const person = await page.locator('script[type="application/ld+json"]').innerText();
+  expect(JSON.parse(person).url).toBe(publicOrigin);
+  await page.unroute('**/*.js');
+  await page.goto('/personal/resume');
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${publicOrigin}/personal/resume`);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    `${publicOrigin}/assets/images/austin2.jpg`
+  );
+});
+
 runtimeTest('Home chronology and case-study metadata survive navigation', async ({ page }) => {
   await page.goto('/home');
   const cards = page.locator('a[href^="/projects/professional/nri-na/"] h3');
@@ -351,7 +373,7 @@ runtimeTest('Home chronology and case-study metadata survive navigation', async 
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://austinhorstman.dev/projects/professional/nri-na/accident-health'
+    `${publicOrigin}/projects/professional/nri-na/accident-health`
   );
   await expect(page.getByRole('heading', { name: 'Technology Stack', exact: true })).toHaveCount(0);
   await page.locator('app-footer').getByRole('link', { name: 'Austin Horstman', exact: true }).click();
@@ -366,7 +388,7 @@ runtimeTest('Home chronology and case-study metadata survive navigation', async 
     'content',
     'Austin Horstman - Full Stack Developer Portfolio'
   );
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://austinhorstman.dev/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/`);
 });
 
 runtimeTest('production app-shell caching and security headers', async ({ page, request }) => {
@@ -407,7 +429,7 @@ runtimeTest('catalogue entry defaults and canonical URLs', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Khanelinix', exact: true })).toBeVisible();
     await page.reload();
     await expect(page.getByLabel('Project type')).toHaveValue('all');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://austinhorstman.dev${entry}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}${entry}`);
   }
 });
 
@@ -421,7 +443,7 @@ runtimeTest('catalogue filters restore through refresh, sharing, and Back', asyn
   await page.reload();
   await expect(page.getByLabel('Company', { exact: true })).toHaveValue('NRI-NA');
   await expect(page.getByLabel('Technology', { exact: true })).toHaveValue('.NET APIs');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://austinhorstman.dev/projects');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/projects`);
   await page.goBack();
   await expect(page.getByLabel('Technology', { exact: true })).toHaveValue('');
   await expect(page.getByRole('heading', { name: 'Underwriting Workbench', exact: true })).toBeVisible();

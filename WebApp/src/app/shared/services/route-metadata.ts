@@ -1,6 +1,6 @@
 import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { SITE_URL } from '../data/site';
 
-export const SITE_URL = 'https://austinhorstman.dev';
 export const SHARING_IMAGE = `${SITE_URL}/assets/images/austin2.jpg`;
 export const HOME_METADATA = {
   title: 'Austin Horstman - Full Stack Developer Portfolio',

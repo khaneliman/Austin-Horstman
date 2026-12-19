@@ -1,4 +1,5 @@
 import { GITHUB_METRICS } from './github-metrics';
+import { SITE_URL } from './site';
 
 export interface PersonalProject {
   id: string;
@@ -182,7 +183,7 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
       technologies: ['Angular 20', 'TypeScript', 'TailwindCSS', 'Bun', '.NET 10', 'Docker'],
       featured: true,
       githubUrl: 'https://github.com/khaneliman/Austin-Horstman',
-      liveUrl: 'https://austinhorstman.com',
+      liveUrl: SITE_URL,
       status: 'Active',
       startDate: '2024-01',
       projects: [

@@ -133,7 +133,7 @@ describe('Personal Projects Data', () => {
       const portfolioProject = projects.find((p) => p.id === 'portfolio-website');
       expect(portfolioProject).toBeDefined();
       expect(portfolioProject!.technologies).toContain('Angular 20');
-      expect(portfolioProject!.liveUrl).toBe('https://austinhorstman.com');
+      expect(portfolioProject!.liveUrl).toBe('https://austinhorstman.khaneliman.com');
     });
   });
 });

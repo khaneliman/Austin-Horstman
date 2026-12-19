@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { SocialLink } from '../../shared/types';
 
 export const SOCIAL_PROFILES = {
-  website: 'https://austinhorstman.dev',
   twitterHandle: '@khaneliman12',
   links: {
     facebook: 'https://facebook.com/khaneliman',
