@@ -41,6 +41,23 @@ runtimeTest('legacy redirects and company entry points', async ({ page }) => {
   }
 });
 
+runtimeTest('employment counts projects without treating each as a separate client', async ({ page }) => {
+  await page.goto('/personal/resume');
+  const timeline = page.getByRole('list', { name: 'Career timeline' });
+  const role = timeline.getByRole('link', { name: /NRI-NA/ });
+  await expect(role).not.toContainText('clients');
+  await role.click();
+  const stats = page.locator('main aside dl');
+  await expect(stats).toBeVisible();
+  await expect(stats).not.toContainText('Clients');
+  const projects = await page.locator('main article.project').count();
+  expect(projects).toBeGreaterThan(1);
+  await expect(stats.locator('div').filter({ hasText: 'Projects' }).locator('dd')).toHaveText(String(projects));
+
+  await page.goto('/experience/bestbuy');
+  await expect(stats.locator('div').filter({ hasText: 'Customers Served' }).locator('dd')).toHaveText('500+');
+});
+
 runtimeTest('direct case study and sibling navigation', async ({ page }) => {
   await page.goto('/projects/professional/nri-na/farmlink-modernization');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/FarmLink/i);

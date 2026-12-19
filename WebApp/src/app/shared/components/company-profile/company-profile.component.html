@@ -28,12 +28,16 @@
     <dl>
       <div>
         <dt>Years</dt>
-        <dd>{{ company.stats.years }}</dd>
+        <dd>{{ company.years }}</dd>
       </div>
-      @for (stat of [company.stats.projects, company.stats.clients]; track stat.label) {
+      <div>
+        <dt>{{ company.projectLabel ?? 'Projects' }}</dt>
+        <dd>{{ company.projects.length }}</dd>
+      </div>
+      @if (company.customersServed) {
         <div>
-          <dt>{{ stat.label }}</dt>
-          <dd>{{ stat.value }}</dd>
+          <dt>Customers Served</dt>
+          <dd>{{ company.customersServed }}</dd>
         </div>
       }
     </dl>

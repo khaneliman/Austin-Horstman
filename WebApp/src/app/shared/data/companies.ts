@@ -1,5 +1,3 @@
-// Removed circular import - CompanyInfo is now defined here
-
 import { calculateYearsBetweenDates } from '../utils/date.utils';
 
 // Acquisition history entry
@@ -16,8 +14,7 @@ interface AcquisitionSuccessor {
   acquisitionDate: string;
 }
 
-// Internal company data structure (without calculated fields)
-interface CompanyData {
+export interface CompanyInfo {
   id: string;
   displayName: string;
   name: string;
@@ -38,10 +35,8 @@ interface CompanyData {
     secondary: string;
     accent: string;
   };
-  stats: {
-    projects: { value: string; label: string };
-    clients: { value: string; label: string };
-  };
+  projectLabel?: string;
+  customersServed?: string;
   description: string;
   achievements?: readonly string[];
   experienceRoute: string;
@@ -49,16 +44,6 @@ interface CompanyData {
   projects: readonly { name: string; route: string }[];
 }
 
-// Public company information interface (with calculated years field)
-export interface CompanyInfo extends Omit<CompanyData, 'stats'> {
-  stats: {
-    years: string; // Calculated dynamically from dateStart and dateEnd
-    projects: { value: string; label: string };
-    clients: { value: string; label: string };
-  };
-}
-
-// Comprehensive company configurations
 export const COMPANIES = {
   'nri-na': {
     id: 'nri-na',
@@ -96,10 +81,6 @@ export const COMPANIES = {
       primary: 'blue-500',
       secondary: 'indigo-600',
       accent: 'sky-600',
-    },
-    stats: {
-      projects: { value: '0', label: 'Projects' },
-      clients: { value: '0', label: 'Clients' },
     },
     description:
       "NRI-NA is a technology consulting company specializing in modern application development and digital transformation solutions. In 2025, Nomura Research Institute acquired Core BTS, expanding the company's global reach and enterprise capabilities. As a Solution Architect in the Modern Business Unit, I lead technical architecture and design initiatives for diverse clients, building cutting-edge applications using the latest technologies and development practices, with a focus on cloud-native architectures and scalable enterprise solutions. Throughout my 8+ years from Skyline Technologies through Core BTS to NRI-NA, I have progressed from Software Engineer to Senior Software Engineer to my current Solution Architect role.",
@@ -168,10 +149,6 @@ export const COMPANIES = {
       secondary: 'teal-500',
       accent: 'green-500',
     },
-    stats: {
-      projects: { value: '0', label: 'Projects' },
-      clients: { value: '0', label: 'Clients' },
-    },
     description:
       'Core BTS is a technology consulting company specializing in modern application development and digital transformation solutions. I joined as a Software Engineer in January 2021 and was promoted to Senior Software Engineer in January 2022. Over my 4+ year tenure in the Modern Business Unit, I worked with diverse clients to build cutting-edge applications using the latest technologies and development practices, focusing on delivering scalable, maintainable solutions that drive business value and innovation.',
     achievements: [
@@ -211,10 +188,6 @@ export const COMPANIES = {
       secondary: 'sky-400',
       accent: 'cyan-500',
     },
-    stats: {
-      projects: { value: '0', label: 'Projects' },
-      clients: { value: '0', label: 'Clients' },
-    },
     description:
       'Skyline Technologies is a consulting company providing custom software development and technology solutions across multiple industries. As a Software Engineer, I worked on diverse client projects ranging from healthcare applications to retail platforms, developing full-stack solutions with modern frameworks and implementing best practices for scalable, maintainable code.',
     experienceRoute: '/experience/skyline',
@@ -248,10 +221,7 @@ export const COMPANIES = {
       secondary: 'orange-600',
       accent: 'yellow-600',
     },
-    stats: {
-      projects: { value: '0', label: 'Projects' },
-      clients: { value: '0', label: 'Tools Built' },
-    },
+    projectLabel: 'Tools Built',
     description:
       'West Corporation is a global provider of technology-enabled services and solutions. As a Software Engineer in the IT Department, I developed internal tools and automation solutions to improve operational efficiency, including database management systems and employee portal applications using modern web technologies.',
     experienceRoute: '/experience/west',
@@ -282,69 +252,22 @@ export const COMPANIES = {
       secondary: 'gray-900',
       accent: 'orange-600',
     },
-    stats: {
-      projects: { value: '0', label: 'Projects' },
-      clients: { value: '500+', label: 'Customers Served' },
-    },
+    customersServed: '500+',
     description:
       'Best Buy Geek Squad provides technology support and services to customers. As an Advanced Repair Agent, I provided technical support and developed internal tools to improve customer service efficiency, including stat tracking systems and operational dashboards to help agents manage their performance and customer interactions. This was my first professional role in technology, building foundational experience in customer service and software development.',
     experienceRoute: '/experience/bestbuy',
     projectsRoute: '/projects/professional/geeksquad',
     projects: [{ name: 'Stat Tracker', route: 'stat-tracker' }],
   },
-} as const;
+} as const satisfies Record<string, CompanyInfo>;
 
-// Helper functions for accessing company data
-export function getCompanyById(id: keyof typeof COMPANIES): CompanyInfo {
-  const companyData = { ...COMPANIES[id] } as CompanyData;
-  // Calculate years from dates and create CompanyInfo with all required fields
-  return {
-    ...companyData,
-    stats: {
-      ...companyData.stats,
-      years: calculateYearsBetweenDates(companyData.dateStart, companyData.dateEnd),
-    },
-  };
-}
-
-// Calculate dynamic metrics for a company
-export function getCompanyWithCalculatedStats(id: keyof typeof COMPANIES): CompanyInfo {
-  const companyData = { ...COMPANIES[id] } as CompanyData;
-  const projectCount = companyData.projects.length;
-
-  // Calculate all dynamic stats and create CompanyInfo with all required fields
-  return {
-    ...companyData,
-    stats: {
-      years: calculateYearsBetweenDates(companyData.dateStart, companyData.dateEnd),
-      projects: {
-        value: projectCount.toString(),
-        label: 'Projects',
-      },
-      clients: {
-        value: companyData.id === 'bestbuy' ? '500+' : projectCount.toString(),
-        label:
-          companyData.id === 'bestbuy' ? 'Customers Served' : companyData.id === 'west' ? 'Tools Built' : 'Clients',
-      },
-    },
-  };
+export function getCompanyWithTenure(id: keyof typeof COMPANIES): CompanyInfo & { years: string } {
+  const company: CompanyInfo = COMPANIES[id];
+  return { ...company, years: calculateYearsBetweenDates(company.dateStart, company.dateEnd) };
 }
 
 export function getAllCompanies(): CompanyInfo[] {
-  return Object.keys(COMPANIES).map((key) => getCompanyWithCalculatedStats(key as keyof typeof COMPANIES));
-}
-
-export function getAllCompaniesRaw(): CompanyInfo[] {
-  return Object.values(COMPANIES).map((company) => {
-    const companyData = company as CompanyData;
-    return {
-      ...companyData,
-      stats: {
-        ...companyData.stats,
-        years: calculateYearsBetweenDates(companyData.dateStart, companyData.dateEnd),
-      },
-    };
-  });
+  return Object.values(COMPANIES);
 }
 
 // Derive card status based on career progression

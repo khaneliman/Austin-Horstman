@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { heroArrowLeft, heroArrowTopRightOnSquare, heroChevronRight } from '@ng-icons/heroicons/outline';
-import { COMPANIES, getCompanyWithCalculatedStats } from '../../data/companies';
+import { COMPANIES, getCompanyWithTenure } from '../../data/companies';
 import { getProjectsForCompany } from '../../data/projects';
 import { LogoStylingService } from '../../services/logo-styling.service';
 import { formatDateRange } from '../../utils/date.utils';
@@ -24,7 +24,7 @@ function companyById(id: unknown) {
 })
 export class CompanyProfileComponent {
   private readonly id = companyById(inject(ActivatedRoute).snapshot.data['companyId']).id;
-  protected readonly company = getCompanyWithCalculatedStats(this.id);
+  protected readonly company = getCompanyWithTenure(this.id);
   protected readonly projects = getProjectsForCompany(this.id);
   protected readonly logoBackground = inject(LogoStylingService).getLogoBackgroundStyle(this.company.logoBackground);
   protected readonly range = formatDateRange(this.company.dateStart, this.company.dateEnd);
