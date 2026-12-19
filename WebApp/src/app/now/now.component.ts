@@ -18,7 +18,7 @@ interface ShippedItem {
   repo: string;
   date: string; // ISO YYYY-MM-DD
   href: string;
-  tag: 'release' | 'feature' | 'maintenance' | 'workflow' | 'upstream';
+  tag: 'Release' | 'New package' | 'Maintenance' | 'Workflow';
 }
 
 @Component({
@@ -48,67 +48,64 @@ export class NowComponent {
       body: 'Steady contributions across Nixpkgs, Home Manager, and Nixvim: module reliability, updater workflows, and contributor-facing quality work over headline features.',
     },
     {
-      title: 'Rebuilding this portfolio',
-      body: 'Bringing the Skyline design into Angular, with keyboard navigation, a searchable command palette and a print-friendly résumé.',
-    },
-    {
       title: 'Frontier-model behavior under repository-scale agents',
       body: 'Tracking how Claude Sonnet 4.x, GPT-5.x, and Codex CLI handle long-context migrations: what holds, what drifts, where deterministic tooling has to step in.',
     },
   ];
 
-  readonly recentlyShipped: ShippedItem[] = [
-    {
-      title: 'home-manager: set 26.05 as stable',
-      repo: 'nix-community/home-manager',
-      date: '2026-05-25',
-      href: 'https://github.com/nix-community/home-manager/pull/9390',
-      tag: 'release',
-    },
-    {
-      title: 'kulala-core: init at 0.6.0; vimPlugins.kulala-nvim → 6.1.0',
-      repo: 'NixOS/nixpkgs',
-      date: '2026-05-24',
-      href: 'https://github.com/NixOS/nixpkgs/pull/523733',
-      tag: 'feature',
-    },
-    {
-      title: 'fix(parser): parse implicit first request',
-      repo: 'mistweaverco/kulala-core',
-      date: '2026-05-26',
-      href: 'https://github.com/mistweaverco/kulala-core/pull/45',
-      tag: 'upstream',
-    },
-    {
-      title: 'luarocks-packages-updater: normalize license metadata',
-      repo: 'NixOS/nixpkgs',
-      date: '2026-05-24',
-      href: 'https://github.com/NixOS/nixpkgs/pull/523736',
-      tag: 'workflow',
-    },
-    {
-      title: 'yaziPlugins: commit updates separately',
-      repo: 'NixOS/nixpkgs',
-      date: '2026-05-25',
-      href: 'https://github.com/NixOS/nixpkgs/pull/523689',
-      tag: 'workflow',
-    },
-    {
-      title: 'luaPackages + vimPlugins update burst (2026-05-24)',
-      repo: 'NixOS/nixpkgs',
-      date: '2026-05-26',
-      href: 'https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Akhaneliman+is%3Amerged',
-      tag: 'maintenance',
-    },
-  ];
-
-  readonly tagLabels: Record<ShippedItem['tag'], string> = {
-    release: 'Release cut',
-    feature: 'New package',
-    maintenance: 'Maintenance',
-    workflow: 'Workflow',
-    upstream: 'Upstream',
-  };
+  protected readonly shipped = (
+    [
+      {
+        title: 'Portfolio v8.0.0: the Skyline redesign',
+        repo: 'khaneliman/Austin-Horstman',
+        date: '2026-12-19',
+        href: 'https://github.com/khaneliman/Austin-Horstman/releases/tag/v8.0.0',
+        tag: 'Release',
+      },
+      {
+        title: 'Lua package updates',
+        repo: 'NixOS/nixpkgs',
+        date: '2026-05-26',
+        href: 'https://github.com/NixOS/nixpkgs/pull/523633',
+        tag: 'Maintenance',
+      },
+      {
+        title: 'home-manager: set 26.05 as stable',
+        repo: 'nix-community/home-manager',
+        date: '2026-05-25',
+        href: 'https://github.com/nix-community/home-manager/pull/9390',
+        tag: 'Release',
+      },
+      {
+        title: 'yaziPlugins: commit updates separately',
+        repo: 'NixOS/nixpkgs',
+        date: '2026-05-25',
+        href: 'https://github.com/NixOS/nixpkgs/pull/523689',
+        tag: 'Workflow',
+      },
+      {
+        title: 'Vim plugin updates',
+        repo: 'NixOS/nixpkgs',
+        date: '2026-05-25',
+        href: 'https://github.com/NixOS/nixpkgs/pull/523651',
+        tag: 'Maintenance',
+      },
+      {
+        title: 'luarocks-packages-updater: normalize license metadata',
+        repo: 'NixOS/nixpkgs',
+        date: '2026-05-24',
+        href: 'https://github.com/NixOS/nixpkgs/pull/523736',
+        tag: 'Workflow',
+      },
+      {
+        title: 'kulala-core: init at 0.6.0; vimPlugins.kulala-nvim → 6.1.0',
+        repo: 'NixOS/nixpkgs',
+        date: '2026-05-24',
+        href: 'https://github.com/NixOS/nixpkgs/pull/523733',
+        tag: 'New package',
+      },
+    ] satisfies ShippedItem[]
+  ).map((item) => ({ ...item, displayDate: formatIsoDate(item.date) }));
 
   readonly exploring = [
     {
@@ -136,8 +133,4 @@ export class NowComponent {
     };
   });
   protected readonly largestCount = Math.max(1, ...this.openSourceRepos.map((repo) => repo.mergedPrs));
-
-  formatShipDate(date: string): string {
-    return formatIsoDate(date, 'short');
-  }
 }

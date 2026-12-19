@@ -2,15 +2,15 @@
   <div class="page-width">
     <div class="path">~/now</div>
     <h1>Now</h1>
-    <p>Work and open source as of {{ asOf }}.</p>
+    <p>What I’m working on and what I’ve shipped.</p>
   </div>
 </header>
 <div class="page-width page-content">
   <section>
     <h2 class="section-title">Open source</h2>
     <p>
-      <span [appCountUp]="totalMergedPrs"></span> merged pull requests. Select a repository to explore the work on
-      GitHub.
+      <span [appCountUp]="totalMergedPrs"></span> merged pull requests as of {{ asOf }}. Select a repository to explore
+      the work on GitHub.
     </p>
     <ul class="graph">
       @for (repo of openSourceRepos; track repo.name) {
@@ -62,12 +62,11 @@
     }
   </section>
   <section>
-    <h2 class="section-title">Recently shipped</h2>
-    @for (item of recentlyShipped; track item.href) {
+    <h2 class="section-title">Releases and contributions</h2>
+    @for (item of shipped; track item.href) {
       <article>
         <small
-          ><time [attr.datetime]="item.date">{{ formatShipDate(item.date) }}</time> · {{ item.repo }} ·
-          {{ tagLabels[item.tag] }}</small
+          ><time [attr.datetime]="item.date">{{ item.displayDate }}</time> · {{ item.repo }} · {{ item.tag }}</small
         >
         <h3>
           <a class="text-link" [href]="item.href" target="_blank" rel="noopener noreferrer">
