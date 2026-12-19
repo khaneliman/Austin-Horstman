@@ -230,6 +230,30 @@ runtimeTest('theme persists and applies before application bootstrap', async ({ 
   await page.reload();
 });
 
+runtimeTest('blocked storage still allows startup and in-memory theme choices', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Storage denied', 'SecurityError');
+      },
+    });
+  });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/home');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const root = page.locator('html');
+  await expect(root).toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(root).not.toHaveClass(/dark/);
+
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await expect(root).toHaveClass(/dark/);
+  await page.getByRole('button', { name: 'Choose color theme' }).click();
+  await page.getByRole('button', { name: 'Tokyo Night' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'tokyo-night');
+});
+
 async function openBeforeIdle(page: Page, path: string) {
   await page.addInitScript(() => {
     window.requestIdleCallback = () => 1;

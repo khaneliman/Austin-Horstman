@@ -9,17 +9,23 @@
     <!-- Apply persisted theme before first paint to avoid a flash of the wrong theme. -->
     <script>
       (function () {
-        try {
-          var root = document.documentElement;
-          var mode = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (mode === 'dark' || (!mode && prefersDark)) {
-            root.classList.add('dark');
+        function readPreference(key) {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
           }
-          var palette = localStorage.getItem('theme-palette');
-          var themes = ['classic', 'catppuccin', 'tokyo-night', 'gruvbox', 'solarized'];
-          root.dataset.theme = themes.indexOf(palette) !== -1 ? palette : 'classic';
-        } catch (e) {}
+        }
+
+        var root = document.documentElement;
+        var mode = readPreference('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (mode === 'dark' || (mode !== 'light' && prefersDark)) {
+          root.classList.add('dark');
+        }
+        var palette = readPreference('theme-palette');
+        var themes = ['classic', 'catppuccin', 'tokyo-night', 'gruvbox', 'solarized'];
+        root.dataset.theme = themes.indexOf(palette) !== -1 ? palette : 'classic';
       })();
     </script>
 

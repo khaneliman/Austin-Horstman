@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { computed, DestroyRef, effect, Injectable, inject, PLATFORM_ID, signal } from '@angular/core';
+import { readPreference, savePreference } from '../utils/preferences';
 import { isTheme, resolveTheme, Theme } from './theme-mode';
 import { AVAILABLE_THEMES, DEFAULT_PALETTE, isThemeName, normalizeThemeName, ThemeName } from './theme-palette';
 
@@ -19,6 +20,7 @@ export class ThemeService {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly _theme = signal<Theme>('light');
+  private hasExplicitMode = false;
   private readonly _palette = signal<ThemeName>(DEFAULT_PALETTE);
 
   /** Light/dark mode. */
@@ -38,19 +40,19 @@ export class ThemeService {
 
   private initialize(): void {
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    this._theme.set(resolveTheme(localStorage.getItem(MODE_STORAGE_KEY), systemDark.matches));
+    const mode = readPreference(MODE_STORAGE_KEY);
+    this.hasExplicitMode = isTheme(mode);
+    this._theme.set(resolveTheme(mode, systemDark.matches));
 
-    // Only a mode the visitor picked is stored, so keep following the system
-    // setting until they pick one.
     const followSystem = (event: MediaQueryListEvent) => {
-      if (!isTheme(localStorage.getItem(MODE_STORAGE_KEY))) {
+      if (!this.hasExplicitMode) {
         this._theme.set(event.matches ? 'dark' : 'light');
       }
     };
     systemDark.addEventListener('change', followSystem);
     this.destroyRef.onDestroy(() => systemDark.removeEventListener('change', followSystem));
 
-    this.setThemeName(normalizeThemeName(localStorage.getItem(PALETTE_STORAGE_KEY)));
+    this._palette.set(normalizeThemeName(readPreference(PALETTE_STORAGE_KEY)));
   }
 
   private setupEffects(): void {
@@ -59,17 +61,16 @@ export class ThemeService {
     });
 
     effect(() => {
-      const palette = this._palette();
-      document.documentElement.dataset['theme'] = palette;
-      localStorage.setItem(PALETTE_STORAGE_KEY, palette);
+      document.documentElement.dataset['theme'] = this._palette();
     });
   }
 
   /** Apply and remember an explicit light/dark choice. */
   setTheme(theme: Theme): void {
+    this.hasExplicitMode = true;
     this._theme.set(theme);
     if (this.isBrowser) {
-      localStorage.setItem(MODE_STORAGE_KEY, theme);
+      savePreference(MODE_STORAGE_KEY, theme);
     }
   }
 
@@ -81,6 +82,9 @@ export class ThemeService {
   setThemeName(name: ThemeName): void {
     if (isThemeName(name)) {
       this._palette.set(name);
+      if (this.isBrowser) {
+        savePreference(PALETTE_STORAGE_KEY, name);
+      }
     }
   }
 }

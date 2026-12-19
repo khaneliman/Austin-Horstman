@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { readPreference, savePreference } from '../utils/preferences';
 import { DialogService } from './dialog.service';
 import {
   isEditableTarget,
@@ -32,17 +33,15 @@ export class KeyboardShortcutsService {
   private pendingTimer: ReturnType<typeof setTimeout> | null = null;
   private initialized = false;
 
-  private readonly _singleKeysEnabled = signal(parseSingleKeyPreference(this.readPreference()));
+  private readonly _singleKeysEnabled = signal(
+    parseSingleKeyPreference(readPreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY))
+  );
   /** Whether single-character shortcuts (j, k, g, f, /, ?, ...) respond. Modifier shortcuts are unaffected. */
   readonly singleKeysEnabled = this._singleKeysEnabled.asReadonly();
 
   setSingleKeysEnabled(enabled: boolean): void {
     this._singleKeysEnabled.set(enabled);
-    try {
-      this.document.defaultView?.localStorage.setItem(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, enabled ? 'on' : 'off');
-    } catch {
-      // Storage can be unavailable (privacy modes); the choice still applies for this visit.
-    }
+    savePreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, enabled ? 'on' : 'off');
     if (!enabled) {
       this.clearPrefix();
       this.linkHints.deactivate();
@@ -207,14 +206,6 @@ export class KeyboardShortcutsService {
 
   private scrollBy(deltaPx: number): void {
     this.document.defaultView?.scrollBy({ top: deltaPx });
-  }
-
-  private readPreference(): string | null {
-    try {
-      return this.document.defaultView?.localStorage.getItem(SINGLE_KEY_SHORTCUTS_STORAGE_KEY) ?? null;
-    } catch {
-      return null;
-    }
   }
 
   private clearPrefix(): void {
