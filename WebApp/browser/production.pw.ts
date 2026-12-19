@@ -318,11 +318,15 @@ for (const mode of ['copied', 'denied', 'unavailable'] as const) {
     await page.getByRole('button', { name: 'Open command palette' }).click();
     const search = page.getByRole('combobox', { name: 'Search pages, case studies, and projects' });
     await search.fill('Copy link to this page');
-    await search.press('Enter');
     if (mode === 'copied') {
+      await page.getByRole('option', { name: /Copy link to this page/ }).click();
       await expect(page.getByText('Link copied.')).toBeVisible();
+      await expect(search).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(search).toBeFocused();
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
     } else {
+      await search.press('Enter');
       const link = page.getByRole('textbox', { name: 'Page link' });
       await expect(link).toBeFocused();
       await expect(link).toHaveValue(page.url());
@@ -333,7 +337,9 @@ for (const mode of ['copied', 'denied', 'unavailable'] as const) {
       await page.keyboard.press('Shift+Tab');
       await expect(search).toBeFocused();
     }
-    await search.fill('Home');
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('Home');
+    await expect(search).toHaveValue('Home');
     await expect(page.getByText(/Link copied|Could not copy automatically/)).toBeHidden();
   });
 

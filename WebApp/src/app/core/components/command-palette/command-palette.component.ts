@@ -216,6 +216,7 @@ export class CommandPaletteComponent {
   }
 
   private async copyLink(): Promise<void> {
+    this.searchInput()?.nativeElement.focus();
     if (this.copyState()?.kind === 'copying') return;
 
     const url = window.location.href;
