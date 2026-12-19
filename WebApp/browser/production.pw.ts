@@ -230,18 +230,52 @@ runtimeTest('theme persists and applies before application bootstrap', async ({ 
   await page.reload();
 });
 
-runtimeTest('the first search shortcut works before the browser is idle', async ({ page }) => {
+async function openBeforeIdle(page: Page, path: string) {
   await page.addInitScript(() => {
     window.requestIdleCallback = () => 1;
   });
-  await page.goto('/home');
+  await page.goto(path);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+}
+
+runtimeTest('the first search shortcut works before the browser is idle', async ({ page }) => {
+  await openBeforeIdle(page, '/home');
   await expect(page.locator('app-command-palette')).toHaveCount(0);
   await page.keyboard.press('Control+k');
   const search = page.getByRole('dialog', { name: 'Command palette' });
   await expect(search.getByRole('combobox')).toBeFocused();
   await page.keyboard.press('Meta+k');
   await expect(search).toBeHidden();
+});
+
+runtimeTest('link hints work before idle and clear when the page moves or a dialog opens', async ({ page }) => {
+  await openBeforeIdle(page, '/personal/resume');
+  const hints = page.locator('.link-hint-label');
+  await page.keyboard.press('f');
+  await expect(hints.first()).toBeVisible();
+  await page.evaluate(() => window.scrollBy({ top: 300, behavior: 'instant' }));
+  await expect(hints).toHaveCount(0);
+
+  await page.keyboard.press('f');
+  await expect(hints.first()).toBeVisible();
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
+  await expect(hints).toHaveCount(0);
+});
+
+runtimeTest('keyboard help does not activate shortcuts on the page behind it', async ({ page }) => {
+  await page.goto('/home');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.keyboard.press('?');
+  const help = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
+  await expect(help.getByRole('button', { name: 'Close keyboard shortcuts' })).toBeFocused();
+  await page.keyboard.press('f');
+  await expect(page.locator('.link-hint-label')).toHaveCount(0);
+  await page.keyboard.press('g');
+  await page.keyboard.press('p');
+  await page.keyboard.press('?');
+  await expect(help).toBeHidden();
+  await expect(page).toHaveURL(/\/home$/);
 });
 
 runtimeTest('single-key preference persists without disabling modifier shortcuts', async ({ page }) => {

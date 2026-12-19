@@ -63,11 +63,16 @@ export class KeyboardShortcutsService {
   private handleKey(event: KeyboardEvent): void {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
+      this.clearPrefix();
       this.dialogs.toggle('search');
       return;
     }
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (isEditableTarget(event.target)) return;
+    if (this.dialogs.active() && event.key !== '?') {
+      this.clearPrefix();
+      return;
+    }
     // The off switch covers character keys (WCAG 2.1.4); arrow keys still wake
     // the card grid.
     if (!this._singleKeysEnabled() && event.key.length === 1) return;
@@ -173,7 +178,6 @@ export class KeyboardShortcutsService {
    */
   private maybeWakeGrid(event: KeyboardEvent): void {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowRight') return;
-    if (this.dialogs.active()) return;
 
     const active = this.document.activeElement;
     const tag = active?.tagName;

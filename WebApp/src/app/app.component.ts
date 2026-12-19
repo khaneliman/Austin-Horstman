@@ -9,6 +9,7 @@ import { ShortcutsHelpComponent } from './core/components/shortcuts-help/shortcu
 import { TerminalEasterEggComponent } from './core/components/terminal-easter-egg/terminal-easter-egg.component';
 import { DialogService } from './shared/services/dialog.service';
 import { KeyboardShortcutsService } from './shared/services/keyboard-shortcuts.service';
+import { LinkHintsService } from './shared/services/link-hints.service';
 import { ThemeService } from './shared/services/theme.service';
 
 const MODAL = '[role="dialog"][aria-modal="true"]';
@@ -40,6 +41,7 @@ const FOCUSABLE =
 })
 export class AppComponent {
   protected readonly dialogs = inject(DialogService);
+  protected readonly hintsActive = inject(LinkHintsService).isActive;
   private readonly themeService = inject(ThemeService);
   private readonly keyboardShortcuts = inject(KeyboardShortcutsService);
   private readonly document = inject(DOCUMENT);

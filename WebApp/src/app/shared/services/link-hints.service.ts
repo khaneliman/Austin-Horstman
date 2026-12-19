@@ -1,5 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, Injectable, inject, signal } from '@angular/core';
+import { computed, effect, Injectable, inject, linkedSignal } from '@angular/core';
+import { Router } from '@angular/router';
+import { DialogService } from './dialog.service';
 import { filterHintsByQuery, generateHintLabels, LINK_HINT_SELECTOR } from './link-hints.helpers';
 
 export interface HintEntry {
@@ -12,11 +14,15 @@ export interface HintEntry {
 @Injectable({ providedIn: 'root' })
 export class LinkHintsService {
   private readonly document = inject(DOCUMENT);
+  private readonly router = inject(Router);
+  private readonly dialogs = inject(DialogService);
 
-  private readonly _hints = signal<readonly HintEntry[]>([]);
-  private readonly _query = signal('');
-  readonly isActive = signal(false);
-  readonly hints = this._hints.asReadonly();
+  private readonly _hints = linkedSignal({
+    source: () => [this.router.lastSuccessfulNavigation(), this.dialogs.active()],
+    computation: (): readonly HintEntry[] => [],
+  });
+  private readonly _query = linkedSignal({ source: this._hints, computation: () => '' });
+  readonly isActive = computed(() => this._hints().length > 0);
   readonly query = this._query.asReadonly();
 
   readonly visibleHints = computed<readonly HintEntry[]>(() => {
@@ -30,6 +36,21 @@ export class LinkHintsService {
     );
     return this._hints().filter((h) => allowed.has(h.label));
   });
+
+  constructor() {
+    effect((onCleanup) => {
+      const win = this.document.defaultView;
+      if (!win || !this.isActive()) return;
+
+      const dismiss = () => this.deactivate();
+      win.addEventListener('scroll', dismiss, true);
+      win.addEventListener('resize', dismiss);
+      onCleanup(() => {
+        win.removeEventListener('scroll', dismiss, true);
+        win.removeEventListener('resize', dismiss);
+      });
+    });
+  }
 
   activate(): void {
     if (this.isActive()) return;
@@ -45,15 +66,11 @@ export class LinkHintsService {
     });
 
     this._hints.set(entries);
-    this._query.set('');
-    this.isActive.set(true);
   }
 
   deactivate(): void {
     if (!this.isActive()) return;
-    this.isActive.set(false);
     this._hints.set([]);
-    this._query.set('');
   }
 
   /**
