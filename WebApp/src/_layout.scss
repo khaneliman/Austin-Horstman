@@ -134,6 +134,11 @@
 
 .text-link {
   color: var(--color-link);
+
+  > ng-icon {
+    flex-shrink: 0;
+  }
+
   &:hover {
     text-decoration: underline;
     text-underline-offset: 0.18em;
