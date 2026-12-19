@@ -171,13 +171,6 @@ export class CommandPaletteComponent {
   }
 
   handleShortcut(event: KeyboardEvent): void {
-    const isCommandKey = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-    if (isCommandKey) {
-      event.preventDefault();
-      this.dialogs.toggle('search');
-      return;
-    }
-
     if (!this.isOpen() || event.target === this.pageLink()?.nativeElement) return;
 
     const max = this.results().length;

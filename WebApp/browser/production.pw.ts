@@ -228,6 +228,20 @@ runtimeTest('theme persists and applies before application bootstrap', async ({ 
   await page.reload();
 });
 
+runtimeTest('the first search shortcut works before the browser is idle', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.requestIdleCallback = () => 1;
+  });
+  await page.goto('/home');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('app-command-palette')).toHaveCount(0);
+  await page.keyboard.press('Control+k');
+  const search = page.getByRole('dialog', { name: 'Command palette' });
+  await expect(search.getByRole('combobox')).toBeFocused();
+  await page.keyboard.press('Meta+k');
+  await expect(search).toBeHidden();
+});
+
 runtimeTest('single-key preference persists without disabling modifier shortcuts', async ({ page }) => {
   await page.goto('/home');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -240,7 +254,6 @@ runtimeTest('single-key preference persists without disabling modifier shortcuts
   await page.keyboard.press('?');
   await expect(help).toBeHidden();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('single-key-shortcuts'))).toBe('off');
-  await expect(page.locator('app-command-palette')).toBeAttached();
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
   await page.keyboard.press('Escape');

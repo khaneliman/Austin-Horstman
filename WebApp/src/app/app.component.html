@@ -6,7 +6,7 @@
   <router-outlet></router-outlet>
 </main>
 <app-footer></app-footer>
-@defer (on idle) {
+@defer (when dialogs.active() !== null; on idle) {
   <app-command-palette></app-command-palette>
   <app-shortcuts-help></app-shortcuts-help>
   <app-link-hints></app-link-hints>

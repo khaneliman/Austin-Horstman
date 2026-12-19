@@ -61,6 +61,11 @@ export class KeyboardShortcutsService {
   }
 
   private handleKey(event: KeyboardEvent): void {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.dialogs.toggle('search');
+      return;
+    }
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (isEditableTarget(event.target)) return;
     // The off switch covers character keys (WCAG 2.1.4); arrow keys still wake
