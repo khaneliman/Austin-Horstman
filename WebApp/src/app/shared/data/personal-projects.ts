@@ -1,3 +1,4 @@
+import { VERSION } from '@angular/core';
 import { GITHUB_METRICS } from './github-metrics';
 import { SITE_URL } from './site';
 
@@ -34,6 +35,7 @@ const nixMergedPrs =
   (nixpkgsMetrics?.mergedPrs ?? 0) + (homeManagerMetrics?.mergedPrs ?? 0) + (nixvimMetrics?.mergedPrs ?? 0);
 
 export function generatePersonalProjectsGrid(): PersonalProject[] {
+  const angular = `Angular ${VERSION.major}`;
   return [
     {
       id: 'khanelinix',
@@ -180,7 +182,7 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
       description:
         'Full-stack portfolio application showcasing professional experience and personal projects with modern web technologies',
       category: 'Web Application',
-      technologies: ['Angular 20', 'TypeScript', 'TailwindCSS', 'Bun', '.NET 10', 'Docker'],
+      technologies: [angular, 'TypeScript', 'TailwindCSS', 'Bun', '.NET 10', 'Docker'],
       featured: true,
       githubUrl: 'https://github.com/khaneliman/Austin-Horstman',
       liveUrl: SITE_URL,
@@ -189,9 +191,10 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
       projects: [
         {
           name: 'Frontend Application',
-          description: 'Angular 20+ SPA with standalone components, TailwindCSS styling, and dynamic routing',
+          description:
+            'Single-page application with standalone Angular components, Tailwind CSS and lazy-loaded routes',
           route: '',
-          technologies: ['Angular 20', 'TypeScript', 'TailwindCSS', 'SCSS'],
+          technologies: [angular, 'TypeScript', 'TailwindCSS', 'SCSS'],
         },
         {
           name: 'Demo API',
@@ -213,7 +216,7 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
         },
       ],
       highlights: [
-        'Latest Angular 20+ with standalone components architecture',
+        'Standalone Angular components with signal-based state',
         'Modern build tooling with Bun runtime and Biome linting',
         'TailwindCSS + SCSS styling with custom gradients',
         "Comprehensive testing with Bun's native test runner and coverage reporting",
