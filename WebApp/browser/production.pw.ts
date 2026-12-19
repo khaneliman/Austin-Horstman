@@ -292,9 +292,12 @@ runtimeTest('blocked storage still allows startup and in-memory theme choices', 
   await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await expect(root).toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.getByRole('button', { name: 'Choose color theme' }).click();
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.getByRole('button', { name: 'Tokyo Night' }).click();
   await expect(root).toHaveAttribute('data-theme', 'tokyo-night');
+  await expect(root).toHaveClass(/dark/);
 });
 
 async function openBeforeIdle(page: Page, path: string) {
