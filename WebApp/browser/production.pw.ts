@@ -477,7 +477,10 @@ runtimeTest('public URLs are correct before and after Angular starts', async ({ 
     await expect(page.locator(selector)).toHaveAttribute('content', `${publicOrigin}/assets/images/austin2.jpg`);
   }
   const person = await page.locator('script[type="application/ld+json"]').innerText();
-  expect(JSON.parse(person).url).toBe(publicOrigin);
+  const { name, jobTitle, url } = JSON.parse(person);
+  expect(url).toBe(publicOrigin);
+  expect(jobTitle).toBe('Solution Architect');
+  await expect(page).toHaveTitle(`${name} | ${jobTitle}`);
   await page.unroute('**/*.js');
   await page.goto('/personal/resume');
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${publicOrigin}/personal/resume`);
@@ -515,16 +518,12 @@ runtimeTest('Home chronology and case-study metadata survive navigation', async 
   await expect(page.getByRole('heading', { name: 'Technology Stack', exact: true })).toHaveCount(0);
   await page.locator('app-footer').getByRole('link', { name: 'Austin Horstman', exact: true }).click();
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page).toHaveTitle('Austin Horstman - Full Stack Developer Portfolio');
-  await expect(description).toHaveAttribute('content', /Full Stack Developer specializing/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-    'content',
-    'Austin Horstman - Full Stack Developer Portfolio'
-  );
-  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
-    'content',
-    'Austin Horstman - Full Stack Developer Portfolio'
-  );
+  const homeTitle = 'Austin Horstman | Solution Architect';
+  await expect(page).toHaveTitle(homeTitle);
+  await expect(description).toHaveAttribute('content', /solution architect/);
+  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    await expect(page.locator(selector)).toHaveAttribute('content', homeTitle);
+  }
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/`);
 });
 

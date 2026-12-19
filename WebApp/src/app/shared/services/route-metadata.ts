@@ -1,11 +1,12 @@
 import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { PERSONAL_PROFILE } from '../data/profile';
 import { SITE_URL } from '../data/site';
 
 export const SHARING_IMAGE = `${SITE_URL}/assets/images/austin2.jpg`;
 export const HOME_METADATA = {
-  title: 'Austin Horstman - Full Stack Developer Portfolio',
+  title: `${PERSONAL_PROFILE.name} | ${PERSONAL_PROFILE.title}`,
   description:
-    'Austin Horstman - Full Stack Developer specializing in Angular, .NET, and modern web technologies. Professional portfolio showcasing enterprise projects and software development expertise.',
+    'Explore Austin Horstman’s work as a solution architect, from modernizing .NET and Angular applications to contributing to Nix and Neovim.',
 };
 
 export function canonicalUrl(url: string): string {

@@ -61,7 +61,7 @@ export const COMPANIES = {
       {
         companyId: 'nri-na',
         dateStart: '2025-04',
-        position: 'Senior Software Engineer',
+        position: 'Senior Software Engineer → Solution Architect',
       },
       {
         companyId: 'corebts',
@@ -83,7 +83,7 @@ export const COMPANIES = {
       accent: 'sky-600',
     },
     description:
-      "NRI-NA is a technology consulting company specializing in modern application development and digital transformation solutions. In 2025, Nomura Research Institute acquired Core BTS, expanding the company's global reach and enterprise capabilities. As a Solution Architect in the Modern Business Unit, I lead technical architecture and design initiatives for diverse clients, building cutting-edge applications using the latest technologies and development practices, with a focus on cloud-native architectures and scalable enterprise solutions. Throughout my 8+ years from Skyline Technologies through Core BTS to NRI-NA, I have progressed from Software Engineer to Senior Software Engineer to my current Solution Architect role.",
+      "NRI-NA is a technology consulting company specializing in modern application development and digital transformation solutions. In 2025, Nomura Research Institute acquired Core BTS, expanding the company's global reach and enterprise capabilities. As a Solution Architect in the Modern Business Unit, I lead technical architecture and design initiatives for diverse clients, building cutting-edge applications using the latest technologies and development practices, with a focus on cloud-native architectures and scalable enterprise solutions. Across Skyline Technologies, Core BTS, and NRI-NA, I progressed from Software Engineer to Senior Software Engineer and then Solution Architect.",
     achievements: [
       "Turned a 90-day proof of concept into SECURA Insurance's complete FarmLink front-end rewrite with a six-person team, replacing a 40-year-old desktop application with Blazor and .NET",
       'Passed all 1,369 automated parity tests without changing a single rating result on work previously estimated at more than two years',
