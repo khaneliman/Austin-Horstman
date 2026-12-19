@@ -530,6 +530,20 @@ runtimeTest('Home chronology and case-study metadata survive navigation', async 
 runtimeTest('production app-shell caching and security headers', async ({ page, request }) => {
   await page.goto('/home');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const bundle = await page
+    .locator('script[src]')
+    .first()
+    .evaluate((script: HTMLScriptElement) => script.src);
+  for (const [path, maxAge] of [
+    [bundle, 31536000],
+    ['/assets/images/skyline.webp', 3600],
+    ['/favicon.ico', 3600],
+  ] as const) {
+    const response = await request.head(path);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['cache-control']).toBe(`max-age=${maxAge}`);
+  }
+
   for (const path of ['/', '/index.html', '/projects/professional/nri-na/farmlink-modernization']) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
