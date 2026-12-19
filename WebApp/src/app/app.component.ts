@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { CommandPaletteComponent } from './core/components/command-palette/command-palette.component';
 import { FooterComponent } from './core/components/footer/footer.component';
 import { LinkHintsComponent } from './core/components/link-hints/link-hints.component';
@@ -19,6 +19,7 @@ const FOCUSABLE =
 @Component({
   selector: 'app-root',
   imports: [
+    RouterLink,
     RouterOutlet,
     FooterComponent,
     NavbarComponent,

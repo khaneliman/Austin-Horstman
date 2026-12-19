@@ -1,4 +1,6 @@
-<a href="#main-content" class="skip-to-content">Skip to main content</a>
+<a [routerLink]="[]" queryParamsHandling="preserve" fragment="main-content" class="skip-to-content"
+  >Skip to main content</a
+>
 <app-navbar></app-navbar>
 <main id="main-content" tabindex="-1">
   <router-outlet></router-outlet>

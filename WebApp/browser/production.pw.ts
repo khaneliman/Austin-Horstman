@@ -99,6 +99,18 @@ runtimeTest('project navigation reveals hidden tabs by pointer and keyboard', as
   await expect(page).toHaveURL(/\/experience\/nri-na$/);
 });
 
+runtimeTest('skip link focuses the current page without losing project filters', async ({ page }) => {
+  await page.goto('/projects?kind=personal');
+  const skip = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(page.getByLabel('Project type')).toHaveValue('personal');
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await expect(page).toHaveURL(/\/projects\?kind=personal#main-content$/);
+  await expect(page.getByLabel('Project type')).toHaveValue('personal');
+});
+
 runtimeTest('mobile menu navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile');
   await page.goto('/home');
