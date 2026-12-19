@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { CommandPaletteComponent } from './core/components/command-palette/command-palette.component';
 import { FooterComponent } from './core/components/footer/footer.component';
@@ -43,6 +43,7 @@ export class AppComponent {
   private readonly themeService = inject(ThemeService);
   private readonly keyboardShortcuts = inject(KeyboardShortcutsService);
   private readonly document = inject(DOCUMENT);
+  private readonly navbar = viewChild.required(NavbarComponent);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   private modalOpen = false;
@@ -101,7 +102,7 @@ export class AppComponent {
     this.modalOpen = dialog !== null;
 
     // Save the return target first: making its region inert blurs it.
-    if (dialog) this.returnFocus = this.lastFocused;
+    if (dialog) this.returnFocus = this.navbar().dialogReturnTarget(this.lastFocused);
     for (const region of root.querySelectorAll<HTMLElement>(PAGE_REGIONS)) region.inert = this.modalOpen;
 
     if (dialog) {

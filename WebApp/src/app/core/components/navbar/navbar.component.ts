@@ -64,6 +64,11 @@ export class NavbarComponent {
     });
   }
 
+  dialogReturnTarget(focused: HTMLElement | null): HTMLElement | null {
+    // Moving focus into a dialog dismisses the menu and removes its links.
+    return this.menu()?.nativeElement.contains(focused) ? this.toggle().nativeElement : focused;
+  }
+
   protected closeIfOutside(event: Event): void {
     const menu = this.menu()?.nativeElement;
     if (!menu) return;

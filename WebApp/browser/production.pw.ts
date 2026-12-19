@@ -175,14 +175,16 @@ runtimeTest('command palette contains focus and restores its trigger', async ({ 
   await expect(trigger).toBeFocused();
 });
 
-runtimeTest('command palette restores focus on dismissal', async ({ page }) => {
+runtimeTest('search opened from a menu link restores focus to the closed menu toggle', async ({ page }) => {
   await page.goto('/home');
-  const trigger = page.getByRole('button', { name: 'Open command palette' }).filter({ visible: true });
-  await trigger.click();
+  const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
+  await toggle.click();
+  await expect(page.locator('#navigation-menu a:visible').first()).toBeFocused();
+  await page.keyboard.press('/');
   await expect(page.getByRole('dialog', { name: 'Command palette' }).getByRole('combobox')).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeHidden();
-  await expect(trigger).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
 });
 
 runtimeTest('choosing a palette keeps focus in the navigation disclosure', async ({ page }) => {
