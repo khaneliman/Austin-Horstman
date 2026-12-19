@@ -1,3 +1,4 @@
+import { parseEmploymentDate } from '../utils/date.utils';
 import { getAllCompanies } from './companies';
 
 // Personal profile information
@@ -9,18 +10,13 @@ export interface PersonalProfile {
   yearsOfExperience: number;
 }
 
-// Get the earliest company start date
-function getCareerStartDate(): Date {
-  const companies = getAllCompanies();
-  const startDates = companies.map((company) => new Date(company.dateStart));
-  const earliestDate = new Date(Math.min(...startDates.map((date) => date.getTime())));
-  return earliestDate;
-}
+const careerStart = new Date(
+  Math.min(...getAllCompanies().map(({ dateStart }) => parseEmploymentDate(dateStart).getTime()))
+);
 
 // Calculate years of experience dynamically
 function calculateYearsOfExperience(): number {
   const today = new Date();
-  const careerStart = getCareerStartDate();
   let years = today.getFullYear() - careerStart.getFullYear();
   const monthDiff = today.getMonth() - careerStart.getMonth();
 

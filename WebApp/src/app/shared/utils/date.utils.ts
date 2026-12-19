@@ -23,6 +23,12 @@ export function formatIsoDate(dateString: string, style: 'long' | 'short' = 'lon
   });
 }
 
+// A bare ISO month parses at UTC midnight, which is the previous day west of UTC.
+export function parseEmploymentDate(value: string): Date {
+  const [year, month, day = '1'] = value.split('-');
+  return new Date(Number(year), Number(month) - 1, Number(day));
+}
+
 /**
  * Format a date range from start/end date strings
  * @param dateStart Start date in 'YYYY-MM' or 'YYYY-MM-DD' format
@@ -30,13 +36,8 @@ export function formatIsoDate(dateString: string, style: 'long' | 'short' = 'lon
  * @returns Formatted date range string (e.g., "Jan 2021 - Current" or "May 2015 - Oct 2017")
  */
 export function formatDateRange(dateStart: string, dateEnd?: string): string {
-  const formatDate = (dateStr: string): string => {
-    const parts = dateStr.split('-');
-    const year = parts[0] || '2000';
-    const month = parts[1] || '01';
-    const date = new Date(parseInt(year, 10), parseInt(month, 10) - 1);
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
-  };
+  const formatDate = (date: string) =>
+    parseEmploymentDate(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 
   const startFormatted = formatDate(dateStart);
   const endFormatted = dateEnd ? formatDate(dateEnd) : 'Current';
@@ -51,16 +52,8 @@ export function formatDateRange(dateStart: string, dateEnd?: string): string {
  * @returns Formatted years string (e.g., "2.5" or "5+")
  */
 export function calculateYearsBetweenDates(dateStart: string, dateEnd?: string): string {
-  const parseDate = (dateStr: string): Date => {
-    const parts = dateStr.split('-');
-    const year = parseInt(parts[0] || '2000', 10);
-    const month = parseInt(parts[1] || '01', 10) - 1;
-    const day = parseInt(parts[2] || '01', 10);
-    return new Date(year, month, day);
-  };
-
-  const startDate = parseDate(dateStart);
-  const endDate = dateEnd ? parseDate(dateEnd) : new Date();
+  const startDate = parseEmploymentDate(dateStart);
+  const endDate = dateEnd ? parseEmploymentDate(dateEnd) : new Date();
 
   // Calculate difference in months
   const monthsDiff =
