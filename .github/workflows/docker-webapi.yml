@@ -54,10 +54,11 @@ jobs:
         uses: docker/metadata-action@80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9 # v6.1.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          flavor: latest=false
           tags: |
             type=raw,value=sha-${{ steps.source.outputs.sha }}
-            type=raw,value=latest,enable=${{ github.event_name == 'workflow_run' || (github.event_name == 'release' && !github.event.release.prerelease) }}
-            type=raw,value=${{ github.event.release.tag_name }},enable=${{ github.event_name == 'release' }}
+            type=raw,value=latest,enable=${{ github.event_name == 'workflow_run' }}
+            type=ref,event=tag,priority=100,enable=${{ github.event_name == 'release' && github.event.release.tag_name != 'latest' }}
           labels: |
             org.opencontainers.image.revision=${{ steps.source.outputs.sha }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
