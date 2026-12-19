@@ -40,10 +40,6 @@ export class NowComponent {
 
   readonly focusItems = [
     {
-      title: 'Architecting an agentic legacy-modernization stack',
-      body: 'Leading the SECURA Insurance MuleSoft → .NET migration at NRI-NA. Designing the analyze → document → implement → verify loop and the MCP servers, skills, and prompts that drive it.',
-    },
-    {
       title: 'Maintaining the Nix corner of the ecosystem',
       body: 'Steady contributions across Nixpkgs, Home Manager, and Nixvim: module reliability, updater workflows, and contributor-facing quality work over headline features.',
     },
