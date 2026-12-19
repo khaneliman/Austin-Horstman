@@ -132,13 +132,13 @@
   cursor: pointer;
 }
 
+// Shrinking the host clips the fixed-size SVG inside it.
+ng-icon {
+  flex-shrink: 0;
+}
+
 .text-link {
   color: var(--color-link);
-
-  > ng-icon {
-    flex-shrink: 0;
-  }
-
   &:hover {
     text-decoration: underline;
     text-underline-offset: 0.18em;
