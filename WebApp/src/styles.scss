@@ -81,6 +81,7 @@ body {
 
 /* Print: hide app chrome and force ink-on-paper rendering globally. */
 @media print {
+  .skip-to-content,
   app-navbar,
   app-footer,
   app-command-palette,

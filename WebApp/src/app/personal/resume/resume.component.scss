@@ -156,7 +156,8 @@ small {
   }
 
   h2,
-  h3 {
+  h3,
+  section > p {
     break-after: avoid;
   }
 
