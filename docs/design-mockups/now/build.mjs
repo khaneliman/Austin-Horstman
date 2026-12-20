@@ -10,19 +10,6 @@ await load('@angular/compiler');
 const { NowComponent } = await load('./now/now.component.ts');
 const { SITE_URL } = await load('./shared/data/site.ts');
 const { focusItems, exploring, shipped, githubProfileUrl } = new NowComponent();
-const highlights = {};
-for (const [route, component] of [
-  ['nixpkgs', 'NixpkgsComponent'],
-  ['home-manager', 'HomeManagerComponent'],
-  ['nixvim', 'NixvimComponent'],
-  ['waybar', 'WaybarComponent'],
-]) {
-  const module = await load('./projects/personal/' + route + '/' + route + '.component.ts');
-  const { repositoryUrl, contributions } = new module[component]().study;
-  for (const { number, impact } of contributions.pullRequests) {
-    highlights[repositoryUrl + '/pull/' + number] = impact;
-  }
-}
 const icons = { ...(await load('@ng-icons/heroicons/outline')), ...(await load('@ng-icons/simple-icons')) };
 const names = [
   'simpleNixos',
@@ -52,7 +39,6 @@ const context = {
   githubProfileUrl,
   focusItems,
   exploring,
-  highlights,
   releases: shipped.filter((entry) => entry.href.includes('/releases/')),
   icons: Object.fromEntries(names.map((name) => [name, icons[name].replace('role="img"', 'aria-hidden="true"')])),
 };

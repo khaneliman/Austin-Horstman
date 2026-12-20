@@ -1,8 +1,7 @@
-import snapshot from './merges.json';
+import { featuredRepositories, orbitDate, orbitMerges, orbitRepositories } from '../../../WebApp/src/app/now/orbit-data';
 import { mountMap } from './map.js';
 
-const { site, icons, githubProfileUrl, focusItems, exploring, highlights, releases } = context;
-const { repositories, merges } = snapshot;
+const { site, icons, githubProfileUrl, focusItems, exploring, releases } = context;
 const $ = (selector) => document.querySelector(selector);
 const format = (n) => n.toLocaleString('en-US');
 const dateLabel = (date) =>
@@ -16,137 +15,20 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const external = (href, label) =>
   `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} ${icons.heroArrowUpRight}</a>`;
 
-const stories = [
-  {
-    name: 'Nixpkgs',
-    repo: 'NixOS/nixpkgs',
-    color: '#69d4ff',
-    icon: icons.simpleNixos,
-    number: 396196,
-    label: 'Yazi plugin packages',
-    title: 'Packaging Yazi plugins for Nix',
-    text: 'I started the yaziPlugins package set in Nixpkgs, pairing the file manager with compatible versions of its plugins.',
-    route: 'nixpkgs',
-  },
-  {
-    name: 'Home Manager',
-    repo: 'nix-community/home-manager',
-    color: '#ff95cc',
-    icon: icons.heroHome,
-    number: 10236,
-    label: 'Home Manager 26.11',
-    title: 'Home Manager 26.11 goes stable',
-    text: 'I updated the defaults, examples and tests for 26.11, then switched the release branch to one Nixpkgs channel for Linux and macOS.',
-    route: 'home-manager',
-    related: 10241,
-  },
-  {
-    name: 'Nixvim',
-    repo: 'nix-community/nixvim',
-    color: '#67f4c4',
-    icon: icons.simpleNeovim,
-    number: 2602,
-    label: 'Lazy loading in Nixvim',
-    title: 'Load Neovim plugins on demand',
-    text: 'I added lazy loading to Nixvim’s shared plugin builder. A plugin can now wait for the event that needs it instead of loading at startup.',
-    route: 'nixvim',
-  },
-  {
-    name: 'Waybar',
-    repo: 'Alexays/Waybar',
-    color: '#ffd178',
-    icon: icons.heroBars3BottomLeft,
-    number: 4890,
-    label: 'Waybar queue limits',
-    title: 'A hard limit on Waybar’s event queue',
-    text: 'When workers outpaced the main loop, events could pile up indefinitely. I capped the queue, dropped the oldest events first and added a regression test.',
-    route: 'waybar',
-  },
-  {
-    name: 'SketchyBar',
-    repo: 'FelixKratz/SketchyBar',
-    color: '#c5a1ff',
-    icon: icons.heroCodeBracket,
-    number: 901,
-    label: 'SketchyBar graph direction',
-    title: 'Keep graph history facing the right way',
-    text: 'Moving a graph across SketchyBar could reverse its history. I added a setting to choose which edge gets new samples, while keeping the old default.',
-    related: 904,
-  },
-
-  {
-    name: 'glance.nvim',
-    repo: 'DNLHC/glance.nvim',
-    number: 107,
-    title: 'Keep a new split from disappearing',
-    text: 'Glance could close a new Neovim window before it finished opening. I moved cleanup to the next event loop turn and kept focus in the new split.',
-  },
-  {
-    name: 'ArchTitus',
-    repo: 'ChrisTitusTech/ArchTitus',
-    number: 191,
-    title: 'A keyboard menu for the Arch installer',
-    text: 'I replaced free-form input with numbered choices. You can pick a disk, filesystem, time zone or keymap and confirm it with Enter.',
-  },
-  {
-    name: 'neotest-nix',
-    repo: 'khaneliman/neotest-nix',
-    number: 21,
-    label: 'Test discovery limits',
-    title: 'Keep test discovery from reading huge files',
-    text: 'Just looking for tests could read an entire Nix file into memory. I capped source classification at 512 KiB and handled files that grow during a read.',
-  },
-  {
-    name: 'nh',
-    repo: 'nix-community/nh',
-    number: 239,
-    title: 'Which systems can run this package?',
-    text: 'I added supported platforms to the search results in nh, so I can check compatibility without opening the package definition.',
-  },
-  {
-    name: 'neotest',
-    repo: 'nvim-neotest/neotest',
-    number: 612,
-    title: 'One less dependency for Neovim tests',
-    text: 'I replaced Plenary’s path and file type helpers with native Neovim APIs. Neotest no longer needs Plenary at runtime, while its own test suite can still use it.',
-  },
-  {
-    name: 'nix-darwin',
-    repo: 'nix-darwin/nix-darwin',
-    number: 1555,
-    title: 'Configure macOS log rotation in Nix',
-    text: 'I added a module that generates newsyslog configuration files for macOS. I tested it against the logs from my own nh-clean service.',
-  },
-];
-const palette = ['#66d6ff', '#ff97d2', '#59f4c3', '#ff9784', '#ffd273', '#c3a1ff', '#8da4ff', '#65f0ff'];
-const projects = repositories.map((slug, id) => {
-  const story = stories.find((s) => s.repo === slug);
-  const [owner, basename] = slug.split('/');
-  return {
-    id,
-    slug,
-    owner,
-    story,
-    name: story?.name || basename,
-    color: story?.color || palette[id % palette.length],
-    icon: story?.icon || (slug === 'khaneliman/Austin-Horstman' ? icons.heroWindow : icons.heroCodeBracket),
-    rows: [],
-  };
-});
-const rows = merges.map(([id, number, date, title]) => {
-  const project = projects[id];
-  const repo = project.slug;
-  const href = `https://github.com/${repo}/pull/${number}`;
-  const story = project.story?.number === number ? project.story : undefined;
-  const row = { project, repo, number, date, title, href, story, impact: story?.text || highlights[href] };
+const projects = orbitRepositories.map((p) => ({
+  ...p,
+  count: p.rows.length,
+  icon: icons[p.icon],
+  story: p.lead.story,
+  rows: [],
+}));
+const rows = orbitMerges.map((merge) => {
+  const project = projects[merge.repoId];
+  const row = { ...merge, project, repo: project.slug };
+  if (merge === project.lead) project.lead = row;
   project.rows.push(row);
   return row;
 });
-for (const p of projects) {
-  p.count = p.rows.length;
-  p.lead = p.rows.find((r) => r.story) || p.rows.find((r) => r.impact) || p.rows[0];
-  if (p.story && !p.lead?.story) throw new Error('Missing featured merge: ' + p.slug);
-}
 const numHighlights = rows.filter((r) => r.impact).length;
 const mergeCount = (n) => format(n) + (n === 1 ? ' merge' : ' merges');
 
@@ -170,7 +52,7 @@ $('#all-picks').onclick = () => {
   revealArchive();
 };
 const rail = $('#legend');
-const featured = stories.filter((s) => s.label).map((s) => projects.find((p) => p.slug === s.repo));
+const featured = featuredRepositories.map((p) => projects[p.id]);
 rail.innerHTML = featured
   .map(
     ({ name, story, icon, color, id }) => `
@@ -332,9 +214,9 @@ const pageSize = 8;
 let page = 0;
 
 $('#lens').innerHTML = icons.heroMagnifyingGlass;
-$('#as-of').textContent = 'Public pull requests as of ' + dateLabel(snapshot.date);
+$('#as-of').textContent = 'Public pull requests as of ' + dateLabel(orbitDate);
 repo.add(new Option('All repositories', ''));
-repositories.forEach((name) => repo.add(new Option(name, name)));
+projects.forEach(({ slug }) => repo.add(new Option(slug, slug)));
 year.add(new Option('All years', ''));
 for (const y of new Set(rows.map((r) => r.date.slice(0, 4)))) year.add(new Option(y, y));
 picks.innerHTML = icons.heroSparkles + 'Highlights (' + numHighlights + ')';
