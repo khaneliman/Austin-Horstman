@@ -2,14 +2,12 @@ name: Angular WebApp Build
 on:
   push:
     branches: [main]
-    paths:
-      - 'WebApp/**/*'
-      - '.github/workflows/angular-webapp.yml'
   pull_request:
     branches: [main]
     paths:
       - 'WebApp/**/*'
       - '.github/workflows/angular-webapp.yml'
+      - '.github/workflows/docker-webapp.yml'
   workflow_dispatch:
     inputs:
       branch:
