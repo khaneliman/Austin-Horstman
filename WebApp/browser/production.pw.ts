@@ -616,15 +616,17 @@ runtimeTest('catalogue filters restore through refresh, sharing, and Back', asyn
   await page.goto('/projects');
   await page.getByLabel('Company', { exact: true }).selectOption('NRI-NA');
   await expect(page.getByRole('heading', { name: 'Underwriting Workbench', exact: true })).toBeVisible();
-  await page.getByLabel('Technology', { exact: true }).selectOption('.NET APIs');
+  const technology = page.getByRole('checkbox', { name: '.NET APIs', exact: true });
+  await page.getByRole('searchbox', { name: 'Search technologies' }).fill('.net api');
+  await technology.check();
   await expect(page.locator('article h2')).toHaveText(['MuleSoft Migrator']);
   const sharedUrl = page.url();
   await page.reload();
   await expect(page.getByLabel('Company', { exact: true })).toHaveValue('NRI-NA');
-  await expect(page.getByLabel('Technology', { exact: true })).toHaveValue('.NET APIs');
+  await expect(technology).toBeChecked();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/projects`);
   await page.goBack();
-  await expect(page.getByLabel('Technology', { exact: true })).toHaveValue('');
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Underwriting Workbench', exact: true })).toBeVisible();
   await page.goto(sharedUrl);
   await expect(page.locator('article h2')).toHaveText(['MuleSoft Migrator']);
@@ -637,9 +639,49 @@ runtimeTest('catalogue filters restore through refresh, sharing, and Back', asyn
   await expect(page.locator('article h2')).toHaveText(['MuleSoft Migrator']);
 });
 
+runtimeTest('catalogue combines checked technologies, including across searches and reloads', async ({ page }) => {
+  await page.goto('/projects');
+  const search = page.getByRole('searchbox', { name: 'Search technologies' });
+  const skill = (name: string) => page.getByRole('checkbox', { name, exact: true });
+  const titles = page.locator('article h2');
+  await page.getByRole('button', { name: /Show all \d+ technologies/ }).click();
+  await expect(skill('C++')).toBeVisible();
+  await skill('Angular').check();
+  await search.fill('c#');
+  await skill('C#').press('Space');
+  await expect(titles).toHaveText(['ClearTrend']);
+  await search.fill('no-such-skill');
+  await expect(page.getByText('No matching technologies.')).toBeVisible();
+  await expect(titles).toHaveText(['ClearTrend']);
+
+  await page.getByRole('radio', { name: 'Any' }).check();
+  await expect(page.getByRole('heading', { name: 'Kroger' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Database Tool' })).toBeVisible();
+  expect(new URL(page.url()).searchParams.getAll('technology')).toEqual(['Angular', 'C#']);
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Any' })).toBeChecked();
+  await expect(skill('Angular')).toBeChecked();
+  await expect(skill('C#')).toBeChecked();
+  await page.getByRole('button', { name: 'Remove Angular' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Remove C#' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Kroger' })).toHaveCount(0);
+  await expect(skill('C#')).toBeChecked();
+  await page.getByRole('button', { name: 'Reset filters' }).click();
+  await expect(page).toHaveURL('/projects');
+  await expect(page.getByRole('radio', { name: 'All', exact: true })).toBeChecked();
+});
+
 runtimeTest('catalogue handles personal child technologies and empty results', async ({ page }) => {
+  await page.goto('/projects?technology=REST+API');
+  const rest = page.getByRole('checkbox', { name: 'REST API' });
+  await rest.press('Space');
+  await expect(page).toHaveURL('/projects');
+  await expect(page.getByRole('searchbox', { name: 'Search technologies' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'MuleSoft Migrator', exact: true })).toBeVisible();
+
   await page.goto('/projects/personal?technology=REST+API');
   await expect(page.locator('article h2')).toHaveText(['Personal Portfolio Website']);
+  await expect(rest).toBeChecked();
   await page.getByLabel('Company', { exact: true }).selectOption('NRI-NA');
   await expect(page.getByText('No projects match these filters.', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Reset filters' }).focus();
@@ -649,7 +691,7 @@ runtimeTest('catalogue handles personal child technologies and empty results', a
   await page.goto('/projects?kind=invalid&company=invalid&technology=invalid');
   await expect(page.getByLabel('Project type')).toHaveValue('all');
   await expect(page.getByLabel('Company', { exact: true })).toHaveValue('');
-  await expect(page.getByLabel('Technology', { exact: true })).toHaveValue('');
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
 });
 
 runtimeTest('resume tracks scrolling and keyboard jumps, including short final sections', async ({ page }) => {

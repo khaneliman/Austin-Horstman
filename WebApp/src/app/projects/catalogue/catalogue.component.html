@@ -7,7 +7,7 @@
 </header>
 
 <div class="page-width page-content">
-  <div class="filters">
+  <aside aria-label="Project filters" class="filters">
     @for (selector of selectors; track selector.key) {
       <label>
         {{ selector.label }}
@@ -25,52 +25,136 @@
         </select>
       </label>
     }
-  </div>
-  <div class="summary">
-    <p role="status">{{ count() }} {{ count() === 1 ? 'project' : 'projects' }}</p>
-    <button type="button" (click)="reset()"><ng-icon name="heroArrowPath" aria-hidden="true" /> Reset filters</button>
-  </div>
-  @if (!count()) {
-    <p class="empty">No projects match these filters. Try another company or technology, or reset the filters.</p>
-  }
-  <app-project-list [projects]="results().professional" />
-  @for (card of results().personal; track card.id) {
-    <article class="personal">
-      <small>Personal · {{ card.category }} · {{ card.status }}</small>
-      <h2>{{ card.title }}</h2>
-      <p>{{ card.description }}</p>
-      <ul class="tech-tags">
-        @for (technology of card.technologies; track technology) {
-          <li>{{ technology }}</li>
+    <fieldset>
+      <legend>Technology</legend>
+      <div class="match" role="radiogroup" aria-label="Match technologies">
+        <span>Match</span>
+        @for (mode of modes; track mode) {
+          <label>
+            <input
+              type="radio"
+              name="match"
+              [value]="mode"
+              [checked]="filters().match === mode"
+              (change)="navigate({ ...filters(), match: mode })"
+            />
+            {{ mode === 'all' ? 'All' : 'Any' }}
+          </label>
         }
-      </ul>
-      @for (child of card.projects; track child.name) {
-        <p>
-          @if (child.route) {
-            <a class="text-link" [routerLink]="child.route"
-              >{{ child.name }} <ng-icon name="heroArrowRight" aria-hidden="true"
-            /></a>
-          } @else {
-            <strong>{{ child.name }}</strong>
+      </div>
+      <label class="search">
+        <ng-icon name="heroMagnifyingGlass" aria-hidden="true" />
+        <input
+          #term
+          type="search"
+          placeholder="Search technologies"
+          aria-label="Search technologies"
+          aria-controls="technology-choices"
+          autocomplete="off"
+          spellcheck="false"
+          [value]="search()"
+          (input)="search.set(term.value); choices.scrollTop = 0"
+        />
+      </label>
+      @let canExpand = !search().trim() && options().length > previewSize;
+      <div class="browse">
+        @if (visibleOptions().length > previewSize) {
+          <button type="button" (click)="resultCount.focus()">Skip to results</button>
+        } @else if (canExpand) {
+          <span>Most used</span>
+        }
+        @if (canExpand) {
+          <button
+            class="text-link"
+            type="button"
+            aria-controls="technology-choices"
+            [attr.aria-expanded]="expanded()"
+            (click)="expanded.set(!expanded()); choices.scrollTop = 0"
+          >
+            {{ expanded() ? 'Show fewer' : 'Show all ' + options().length }}
+            <span class="sr-only">technologies</span>
+          </button>
+        }
+      </div>
+      <div #choices class="choices" id="technology-choices">
+        @for (option of visibleOptions(); track option.name) {
+          <label>
+            <input
+              type="checkbox"
+              [checked]="option.checked"
+              [attr.aria-description]="option.count + (option.count === 1 ? ' project' : ' projects')"
+              (change)="toggleTechnology(option.name, option.pinned ? term : null)"
+            />
+            {{ option.name }}
+            <small aria-hidden="true">{{ option.count }}</small>
+          </label>
+        } @empty {
+          <p>No matching technologies.</p>
+        }
+      </div>
+    </fieldset>
+  </aside>
+  <div class="results">
+    <div class="summary">
+      <p #resultCount role="status" tabindex="-1">{{ count() }} {{ count() === 1 ? 'project' : 'projects' }}</p>
+      <button type="button" (click)="reset()"><ng-icon name="heroArrowPath" aria-hidden="true" /> Reset filters</button>
+    </div>
+    @if (filters().technologies.length) {
+      <div class="selected">
+        @for (name of filters().technologies; track name) {
+          <button
+            #chip
+            type="button"
+            [attr.aria-label]="'Remove ' + name"
+            (click)="toggleTechnology(name, chip.nextElementSibling ?? chip.previousElementSibling ?? resultCount)"
+          >
+            {{ name }} <ng-icon name="heroXMark" aria-hidden="true" />
+          </button>
+        }
+      </div>
+    }
+    @if (!count()) {
+      <p class="empty">No projects match these filters. Try another company or technology, or reset the filters.</p>
+    }
+    <app-project-list [projects]="results().professional" />
+    @for (card of results().personal; track card.id) {
+      <article class="personal">
+        <small>Personal · {{ card.category }} · {{ card.status }}</small>
+        <h2>{{ card.title }}</h2>
+        <p>{{ card.description }}</p>
+        <ul class="tech-tags">
+          @for (technology of card.technologies; track technology) {
+            <li>{{ technology }}</li>
           }
-          {{ child.description }}
-        </p>
-      }
-      @if (card.highlights.length) {
-        <details>
-          <summary>Highlights</summary>
-          <ul>
-            @for (highlight of card.highlights; track highlight) {
-              <li>{{ highlight }}</li>
+        </ul>
+        @for (child of card.projects; track child.name) {
+          <p>
+            @if (child.route) {
+              <a class="text-link" [routerLink]="child.route"
+                >{{ child.name }} <ng-icon name="heroArrowRight" aria-hidden="true"
+              /></a>
+            } @else {
+              <strong>{{ child.name }}</strong>
             }
-          </ul>
-        </details>
-      }
-      @if (card.githubUrl) {
-        <a class="text-link" [href]="card.githubUrl" target="_blank" rel="noopener noreferrer">
-          View {{ card.title }} on GitHub <ng-icon name="heroArrowUpRight" aria-hidden="true" />
-        </a>
-      }
-    </article>
-  }
+            {{ child.description }}
+          </p>
+        }
+        @if (card.highlights.length) {
+          <details>
+            <summary>Highlights</summary>
+            <ul>
+              @for (highlight of card.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          </details>
+        }
+        @if (card.githubUrl) {
+          <a class="text-link" [href]="card.githubUrl" target="_blank" rel="noopener noreferrer">
+            View {{ card.title }} on GitHub <ng-icon name="heroArrowUpRight" aria-hidden="true" />
+          </a>
+        }
+      </article>
+    }
+  </div>
 </div>

@@ -116,14 +116,14 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
           description:
             'Contributed module and workflow improvements for Home Manager, including legacy compatibility support and module reliability updates.',
           route: '/projects/personal/home-manager',
-          technologies: ['Nix', 'Github Actions', 'NixOS', 'Linux', 'Documentation'],
+          technologies: ['Nix', 'GitHub Actions', 'NixOS', 'Linux', 'Documentation'],
         },
         {
           name: 'Nixvim',
           description:
             'Added new plugin modules (including AI/LSP and editor tooling integrations) and stabilized startup/runtime behavior in Nixvim.',
           route: '/projects/personal/nixvim',
-          technologies: ['Nix', 'Neovim', 'Lua', 'Github Actions'],
+          technologies: ['Nix', 'Neovim', 'Lua', 'GitHub Actions'],
         },
         {
           name: 'Nixpkgs',

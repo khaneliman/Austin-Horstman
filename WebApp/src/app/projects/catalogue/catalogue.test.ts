@@ -6,8 +6,10 @@ import {
   parseCatalogueFilters,
   personalCards,
   professionalCards,
-  technologies,
+  technologyCounts,
 } from './catalogue';
+
+const defaults = parseCatalogueFilters(new URLSearchParams(), 'all');
 
 describe('catalogue', () => {
   it('keeps stable company identities and the supplied sequence', () => {
@@ -22,49 +24,76 @@ describe('catalogue', () => {
     expect(professionalCards[3]?.technologies).toEqual([]);
   });
   it('uses entry defaults and validates query values', () => {
+    const invalid = new URLSearchParams('kind=bad&company=bad&technology=bad&match=bad');
     for (const kind of ['all', 'professional', 'personal'] as const)
-      expect(parseCatalogueFilters(new URLSearchParams('kind=bad&company=bad&technology=bad'), kind)).toEqual({
-        kind,
-        company: '',
-        technology: '',
-      });
+      expect(parseCatalogueFilters(invalid, kind)).toEqual({ kind, company: '', technologies: [], match: 'all' });
+    expect(catalogueQuery(defaults, 'all')).toEqual({ kind: null, company: null, technology: null, match: null });
+  });
+  it('accepts legacy links and keeps only distinct known technology names', () => {
+    const legacy = new URLSearchParams('technology=Github+Actions');
+    expect(parseCatalogueFilters(legacy, 'all').technologies).toEqual(['GitHub Actions']);
+    const query = new URLSearchParams('technology=Angular&technology=bad&technology=angular&technology=C%23');
+    expect(parseCatalogueFilters(query, 'all').technologies).toEqual(['Angular', 'C#']);
   });
   it('round trips every kind including explicit all on category entries', () => {
     for (const defaultKind of ['all', 'professional', 'personal'] as const)
       for (const kind of ['all', 'professional', 'personal'] as const) {
-        const filters = { kind, company: companies[0] ?? '', technology: technologies[0] ?? '' };
+        const filters = { kind, company: 'Core BTS', technologies: ['Angular', '.NET'], match: 'any' } as const;
         const query = new URLSearchParams();
-        for (const [key, value] of Object.entries(catalogueQuery(filters, defaultKind)))
-          if (value !== null) query.set(key, value);
+        for (const [key, value] of Object.entries(catalogueQuery(filters, defaultKind))) {
+          if (Array.isArray(value)) for (const technology of value) query.append(key, technology);
+          else if (value !== null) query.set(key, value);
+        }
         expect(parseCatalogueFilters(query, defaultKind)).toEqual(filters);
       }
   });
+  it('keeps any mode before the first selection and after a single selection', () => {
+    for (const technologies of [[], ['Angular']]) {
+      const filters = { ...defaults, technologies, match: 'any' } as const;
+      expect(catalogueQuery(filters, 'all').match).toBe('any');
+      expect(filterCatalogue(filters)).toEqual(filterCatalogue({ ...defaults, technologies }));
+    }
+  });
+  it('narrows by all technologies by default and broadens by any within the company', () => {
+    const filters = { ...defaults, company: 'Core BTS', technologies: ['Angular', 'Azure'] };
+    expect(filterCatalogue(filters).professional.map((card) => card.id)).toEqual(['corebts/kroger']);
+    expect(filterCatalogue({ ...filters, match: 'any' }).professional.map((card) => card.id)).toEqual([
+      'corebts/doitbest',
+      'corebts/kroger',
+    ]);
+  });
+  it('counts each card once per technology within the type and company regardless of checked options', () => {
+    const personal = technologyCounts({ ...defaults, kind: 'personal', technologies: ['Nix'] });
+    expect(personal.get('REST API')).toBe(1);
+    expect(personal.get('TypeScript')).toBe(1);
+    expect(personal.get('GitHub Actions')).toBe(2);
+    expect(personal.has('Github Actions')).toBe(false);
+    const company = technologyCounts({ ...defaults, company: 'Core BTS', technologies: ['C#'], match: 'any' });
+    expect(company.get('Azure')).toBe(2);
+    expect(company.get('Angular')).toBe(1);
+    expect(company.get('REST API')).toBe(0);
+  });
   it('intersects company and technology without dropping title contexts', () => {
-    const migration = filterCatalogue({ kind: 'all', company: 'NRI-NA', technology: '.NET APIs' });
+    const migration = filterCatalogue({ ...defaults, company: 'NRI-NA', technologies: ['.NET APIs'] });
     expect(migration.professional.map((card) => card.id)).toEqual(['nri-na/mulesoft-migrator']);
     expect(migration.personal).toEqual([]);
     expect(
-      filterCatalogue({ kind: 'professional', company: 'Core BTS', technology: 'Angular' }).professional.map(
-        (card) => card.id
-      )
-    ).toEqual(['corebts/kroger']);
-    expect(
-      filterCatalogue({ kind: 'professional', company: '', technology: '' })
+      filterCatalogue({ ...defaults, kind: 'professional' })
         .professional.filter((card) => card.title === 'Do It Best')
         .map((card) => card.id)
     ).toEqual(['nri-na/doitbest', 'corebts/doitbest']);
   });
   it('includes personal child technologies and preserves destinations and facts', () => {
-    const result = filterCatalogue({ kind: 'personal', company: '', technology: 'REST API' });
+    const result = filterCatalogue({ ...defaults, kind: 'personal', technologies: ['REST API', 'Bun', 'Nginx'] });
     expect(result.personal.map((card) => card.id)).toContain('portfolio-website');
-    expect(filterCatalogue({ kind: 'all', company: '', technology: '' }).personal).toEqual(personalCards);
+    expect(filterCatalogue(defaults).personal).toEqual(personalCards);
     expect(personalCards.every((card) => card.githubUrl?.startsWith('https://github.com/'))).toBe(true);
   });
   it('supports empty results and category isolation', () => {
-    expect(filterCatalogue({ kind: 'personal', company: companies[0] ?? '', technology: '' })).toEqual({
+    expect(filterCatalogue({ ...defaults, kind: 'personal', company: companies[0] ?? '' })).toEqual({
       professional: [],
       personal: [],
     });
-    expect(filterCatalogue({ kind: 'professional', company: '', technology: '' }).personal).toEqual([]);
+    expect(filterCatalogue({ ...defaults, kind: 'professional' }).personal).toEqual([]);
   });
 });

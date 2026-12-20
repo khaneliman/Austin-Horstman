@@ -1,8 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroArrowPath, heroArrowRight, heroArrowUpRight } from '@ng-icons/heroicons/outline';
+import {
+  heroArrowPath,
+  heroArrowRight,
+  heroArrowUpRight,
+  heroMagnifyingGlass,
+  heroXMark,
+} from '@ng-icons/heroicons/outline';
 import {
   CatalogueFilters,
   catalogueQuery,
@@ -10,13 +16,14 @@ import {
   filterCatalogue,
   parseCatalogueFilters,
   technologies,
+  technologyCounts,
 } from './catalogue';
 import { ProjectListComponent } from './project-list.component';
 
 @Component({
   selector: 'app-project-catalogue',
   imports: [RouterLink, NgIcon, ProjectListComponent],
-  providers: [provideIcons({ heroArrowPath, heroArrowRight, heroArrowUpRight })],
+  providers: [provideIcons({ heroArrowPath, heroArrowRight, heroArrowUpRight, heroMagnifyingGlass, heroXMark })],
   styleUrl: './catalogue.component.scss',
   templateUrl: './catalogue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,31 +53,59 @@ export class CatalogueComponent {
       label: 'Company',
       choices: [{ value: '', label: 'All companies' }, ...companies.map((value) => ({ value, label: value }))],
     },
-    {
-      key: 'technology',
-      label: 'Technology',
-      choices: [{ value: '', label: 'All technologies' }, ...technologies.map((value) => ({ value, label: value }))],
-    },
   ] as const;
 
   protected readonly filters = computed(() => parseCatalogueFilters(this.query(), this.defaultKind));
   protected readonly results = computed(() => filterCatalogue(this.filters()));
   protected readonly count = computed(() => this.results().professional.length + this.results().personal.length);
+  protected readonly search = signal('');
+  protected readonly expanded = signal(false);
+  protected readonly modes = ['all', 'any'] as const;
+  protected readonly previewSize = 8;
+  protected readonly options = computed(() => {
+    const filters = this.filters();
+    const counts = technologyCounts(filters);
+    return technologies
+      .map((name) => ({ name, count: counts.get(name) ?? 0, checked: filters.technologies.includes(name) }))
+      .filter((option) => option.count || option.checked);
+  });
+  protected readonly visibleOptions = computed(() => {
+    const term = this.search().trim().toLowerCase();
+    const preview = !term && !this.expanded();
+    const choices = preview
+      ? [...this.options()].sort((a, b) => b.count - a.count)
+      : this.options().filter(({ name }) => name.toLowerCase().includes(term));
+    return choices
+      .map((option, index) => ({ ...option, pinned: !option.count || (preview && index >= this.previewSize) }))
+      .filter((option) => !option.pinned || option.checked);
+  });
 
-  protected update(key: keyof CatalogueFilters, value: string): void {
-    const query = new URLSearchParams({ ...this.filters(), [key]: value });
+  protected update(key: 'kind' | 'company', value: string): void {
+    const query = convertToParamMap({ ...this.route.snapshot.queryParams, [key]: value });
     this.navigate(parseCatalogueFilters(query, this.defaultKind));
   }
 
-  protected reset(): void {
-    this.navigate({ kind: this.defaultKind, company: '', technology: '' });
+  protected toggleTechnology(name: string, focusFallback: Element | null): void {
+    if (focusFallback instanceof HTMLElement) focusFallback.focus();
+    const selected = this.filters().technologies;
+    this.navigate({
+      ...this.filters(),
+      technologies: selected.includes(name) ? selected.filter((item) => item !== name) : [...selected, name],
+    });
   }
 
-  private navigate(filters: CatalogueFilters): void {
+  protected reset(): void {
+    this.search.set('');
+    this.expanded.set(false);
+    this.navigate({ kind: this.defaultKind, company: '', technologies: [], match: 'all' });
+  }
+
+  protected navigate(filters: CatalogueFilters): void {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: catalogueQuery(filters, this.defaultKind),
       queryParamsHandling: 'merge',
+      scroll: 'manual',
     });
   }
 }
