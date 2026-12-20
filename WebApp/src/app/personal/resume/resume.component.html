@@ -13,16 +13,23 @@
   </div>
 </header>
 
-<nav aria-label="Resume sections">
-  <button type="button" (click)="jumpTo(employment)">Employment</button>
-  <button type="button" (click)="jumpTo(projectsSection)">Projects</button>
-  <button type="button" (click)="jumpTo(technology)">Technology</button>
-  <button type="button" (click)="jumpTo(education)">Education</button>
+<nav #sectionNav aria-label="Resume sections">
+  <div [style.--count]="headings().length" [style.--active]="activeIndex()">
+    @for (heading of headings(); track heading; let index = $index) {
+      <button
+        type="button"
+        [attr.aria-current]="activeIndex() === index ? 'location' : null"
+        (click)="jumpTo(heading.nativeElement)"
+      >
+        {{ heading.nativeElement.textContent }}
+      </button>
+    }
+  </div>
 </nav>
 
 <div class="page-width page-content">
   <section id="employment">
-    <h2 #employment class="section-title" tabindex="-1">Employment</h2>
+    <h2 #sectionHeading class="section-title" tabindex="-1">Employment</h2>
     <app-career-timeline [companies]="allCompanies" />
     <article>
       <h3>{{ currentCompany.displayName }} · {{ currentCompany.department }}</h3>
@@ -41,7 +48,7 @@
   </section>
 
   <section id="projects">
-    <h2 #projectsSection class="section-title" tabindex="-1">Projects</h2>
+    <h2 #sectionHeading class="section-title" tabindex="-1">Projects</h2>
     <app-project-list [projects]="projects" layout="resume" />
     <div class="actions">
       <a class="text-link" routerLink="/projects/professional">View professional projects</a>
@@ -50,7 +57,7 @@
   </section>
 
   <section id="technology">
-    <h2 #technology class="section-title" tabindex="-1">Technology</h2>
+    <h2 #sectionHeading class="section-title" tabindex="-1">Technology</h2>
     <p>{{ technologyCount }} technologies across enterprise applications, Nix systems, and developer tools.</p>
     @for (group of skillGroups; track group.title) {
       <article>
@@ -71,7 +78,7 @@
   </section>
 
   <section id="education">
-    <h2 #education class="section-title" tabindex="-1">Education</h2>
+    <h2 #sectionHeading class="section-title" tabindex="-1">Education</h2>
     <article>
       <small>2013 - 2015</small>
       <h3>Fox Valley Technical College</h3>

@@ -652,6 +652,38 @@ runtimeTest('catalogue handles personal child technologies and empty results', a
   await expect(page.getByLabel('Technology', { exact: true })).toHaveValue('');
 });
 
+runtimeTest('resume tracks scrolling and keyboard jumps, including short final sections', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/personal/resume#employment');
+  const nav = page.getByRole('navigation', { name: 'Resume sections' });
+  const current = nav.locator('[aria-current="location"]');
+  await expect(current).toHaveText('Employment');
+  await expect
+    .poll(() =>
+      nav.evaluate((bar) => {
+        const section = document.getElementById('employment');
+        return (
+          section && window.scrollY > 0 && section.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom
+        );
+      })
+    )
+    .toBe(true);
+
+  await page.locator('#projects').evaluate((section) => section.scrollIntoView());
+  await expect(current).toHaveText('Projects');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(current).toHaveText('Education');
+  await page.evaluate(() => window.scrollBy(0, -40));
+  await expect(current).toHaveText('Technology');
+
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  for (const name of ['Education', 'Technology', 'Employment']) {
+    await nav.getByRole('button', { name }).press('Enter');
+    await expect(current).toHaveText(name);
+    await expect(page.getByRole('heading', { name, exact: true })).toBeFocused();
+  }
+});
+
 runtimeTest('Resume keeps detail links and visible print history', async ({ page }, testInfo) => {
   await page.goto('/personal/resume');
   await expect(page.getByRole('heading', { name: 'Education', exact: true })).toBeVisible();
