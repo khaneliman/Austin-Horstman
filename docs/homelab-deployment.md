@@ -71,15 +71,20 @@ Use these WebApp extra parameters when the Unraid fields do not expose equivalen
 
 For the optional WebApi demo, use `--pids-limit=128 --memory=256m --cpus=0.5`. Keep the other controls unchanged.
 
-## Immutable image update
+## WebApp deployment channels
 
-Each publisher creates a `sha-COMMIT_SHA` tag. Replace `COMMIT_SHA` with the full 40-character commit ID:
+- **Dev** follows successful pushes to `main`. Angular checks run on every push so even a release at a documentation commit has an image. The Docker workflow publishes `tested-<full commit>` only after checking the image revision, `/health`, and `/projects`.
+- **Production** follows the [latest published stable GitHub release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release). Publish the release at a tested `main` commit. The workflow [copies the manifest](https://docs.docker.com/reference/cli/docker/buildx/imagetools/create/) to the version tag without rebuilding. Drafts, prereleases, and manual builds do not deploy.
+
+Every 15 minutes the host updater checks each running service. It pins the manifest digest in Compose, never a moving tag such as `latest`. Production requires the release tag and the tested commit to resolve to the same digest. An older release cannot roll production back. Missing images or failed checks leave the current pin in place; a failed rollout restores the previous image for that service.
+
+To verify a release, set `VERSION` to its tag and `COMMIT_SHA` to its full commit ID. Both commands must report the same digest:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/khaneliman/austin-horstman-webapp:sha-COMMIT_SHA
+image=ghcr.io/khaneliman/austin-horstman-webapp
+docker buildx imagetools inspect "$image:tested-$COMMIT_SHA" --format '{{.Manifest.Digest}}'
+docker buildx imagetools inspect "$image:$VERSION" --format '{{.Manifest.Digest}}'
 ```
-
-Copy the reported manifest digest into the Unraid image reference. This binds the deployment to one image instead of a moving tag.
 
 ## Live verification
 
