@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Now | Austin Horstman</title>
+    <style>
+      /*styles*/
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <header class="mast">
+        <nav class="wrap" aria-label="Portfolio" id="nav"></nav>
+      </header>
+      <main>
+        <section id="hero" aria-labelledby="title">
+          <div class="wrap">
+            <div class="toolbar">
+              <div class="intro">
+                <h1 id="title">~/now<span aria-hidden="true">_</span></h1>
+                <p id="summary"></p>
+              </div>
+              <div class="toolbar-actions">
+                <div class="switcher" role="group" aria-label="Contribution map">
+                  <button data-view="orbit">
+                    <svg aria-hidden="true" viewBox="0 0 22 20">
+                      <circle cx="11" cy="10" r="7" />
+                      <ellipse cx="11" cy="10" rx="11" ry="3" transform="rotate(-32 11 10)" /></svg
+                    >Orbit
+                  </button>
+                  <button data-view="city">
+                    <svg aria-hidden="true" viewBox="0 0 22 20">
+                      <path d="M1 17h20M3 17V8h5m0 9V4h6v13m0-7h5v7M11 4V1m0 7v1" /></svg
+                    >Merge City
+                  </button>
+                </div>
+                <button id="find" aria-haspopup="dialog" aria-keyshortcuts="/"></button>
+              </div>
+            </div>
+            <div class="composition">
+              <div class="map">
+                <div id="scene">
+                  <canvas tabindex="0" aria-describedby="map-help"></canvas>
+                  <div id="labels"></div>
+                  <div id="tip" hidden aria-hidden="true"></div>
+                </div>
+                <div class="camera">
+                  <span id="map-help"></span>
+                  <div id="tools" role="group" aria-label="Map controls">
+                    <button id="overhead" aria-pressed="false"></button>
+                    <button
+                      id="names"
+                      aria-label="Repository labels"
+                      aria-pressed="true"
+                      title="Show or hide repository labels"
+                    ></button>
+                    <button id="out" aria-label="Zoom out" title="Zoom out"></button>
+                    <button
+                      id="in"
+                      aria-label="Zoom in on selected repository"
+                      title="Zoom in on selected repository"
+                    ></button>
+                    <button id="reset-view" aria-label="Reset camera" title="Reset camera"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="feature">
+                <div id="project"></div>
+                <div
+                  id="spot"
+                  role="region"
+                  aria-live="polite"
+                  aria-label="Selected contribution"
+                  aria-atomic="true"
+                ></div>
+                <div id="story-actions">
+                  <button id="group-archive"></button>
+                  <div id="pager">
+                    <button aria-label="Newer merge" title="Newer merge"></button>
+                    <button aria-label="Older merge" title="Older merge"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="work-head">
+              <h2 id="work-title">Featured work</h2>
+              <button id="all-picks"></button>
+            </div>
+            <div id="legend" role="group" aria-labelledby="work-title"></div>
+          </div>
+        </section>
+        <section id="desk" class="wrap" aria-labelledby="desk-title"></section>
+        <section id="archive" class="wrap" aria-labelledby="archive-title">
+          <div class="archive-head">
+            <h2 id="archive-title">Merge archive</h2>
+            <span id="as-of"></span>
+          </div>
+          <div class="filters">
+            <label class="find">
+              <span id="lens"></span>
+              <input
+                type="search"
+                placeholder="Search titles, repos or #…"
+                aria-label="Search pull requests"
+                id="search"
+                autocomplete="off"
+              />
+            </label>
+            <select id="repo" aria-label="Repository"></select>
+            <select id="year" aria-label="Year"></select>
+            <button id="picks" aria-pressed="false">Highlights</button>
+          </div>
+          <div class="results">
+            <span id="total" role="status"></span>
+            <button id="reset" hidden>Clear filters</button>
+          </div>
+          <ol id="rows"></ol>
+          <nav id="pages" aria-label="Archive pages"></nav>
+        </section>
+      </main>
+      <footer id="foot" class="wrap"></footer>
+    </div>
+    <dialog closedby="any" id="directory" aria-labelledby="directory-title">
+      <header>
+        <h2 id="directory-title">Find a repository</h2>
+        <button id="close" aria-label="Close"></button>
+      </header>
+      <div class="repo-search">
+        <input
+          id="query"
+          type="search"
+          autocomplete="off"
+          placeholder="Search by owner or repository"
+          aria-label="Search by owner or repository"
+        />
+      </div>
+      <div id="summary-count" role="status"></div>
+      <div id="matches"></div>
+    </dialog>
+    <script>
+      const context = /*context*/; /*script*/
+    </script>
+  </body>
+</html>
