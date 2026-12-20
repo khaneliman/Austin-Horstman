@@ -1,51 +1,117 @@
-ol {
+.timeline {
   background: linear-gradient(90deg, transparent 4px, var(--color-border) 4px 6px, transparent 6px);
+
+  > li {
+    --row-pad: 1.5em;
+    position: relative;
+    display: grid;
+    grid-template-columns: 14em minmax(0, 1fr);
+    align-items: start;
+    gap: 1.4em;
+    padding: var(--row-pad) 0 var(--row-pad) 1.8em;
+    border-bottom: 1px solid var(--color-border);
+    break-inside: avoid;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: calc(var(--row-pad) + 0.8em - 5px);
+      width: 10px;
+      height: 10px;
+      background: var(--color-info);
+      box-shadow: 0 0 0 5px var(--color-paper);
+    }
+  }
+
+  .upcoming {
+    --row-pad: 1em;
+
+    &::before {
+      border: 2px solid var(--color-link);
+      background: var(--color-paper);
+    }
+  }
+
+  .current::before {
+    background: var(--color-link);
+  }
+
+  .current .period strong {
+    color: var(--color-link);
+  }
 }
 
-li {
-  break-inside: avoid;
-}
-
-a,
-.upcoming {
-  position: relative;
+.period {
   display: grid;
-  grid-template-columns: 14em 1fr auto;
-  align-items: center;
-  gap: 1.4em;
-  padding: 1.55em 0 1.55em 1.8em;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-ink);
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: calc(50% - 5px);
-    width: 10px;
-    height: 10px;
-    background: var(--color-info);
-    box-shadow: 0 0 0 5px var(--color-paper);
-  }
-}
-
-.upcoming {
-  padding-block: 1em;
-
-  &::before {
-    border: 2px solid var(--color-link);
-    background: var(--color-paper);
-  }
+  gap: 0.25em;
+  padding-top: 0.2em;
 }
 
 a {
-  &.current::before {
-    background: var(--color-link);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-block: 0.8em;
+  color: var(--color-ink);
+
+  > div {
+    flex: 1;
   }
 
   &:hover,
   &:focus-visible {
+    color: var(--color-link);
     background: var(--color-surface);
+  }
+}
+
+.employer {
+  padding: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.stages {
+  --branch: color-mix(in srgb, var(--color-link) 45%, var(--color-border));
+  margin-top: 0.5em;
+
+  li {
+    position: relative;
+    padding-left: 1.4em;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.25em;
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid var(--branch);
+    }
+
+    &:first-child::before {
+      top: 50%;
+    }
+
+    &:last-child::before {
+      bottom: 50%;
+    }
+
+    &::after {
+      top: 50%;
+      bottom: auto;
+      width: 0.65em;
+      border-top: 1px solid var(--branch);
+    }
+  }
+
+  p {
+    font-size: 0.94em;
   }
 }
 
@@ -59,22 +125,29 @@ h3 {
   font-size: 1.14em;
   font-weight: 600;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 p,
+.stats,
 ng-icon {
   color: var(--color-muted);
 }
 
-.stats {
-  font-size: 0.85em;
+p {
+  text-wrap: pretty;
 }
 
-@media (max-width: 680px) {
-  a,
-  .upcoming {
-    grid-template-columns: 1fr;
-    gap: 0.3em;
+.stats {
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .stages a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15em 0.5em;
   }
 
   ng-icon {
@@ -82,13 +155,32 @@ ng-icon {
   }
 }
 
-@media print {
-  a {
-    padding-block: 0.5em;
+@media (max-width: 680px) {
+  .timeline > li {
+    --row-pad: 1.25em;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5em;
   }
 
+  .period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15em 1em;
+    padding: 0;
+    font-size: 0.95em;
+  }
+}
+
+@media print {
+  .timeline > li,
+  .stages a {
+    padding-block: 0.4em;
+  }
+
+  .timeline > li::before,
   ng-icon,
-  .upcoming {
+  .timeline .upcoming {
     display: none;
   }
 }

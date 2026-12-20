@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { calculateYearsBetweenDates, formatDateRange, formatIsoDate } from './date.utils';
+import { calculateYearsBetweenDates, formatDateRange, formatEmploymentDuration, formatIsoDate } from './date.utils';
 
 describe('Date Utilities', () => {
   describe('formatDateRange', () => {
@@ -22,6 +22,16 @@ describe('Date Utilities', () => {
       const result = formatDateRange('2020-12', '2021-01');
       expect(result).toBe('Dec 2020 - Jan 2021');
     });
+  });
+
+  it.each([
+    ['2020-01', '0 months'],
+    ['2020-02', '1 month'],
+    ['2021-01', '1 year'],
+    ['2021-02', '1 year 1 month'],
+    ['2022-12', '2 years 11 months'],
+  ])('formats elapsed calendar months from Jan 2020 to %s', (end, expected) => {
+    expect(formatEmploymentDuration('2020-01', end)).toBe(expected);
   });
 
   describe('calculateYearsBetweenDates', () => {

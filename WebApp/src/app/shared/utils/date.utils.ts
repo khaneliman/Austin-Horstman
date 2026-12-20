@@ -45,6 +45,22 @@ export function formatDateRange(dateStart: string, dateEnd?: string): string {
   return `${startFormatted} - ${endFormatted}`;
 }
 
+function monthsBetweenDates(dateStart: string, dateEnd?: string): number {
+  const start = parseEmploymentDate(dateStart);
+  const end = dateEnd ? parseEmploymentDate(dateEnd) : new Date();
+  return (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth();
+}
+
+export function formatEmploymentDuration(dateStart: string, dateEnd?: string): string {
+  const totalMonths = monthsBetweenDates(dateStart, dateEnd);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years) parts.push(`${years} year${years === 1 ? '' : 's'}`);
+  if (months || !years) parts.push(`${months} month${months === 1 ? '' : 's'}`);
+  return parts.join(' ');
+}
+
 /**
  * Calculate years of experience between two dates
  * @param dateStart Start date in 'YYYY-MM' or 'YYYY-MM-DD' format
@@ -52,23 +68,7 @@ export function formatDateRange(dateStart: string, dateEnd?: string): string {
  * @returns Formatted years string (e.g., "2.5" or "5+")
  */
 export function calculateYearsBetweenDates(dateStart: string, dateEnd?: string): string {
-  const startDate = parseEmploymentDate(dateStart);
-  const endDate = dateEnd ? parseEmploymentDate(dateEnd) : new Date();
-
-  // Calculate difference in months
-  const monthsDiff =
-    (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
-
-  // Convert to years with one decimal place
-  const years = monthsDiff / 12;
-
-  // Round to one decimal place
+  const years = monthsBetweenDates(dateStart, dateEnd) / 12;
   const roundedYears = Math.round(years * 10) / 10;
-
-  // For current positions (no end date), add a "+" suffix
-  if (!dateEnd) {
-    return `${roundedYears}+`;
-  }
-
-  return roundedYears.toString();
+  return dateEnd ? roundedYears.toString() : `${roundedYears}+`;
 }

@@ -27,12 +27,12 @@
     <article>
       <h3>{{ currentCompany.displayName }} · {{ currentCompany.department }}</h3>
       <p>
-        I joined Skyline Technologies and stayed through two acquisitions, first by Core BTS, then by NRI-NA. Over
-        {{ currentCompany.years }} years, I’ve progressed from software engineer to solution architect. I lead .NET and
-        Angular delivery, design cloud applications, and use AI to help teams migrate legacy software.
+        I joined Skyline Technologies as a software engineer and stayed through two acquisitions, first by Core BTS,
+        then by NRI-NA. As a solution architect, I lead .NET and Angular delivery, design cloud applications, and use AI
+        to help teams migrate legacy software.
       </p>
       <ul class="achievements">
-        @for (achievement of currentCompany.achievements?.slice(0, 4); track achievement) {
+        @for (achievement of currentCompany.achievements.slice(0, 4); track achievement) {
           <li>{{ achievement }}</li>
         }
       </ul>

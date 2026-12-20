@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { selectedProjects } from '../../projects/catalogue/catalogue';
 import { ProjectListComponent } from '../../projects/catalogue/project-list.component';
 import { CareerTimelineComponent } from '../../shared/components/career-timeline/career-timeline.component';
-import { getAllCompanies, getCompanyWithTenure } from '../../shared/data/companies';
+import { COMPANIES, getAllCompanies } from '../../shared/data/companies';
 import { GITHUB_METRICS } from '../../shared/data/github-metrics';
 import { getPersonalProfile } from '../../shared/data/profile';
 import {
@@ -27,7 +27,7 @@ const nixpkgsMergedPrs = GITHUB_METRICS.repoMetrics.find((metric) => metric.repo
 })
 export class ResumeComponent {
   protected readonly profile = getPersonalProfile();
-  protected readonly currentCompany = getCompanyWithTenure('nri-na');
+  protected readonly currentCompany = COMPANIES['nri-na'];
   readonly allCompanies = getAllCompanies();
 
   readonly featuredProjects = selectedProjects.filter((project) => !project.isNew);

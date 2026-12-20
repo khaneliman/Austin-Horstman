@@ -1,4 +1,4 @@
-<ol aria-label="Career timeline">
+<ol class="timeline" aria-label="Career timeline">
   @if (showNextRole) {
     <li class="upcoming">
       <time datetime="2027-01">January 2027</time>
@@ -7,19 +7,41 @@
   }
   @for (entry of entries(); track entry.company.id) {
     @let company = entry.company;
-    <li class="career-timeline__entry">
-      <a [routerLink]="company.experienceRoute" [class.current]="!company.dateEnd">
+    <li class="career-timeline__entry" [class.current]="!company.dateEnd">
+      <div class="period">
         <small>{{ entry.range }}</small>
+        <strong>{{ entry.duration }}</strong>
+      </div>
+      @if (entry.stages.length) {
         <div>
-          <h3>{{ company.displayName }}</h3>
-          <p>{{ company.position }} · {{ company.location }}</p>
-          <p class="stats">
-            {{ entry.years }} years · {{ company.projects.length }}
-            {{ company.projects.length === 1 ? 'project' : 'projects' }}
-          </p>
+          <h3>{{ entry.stages.at(-1)?.position }} → {{ company.position }}</h3>
+          <p>One continuous tenure through two acquisitions · {{ company.location }}</p>
+          <ol class="stages" aria-label="Roles during this tenure">
+            @for (stage of entry.stages; track stage.company.id) {
+              <li>
+                <a [routerLink]="stage.company.experienceRoute">
+                  <div>
+                    <strong>{{ stage.company.displayName }}</strong>
+                    <span class="stats"> · {{ projectCount(stage.company) }}</span>
+                    <p>{{ stage.position }}</p>
+                  </div>
+                  <small>{{ stage.range }}</small>
+                  <ng-icon name="heroChevronRight" aria-hidden="true" />
+                </a>
+              </li>
+            }
+          </ol>
         </div>
-        <ng-icon name="heroChevronRight" aria-hidden="true" />
-      </a>
+      } @else {
+        <a class="employer" [routerLink]="company.experienceRoute">
+          <div>
+            <h3>{{ company.displayName }}</h3>
+            <p>{{ company.position }} · {{ company.location }}</p>
+            <p class="stats">{{ projectCount(company) }}</p>
+          </div>
+          <ng-icon name="heroChevronRight" aria-hidden="true" />
+        </a>
+      }
     </li>
   }
 </ol>

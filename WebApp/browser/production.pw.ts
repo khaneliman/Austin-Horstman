@@ -658,7 +658,11 @@ runtimeTest('Resume keeps detail links and visible print history', async ({ page
   await expect(page.getByRole('heading', { name: 'Employment', exact: true })).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   const entries = page.locator('.career-timeline__entry');
-  expect(await entries.count()).toBeGreaterThan(0);
+  await expect(entries).toHaveCount(3);
+  const tenure = entries.first();
+  await expect(tenure).toContainText('Oct 2017 - Current');
+  await expect(tenure).toContainText('two acquisitions');
+  await expect(tenure.getByRole('link')).toHaveText([/NRI-NA/, /Core BTS/, /Skyline Technologies/]);
   for (const entry of await entries.all()) {
     await expect(entry).toHaveCSS('opacity', '1');
     await expect(entry).toHaveCSS('transform', 'none');
