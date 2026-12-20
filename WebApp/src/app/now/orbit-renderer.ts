@@ -1,6 +1,40 @@
+import type { OrbitMerge, OrbitRepository } from './orbit-data';
+
+export interface OrbitAnchor {
+  x: number;
+  y: number;
+  r: number;
+  repo: OrbitRepository;
+}
+
+interface Camera {
+  width: number;
+  height: number;
+  turn: number;
+  tilt: number;
+  selected: OrbitRepository;
+}
+
+interface OrbitView extends Camera {
+  hovered: OrbitRepository | null;
+  row: OrbitMerge;
+}
+
+interface Slot {
+  repo: OrbitRepository;
+  radius: number;
+  angle: number;
+  size: number;
+}
+
+interface Star extends Slot {
+  row: OrbitMerge;
+  elevation: number;
+}
+
 const tau = Math.PI * 2;
 
-function glow(ctx, x, y, radius, color) {
+function glow(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string) {
   const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
   gradient.addColorStop(0, color);
   gradient.addColorStop(1, color.slice(0, 7) + '00');
@@ -8,10 +42,11 @@ function glow(ctx, x, y, radius, color) {
   ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
 }
 
-function starSprite(color, bright) {
+function starSprite(color: string, bright: boolean) {
   const surface = document.createElement('canvas');
   surface.width = surface.height = 48;
   const ctx = surface.getContext('2d');
+  if (!ctx) throw new Error('Cannot create an orbit star canvas');
   const radius = bright ? 5 : 20;
   ctx.fillStyle = color;
   ctx.beginPath();
@@ -21,7 +56,7 @@ function starSprite(color, bright) {
   return { surface, ratio: 24 / radius };
 }
 
-function nucleus(ctx, hue, mark) {
+function nucleus(ctx: CanvasRenderingContext2D, hue: string, mark: Path2D) {
   glow(ctx, 0, 0, 100, '#6281ff65');
   glow(ctx, 0, 0, 62, hue + '90');
   const planet = ctx.createRadialGradient(-14, -16, 0, 0, 0, 40);
@@ -31,7 +66,7 @@ function nucleus(ctx, hue, mark) {
     [0.76, '#1e195e'],
     [0.94, '#414099'],
     [1, '#b8ecff'],
-  ]) {
+  ] as const) {
     planet.addColorStop(t, color);
   }
   ctx.fillStyle = planet;
@@ -64,25 +99,26 @@ function nucleus(ctx, hue, mark) {
 }
 
 // A planet marks a repository. Its merges form a trail in that planet's orbital plane.
-function orbits(repos) {
-  const tracks = [];
-  const slots = [];
-  const stars = [];
+export function createOrbitProjection(repos: readonly OrbitRepository[]) {
+  const tracks: { radius: number; members: OrbitRepository[] }[] = [];
+  const slots: Slot[] = [];
+  const stars: Star[] = [];
   let seed = 7122;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const track = (radius, capacity, start) => {
+  const track = (radius: number, capacity: number, start: number) => {
     const members = repos.slice(slots.length, slots.length + capacity);
     if (!members.length) return;
     tracks.push({ radius, members });
     members.forEach((repo, i) => {
       const angle = start + (i * tau) / members.length;
-      const size = 2.55 + 4.95 * Math.log10(1 + repo.count);
+      const size = 2.55 + 4.95 * Math.log10(1 + repo.rows.length);
       slots.push({ repo, radius, angle, size });
       const segment = tau / members.length;
       repo.rows.forEach((row, j) => {
         stars.push({
           row,
-          angle: angle + (segment * (j + 0.5)) / repo.count,
+          repo,
+          angle: angle + (segment * (j + 0.5)) / repo.rows.length,
           radius: radius + (random() + random() - 1) * (members.length === 1 ? 24 : 12),
           elevation: (random() + random() - 1) * 14,
           size: 0.64 + random() ** 3 * 1.55,
@@ -95,11 +131,77 @@ function orbits(repos) {
   track(127, 1, 2.94);
   track(90, 3, 4.24);
   for (let i = 0; slots.length < repos.length; i++) track(250 + i * 29, 18 + 7 * i, 0.9 + i * 1.31);
-  return { tracks, slots, stars };
+  const outer = Math.max(...tracks.map((track) => track.radius));
+  const roll = -0.27;
+  const rollCos = Math.cos(roll);
+  const rollSin = Math.sin(roll);
+
+  return ({ width, height, turn, tilt, selected }: Camera) => {
+    const sin = Math.sin(tilt);
+    const cos = Math.cos(tilt);
+    const project = (radius: number, angle: number, elevation = 0) => {
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      const y = z * sin + elevation * cos;
+      const depth = z * cos - elevation * sin;
+      const p = 1 + depth / (radius * 6);
+      return {
+        x: (x * rollCos - y * rollSin) * p,
+        y: (x * rollSin + y * rollCos) * p,
+        z: depth,
+      };
+    };
+    // Perspective shifts the vertical center. Fit the entire rim, not just the
+    // current positions, so rotating never pushes a planet out of the frame.
+    const ys = Array.from({ length: 64 }, (_, i) => project(outer, (i * tau) / 64).y);
+    const low = Math.min(...ys);
+    const high = Math.max(...ys);
+    const scale = Math.min(width / (outer * 2.28), (height * 0.91) / (high - low));
+    const midX = width * 0.5;
+    const midY = (height - (low + high) * scale) / 2;
+    const anchors: OrbitAnchor[] = [];
+    const planets = slots
+      .map(({ radius, angle, size, repo }) => {
+        const { x, y, z } = project(radius, angle + turn);
+        anchors[repo.id] = { x: midX + x * scale, y: midY + y * scale, r: size * scale, repo };
+        return { x, y, z, r: size, repo };
+      })
+      .sort((a, b) => a.z - b.z);
+    const dots = stars.map((star) => ({ ...project(star.radius, star.angle + turn, star.elevation), star }));
+
+    function pick(px: number, py: number): OrbitRepository | OrbitMerge | undefined {
+      const x = (px - midX) / scale,
+        y = (py - midY) / scale;
+      const overNucleus = x * x + y * y < 40 ** 2;
+      let match: OrbitRepository | OrbitMerge | undefined;
+      let distance = Infinity;
+      for (const p of planets) {
+        const d = (p.x - x) ** 2 + (p.y - y) ** 2;
+        if (p.z < 0 && overNucleus && p.repo !== selected) continue;
+        if (d < Math.max((p.r + 2) ** 2, (9 / scale) ** 2) && d < distance) {
+          match = p.repo;
+          distance = d;
+        }
+      }
+      if (match) return match;
+      distance = (6 / scale) ** 2;
+      for (const p of dots) {
+        if (p.z < 0 && overNucleus) continue;
+        const d = (p.x - x) ** 2 + (p.y - y) ** 2;
+        if (d < distance) {
+          match = p.star.row;
+          distance = d;
+        }
+      }
+      return match;
+    }
+
+    return { tracks, project, scale, midX, midY, planets, dots, anchors, pick };
+  };
 }
 
-function planet(ctx, p, active) {
-  const { x, y, size: r, repo } = p;
+function planet(ctx: CanvasRenderingContext2D, p: OrbitAnchor, active: boolean) {
+  const { x, y, r, repo } = p;
   const { color, id } = repo;
   ctx.save();
   ctx.translate(x, y);
@@ -107,12 +209,12 @@ function planet(ctx, p, active) {
   if (active || r > 7) glow(ctx, 0, 0, r * (active ? 4.6 : 3.1), color + (active ? 'bf' : '77'));
   ctx.rotate(-0.38);
   const rings = id === 0 || id === 3 || id === 7;
-  function band(offset) {
+  function band(offset: number) {
     for (const [factor, alpha] of [
       [1.8, '6c'],
       [1.63, 'e9'],
       [1.45, '66'],
-    ]) {
+    ] as const) {
       ctx.lineWidth = factor === 1.63 ? r * 0.13 : 0.65;
       ctx.strokeStyle = color + alpha;
       ctx.beginPath();
@@ -159,63 +261,33 @@ function planet(ctx, p, active) {
   ctx.restore();
 }
 
-export function createOrbit(repos, icons) {
-  const { tracks, slots, stars } = orbits(repos);
-  const sprites = new Map();
-  for (const { color } of repos)
-    if (!sprites.has(color)) sprites.set(color, [starSprite(color, false), starSprite(color, true)]);
-  const mark = new Path2D(icons.simpleNixos.match(/<path d="([^"]+)/)[1]);
-  let planets = [],
-    dots = [],
-    scale,
-    midX,
-    midY,
-    activePlanet;
-  function draw(ctx, { width, height, turn, tilt, selected, hovered, row }) {
-    activePlanet = selected;
-    const sin = Math.sin(tilt),
-      cos = Math.cos(tilt);
-    const roll = -0.27;
-    const radius = tracks.at(-1).radius;
-    const project = ({ radius, angle, elevation = 0 }) => {
-      const x = Math.cos(angle + turn) * radius;
-      const z = Math.sin(angle + turn) * radius;
-      const y = z * sin + elevation * cos;
-      const depth = z * cos - elevation * sin;
-      const p = 1 + depth / (radius * 6);
-      return {
-        x: (x * Math.cos(roll) - y * Math.sin(roll)) * p,
-        y: (x * Math.sin(roll) + y * Math.cos(roll)) * p,
-        z: depth,
-      };
-    };
-    // Perspective moves the projected center as the camera tilts. Fit the outer
-    // orbit itself so the last row of small planets never rotates offscreen.
-    const rim = Array.from({ length: 64 }, (_, i) => project({ radius, angle: (i * tau) / 64 - turn }));
-    const ys = rim.map((p) => p.y);
-    const low = Math.min(...ys),
-      high = Math.max(...ys);
-    scale = Math.min(width / (radius * 2.28), (height * 0.91) / (high - low));
-    midX = width * 0.5;
-    midY = (height - (low + high) * scale) / 2;
+export function createOrbit(repos: readonly OrbitRepository[], mark: Path2D) {
+  const projectOrbit = createOrbitProjection(repos);
+  type Sprite = ReturnType<typeof starSprite>;
+  const sprites = new Map<string, [Sprite, Sprite]>();
+  let pick: ReturnType<typeof projectOrbit>['pick'] | undefined;
+
+  function draw(ctx: CanvasRenderingContext2D, view: OrbitView): OrbitAnchor[] {
+    const { selected, hovered, row } = view;
+    const frame = projectOrbit(view);
+    const { tracks, project, midX, midY, scale, planets, dots, anchors } = frame;
+    pick = frame.pick;
     ctx.save();
     ctx.translate(midX, midY);
     ctx.scale(scale, scale);
-    planets = slots.map((p) => ({ ...p, ...project(p) })).sort((a, b) => a.z - b.z);
-    dots = stars.map((s) => ({ ...project(s), star: s }));
     for (const front of [false, true]) {
       if (front) nucleus(ctx, selected.color, mark);
       for (const { radius, members } of tracks) {
-        const solo = members.length === 1;
+        const solo = members.length === 1 ? members[0] : undefined;
         const active = members.includes(selected);
-        const color = solo ? members[0].color : active ? selected.color : '#9cb7ff';
-        const offset = (front ? 0 : Math.PI) - turn;
+        const color = solo ? solo.color : active ? selected.color : '#9cb7ff';
+        const offset = front ? 0 : Math.PI;
         ctx.lineWidth = active ? 1.2 : 0.8;
         for (const dr of solo ? [-14, 0, 14] : [0]) {
           ctx.strokeStyle = color + (dr ? '21' : active ? 'ac' : solo ? '74' : '48');
           ctx.beginPath();
           for (let j = 0; j <= 96; j++) {
-            const { x, y } = project({ radius: radius + dr, angle: offset + (j * Math.PI) / 96 });
+            const { x, y } = project(radius + dr, offset + (j * Math.PI) / 96);
             ctx.lineTo(x, y);
           }
           ctx.stroke();
@@ -224,10 +296,16 @@ export function createOrbit(repos, icons) {
       ctx.globalCompositeOperation = 'lighter';
       for (const { x, y, z, star } of dots) {
         if (z >= 0 !== front) continue;
-        const active = star.row.project === selected;
+        const active = star.repo === selected;
         const size = star.size * (1 + z / 850) * (active ? 1.35 : 1);
         ctx.globalAlpha = (front ? 1 : 0.86) * (active ? 1 : 0.82);
-        const { surface, ratio } = sprites.get(star.row.project.color)[size > 1.45 ? 1 : 0];
+        const { color } = star.repo;
+        let pair = sprites.get(color);
+        if (!pair) {
+          pair = [starSprite(color, false), starSprite(color, true)];
+          sprites.set(color, pair);
+        }
+        const { surface, ratio } = pair[size > 1.45 ? 1 : 0];
         const r = size * ratio;
         ctx.drawImage(surface, x - r, y - r, r * 2, r * 2);
         if (star.row === row) {
@@ -243,38 +321,10 @@ export function createOrbit(repos, icons) {
       ctx.globalCompositeOperation = 'source-over';
       for (const p of planets) if (p.z >= 0 === front && p.repo !== selected) planet(ctx, p, p.repo === hovered);
     }
-    const anchors = [];
-    for (const p of planets) {
-      if (p.repo === selected) planet(ctx, p, true);
-      anchors[p.repo.id] = { x: midX + p.x * scale, y: midY + p.y * scale, r: p.size * scale };
-    }
+    for (const p of planets) if (p.repo === selected) planet(ctx, p, true);
     ctx.restore();
     return anchors;
   }
-  function pick(px, py) {
-    const x = (px - midX) / scale,
-      y = (py - midY) / scale;
-    let match,
-      distance = Infinity;
-    for (const p of planets) {
-      const d = (p.x - x) ** 2 + (p.y - y) ** 2;
-      if (p.z < 0 && x * x + y * y < 40 ** 2 && p.repo !== activePlanet) continue;
-      if (d < Math.max((p.size + 2) ** 2, (9 / scale) ** 2) && d < distance) {
-        match = p.repo;
-        distance = d;
-      }
-    }
-    if (match) return match;
-    distance = (6 / scale) ** 2;
-    for (const p of dots) {
-      if (p.z < 0 && x * x + y * y < 40 ** 2) continue;
-      const d = (p.x - x) ** 2 + (p.y - y) ** 2;
-      if (d < distance) {
-        match = p.star.row;
-        distance = d;
-      }
-    }
-    return match;
-  }
-  return { draw, pick };
+
+  return { draw, pick: (x: number, y: number) => pick?.(x, y) };
 }
