@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { WAYBAR_CONTRIBUTIONS } from '../../../shared/data/selected-pull-requests';
 import { PersonalCaseStudy, PersonalCaseStudyShellComponent } from '../shared/personal-case-study-shell.component';
 
 @Component({
@@ -12,7 +13,7 @@ export class WaybarComponent {
     title: 'Waybar Contributions',
     description:
       'Sustained C++ contributions to Waybar, the highly customizable Wayland status bar, focused on Hyprland and niri compositor support, the shared module framework, and runtime stability.',
-    repositoryUrl: 'https://github.com/Alexays/Waybar',
+    repositoryUrl: `https://github.com/${WAYBAR_CONTRIBUTIONS.slug}`,
     technologies: ['C++', 'GTK', 'Wayland', 'Hyprland', 'Meson', 'CI/CD'],
     facts: [
       { label: 'Language', value: 'C++' },
@@ -50,59 +51,6 @@ export class WaybarComponent {
         ],
       },
     ],
-    contributions: {
-      repo: 'Waybar',
-      pullRequests: [
-        {
-          number: 3398,
-          title: 'AModule: Cursor config option',
-          mergedAt: '2024-07-17',
-          impact:
-            'High-discussion change adding a cursor configuration option at the shared AModule base, affecting pointer behavior across modules.',
-        },
-        {
-          number: 4890,
-          title: 'fix(util): bound SafeSignal queue growth under burst load',
-          mergedAt: '2026-03-01',
-          impact: 'Bounded SafeSignal queue growth to prevent unbounded memory use under burst signal load.',
-        },
-        {
-          number: 4834,
-          title: 'feat(niri): niri depends on socket',
-          mergedAt: '2026-02-23',
-          impact: 'Wired the niri module to its socket dependency for reliable event handling on the niri compositor.',
-        },
-        {
-          number: 2486,
-          title: 'feat: hyprland workspaces add sort-by',
-          mergedAt: '2023-09-11',
-          impact: 'Added configurable workspace sort ordering to the Hyprland module.',
-        },
-        {
-          number: 3389,
-          title: 'modules/hyprland/backend: handle empty socket response',
-          mergedAt: '2024-06-28',
-          impact: 'Hardened the Hyprland backend against empty socket responses.',
-        },
-        {
-          number: 2429,
-          title: 'Hyprland urgent class support',
-          mergedAt: '2023-08-24',
-          impact: 'Added urgent-window class support to the Hyprland workspaces module.',
-        },
-        {
-          number: 3345,
-          title: 'Organize tests and start Hyprland testing',
-          mergedAt: '2024-06-10',
-          impact: 'Reorganized the test suite and bootstrapped Hyprland module testing.',
-        },
-        {
-          number: 2468,
-          title: 'deprecate persistent_workspaces in favor of persistent-workspaces',
-          mergedAt: '2023-09-11',
-          impact: 'Standardized workspace configuration naming to kebab-case while keeping the prior key working.',
-        },
-      ],
-    },
+    contributions: WAYBAR_CONTRIBUTIONS,
   };
 }

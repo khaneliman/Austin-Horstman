@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NIXPKGS_CONTRIBUTIONS } from '../../../shared/data/selected-pull-requests';
 import { PersonalCaseStudy, PersonalCaseStudyShellComponent } from '../shared/personal-case-study-shell.component';
 
 @Component({
@@ -12,7 +13,7 @@ export class NixpkgsComponent {
     title: 'Nixpkgs Maintenance',
     description:
       'High-volume open-source package maintenance across Nixpkgs, focused on updater workflows, metadata quality, Darwin compatibility, and editor/tooling ecosystems.',
-    repositoryUrl: 'https://github.com/NixOS/nixpkgs',
+    repositoryUrl: `https://github.com/${NIXPKGS_CONTRIBUTIONS.slug}`,
     technologies: ['Nix', 'NixOS', 'Darwin/macOS', 'Shell Scripting', 'CI/CD'],
     facts: [
       { label: 'Repository Scale', value: '80k+' },
@@ -51,60 +52,6 @@ export class NixpkgsComponent {
         ],
       },
     ],
-    contributions: {
-      repo: 'Nixpkgs',
-      pullRequests: [
-        {
-          number: 352277,
-          title: 'neovim-require-check-hook: auto discover modules to require',
-          mergedAt: '2024-12-03',
-          impact: 'High-discussion infrastructure PR that improved automated validation for Neovim plugin packaging.',
-        },
-        {
-          number: 370445,
-          title: 'treewide: unpin apple-sdk_11',
-          mergedAt: '2025-01-03',
-          impact: 'Treewide Darwin maintenance that moved packages away from older Apple SDK assumptions.',
-        },
-        {
-          number: 396196,
-          title: 'yaziPlugins: init',
-          mergedAt: '2025-04-10',
-          impact: 'Introduced a new plugin packaging area for the Yazi ecosystem.',
-        },
-        {
-          number: 510468,
-          title: 'nixpkgs-plugin-update: prefer release tags by default',
-          mergedAt: '2026-04-19',
-          impact: 'Improved update quality by preferring release artifacts over arbitrary source snapshots.',
-        },
-        {
-          number: 405955,
-          title:
-            'pluginupdate.py: GITHUB_API_TOKEN -> GITHUB_TOKEN; nvim-treesitter/update.py: source from nurr; vimPlugins.nvim-treesitter: update grammars',
-          mergedAt: '2025-05-18',
-          impact:
-            'Touched updater authentication and nvim-treesitter grammar maintenance, both active contributor workflows.',
-        },
-        {
-          number: 513747,
-          title: 'vimPluginsUpdater: generate plugin licenses',
-          mergedAt: '2026-04-27',
-          impact: 'Added license generation to reduce metadata drift across plugin updates.',
-        },
-        {
-          number: 352621,
-          title: 'yabai: refactor new sdk pattern; switch to apple-sdk_15; 7.1.4 -> 7.1.5',
-          mergedAt: '2024-11-04',
-          impact: 'High-engagement Darwin package work around newer Apple SDK packaging patterns.',
-        },
-        {
-          number: 520106,
-          title: 'yaziPlugins: support finalAttrs pattern; yazi{Plugins}: add meta.changelog',
-          mergedAt: '2025-05-14',
-          impact: 'Improved package structure and changelog metadata for the Yazi plugin set.',
-        },
-      ],
-    },
+    contributions: NIXPKGS_CONTRIBUTIONS,
   };
 }

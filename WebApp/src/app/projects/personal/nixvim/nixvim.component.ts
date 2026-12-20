@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NIXVIM_CONTRIBUTIONS } from '../../../shared/data/selected-pull-requests';
 import { PersonalCaseStudy, PersonalCaseStudyShellComponent } from '../shared/personal-case-study-shell.component';
 
 @Component({
@@ -12,7 +13,7 @@ export class NixvimComponent {
     title: 'Nixvim',
     description:
       'Nixvim is an open-source Neovim distribution in Nix form. I focus on contributor tooling, plugin module reliability, and onboarding patterns that keep editor setups reproducible.',
-    repositoryUrl: 'https://github.com/nix-community/nixvim',
+    repositoryUrl: `https://github.com/${NIXVIM_CONTRIBUTIONS.slug}`,
     technologies: ['Nix', 'Neovim', 'Lua', 'Nix Modules', 'GitHub Actions'],
     facts: [
       { label: 'Contributor Role', value: 'Active Maintainer' },
@@ -52,59 +53,6 @@ export class NixvimComponent {
         ],
       },
     ],
-    contributions: {
-      repo: 'Nixvim',
-      pullRequests: [
-        {
-          number: 2602,
-          title: 'mkNeovimPlugin: add lazyLoad with lz-n support',
-          mergedAt: '2024-12-10',
-          impact: 'Added lazy-loading support to the shared plugin abstraction used across Nixvim modules.',
-        },
-        {
-          number: 2626,
-          title: 'flake-modules/new-plugin: init',
-          mergedAt: '2024-12-15',
-          impact: 'Introduced contributor tooling for scaffolding new plugin modules.',
-        },
-        {
-          number: 3302,
-          title:
-            'flake-modules/new-plugin: tweak template; support normalizing package name automatically; add maintainer support; dry run support',
-          mergedAt: '2025-05-08',
-          impact: 'Expanded plugin scaffolding into a practical maintainer workflow with dry-run support.',
-        },
-        {
-          number: 3525,
-          title: 'all-maintainers.nix: init; flake/dev/generate-all-maintainers: init',
-          mergedAt: '2025-07-08',
-          impact: 'Added maintainer metadata generation for ownership and review routing.',
-        },
-        {
-          number: 3542,
-          title: 'ci: add tag-maintainers workflow',
-          mergedAt: '2025-07-09',
-          impact: 'Added CI automation to route reviews to relevant maintainers.',
-        },
-        {
-          number: 2283,
-          title: 'treewide: iconsPackage -> plugins enabled',
-          mergedAt: '2024-09-22',
-          impact: 'Treewide option behavior change with high review activity across plugin modules.',
-        },
-        {
-          number: 4084,
-          title: 'plugins/treesitter: support new api',
-          mergedAt: '2025-12-19',
-          impact: 'Updated Treesitter integration for upstream API changes in a core editor feature.',
-        },
-        {
-          number: 4333,
-          title: 'modules/output: load wrapped config via VIMINIT',
-          mergedAt: '2026-05-24',
-          impact: 'Fixed wrapped configuration loading in the generated Neovim output path.',
-        },
-      ],
-    },
+    contributions: NIXVIM_CONTRIBUTIONS,
   };
 }

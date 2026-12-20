@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { HOME_MANAGER_CONTRIBUTIONS } from '../../../shared/data/selected-pull-requests';
 import { PersonalCaseStudy, PersonalCaseStudyShellComponent } from '../shared/personal-case-study-shell.component';
 
 @Component({
@@ -12,7 +13,7 @@ export class HomeManagerComponent {
     title: 'Home Manager',
     description:
       'Community-maintained user environment management with Nix modules, focused on reproducible shell, activation, and application configuration workflows.',
-    repositoryUrl: 'https://github.com/nix-community/home-manager',
+    repositoryUrl: `https://github.com/${HOME_MANAGER_CONTRIBUTIONS.slug}`,
     technologies: ['Nix', 'Home Manager', 'Module System', 'Shell', 'CI'],
     facts: [
       { label: 'Role', value: 'Open Source Maintainer' },
@@ -52,59 +53,6 @@ export class HomeManagerComponent {
         ],
       },
     ],
-    contributions: {
-      repo: 'Home Manager',
-      pullRequests: [
-        {
-          number: 8006,
-          title: 'git: break out integrations into separate modules; rfc42 settings migration',
-          mergedAt: '2025-10-19',
-          impact: 'Broad Git module restructuring and migration work for RFC 42-style settings.',
-        },
-        {
-          number: 7391,
-          title: 'ci: split tests into chunks',
-          mergedAt: '2025-07-28',
-          impact: 'High-engagement CI scalability work for a large module test suite.',
-        },
-        {
-          number: 7304,
-          title: 'treewide: implement auto importing for programs/service modules',
-          mergedAt: '2025-06-23',
-          impact: 'Treewide contributor-workflow improvement that reduced manual module wiring.',
-        },
-        {
-          number: 6664,
-          title: 'treewide: zsh initExtra -> initContent',
-          mergedAt: '2025-03-22',
-          impact: 'Heavily discussed treewide option migration for shell initialization behavior.',
-        },
-        {
-          number: 5341,
-          title: 'lib/generators.nix: init toHyprconf generator',
-          mergedAt: '2024-04-29',
-          impact: 'Added shared generator infrastructure used by Hyprland-adjacent configuration modules.',
-        },
-        {
-          number: 9331,
-          title: 'ssh: add RFC 42 settings option',
-          mergedAt: '2026-05-18',
-          impact: 'Modernized SSH configuration toward structured settings with active review discussion.',
-        },
-        {
-          number: 7399,
-          title:
-            'mkFirefoxModule: set NoDefaultBookmarks when bookmarks are enabled; librewolf: allow bookmark configuration',
-          mergedAt: '2025-07-06',
-          impact: 'High-discussion browser module behavior work with user-visible configuration effects.',
-        },
-        {
-          number: 7561,
-          title: 'zsh: fix regressions on env var handling; deprecate relative path usage; add news entry',
-          mergedAt: '2025-07-28',
-          impact: 'Regression fix and deprecation work around common shell environment handling.',
-        },
-      ],
-    },
+    contributions: HOME_MANAGER_CONTRIBUTIONS,
   };
 }
