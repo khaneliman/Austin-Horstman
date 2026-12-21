@@ -1,0 +1,82 @@
+<div class="scene" [hidden]="unavailable()">
+  <canvas
+    #canvas
+    tabindex="0"
+    aria-label="Orbit: repository planets and merge stars"
+    aria-describedby="map-help"
+    (keydown)="onKey($event)"
+    (pointerdown)="startDrag($event)"
+    (pointermove)="move($event)"
+    (pointerup)="endDrag($event)"
+    (pointercancel)="cancelDrag()"
+    (pointerleave)="clearHint()"
+  ></canvas>
+  @for (repo of repositories; track repo.slug) {
+    <button
+      #tag
+      class="tag"
+      type="button"
+      [style.--key]="repo.color"
+      [attr.aria-pressed]="merge().repoId === repo.id"
+      [title]="repo.slug + ' · ' + repo.rows.length + (repo.rows.length === 1 ? ' merge' : ' merges')"
+      (click)="pick.emit(repo.lead)"
+    >
+      <span>{{ repo.name }}</span> <strong>{{ repo.rows.length }}</strong>
+    </button>
+  }
+  <div #tip class="tip" hidden aria-hidden="true"></div>
+</div>
+@if (unavailable()) {
+  <p>The interactive map is unavailable. Use Find a repo or Featured work to explore the same pull requests.</p>
+} @else {
+  <div class="camera">
+    <p id="map-help">
+      Drag to rotate. Planets are repos. Stars are merges.
+      <span class="sr-only"
+        >Arrow keys rotate, plus and minus zoom, Home resets. Use Find a repo to select any repository.</span
+      >
+    </p>
+    <div class="tools" role="group" aria-label="Map controls">
+      <button
+        type="button"
+        [attr.aria-pressed]="overhead"
+        (click)="toggleView()"
+        [title]="overhead ? 'Return to angled view' : 'Look straight down'"
+      >
+        <ng-icon [name]="overhead ? 'heroCube' : 'heroMap'" aria-hidden="true" size="1.1em" /> Top view
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="labels"
+        (click)="toggleLabels()"
+        aria-label="Repository labels"
+        title="Show or hide repository labels"
+      >
+        <ng-icon name="heroTag" aria-hidden="true" size="1.1em" />
+      </button>
+      <button
+        #zoomOut
+        type="button"
+        (click)="changeZoom(-0.5, zoomIn)"
+        [disabled]="zoom === 1"
+        aria-label="Zoom out"
+        title="Zoom out"
+      >
+        <ng-icon name="heroMinus" aria-hidden="true" size="1.1em" />
+      </button>
+      <button
+        #zoomIn
+        type="button"
+        (click)="changeZoom(0.5, zoomOut)"
+        [disabled]="zoom === maxZoom"
+        aria-label="Zoom in on selected repository"
+        title="Zoom in on selected repository"
+      >
+        <ng-icon name="heroPlus" aria-hidden="true" size="1.1em" />
+      </button>
+      <button type="button" (click)="reset()" aria-label="Reset camera" title="Reset camera">
+        <ng-icon name="heroArrowPath" aria-hidden="true" size="1.1em" />
+      </button>
+    </div>
+  </div>
+}

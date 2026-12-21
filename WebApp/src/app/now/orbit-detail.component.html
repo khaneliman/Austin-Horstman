@@ -1,0 +1,111 @@
+@let project = repo();
+@let row = selection().row;
+@let year = selection().year;
+@let total = project.rows.length;
+<div class="project">
+  <div class="repo-head">
+    <h2>
+      <a #projectLink [href]="repoUrl()" target="_blank" rel="noopener noreferrer">
+        <ng-icon [name]="project.icon" size="1.2em" aria-hidden="true" />
+        <span
+          ><small>{{ project.owner }} /</small>{{ project.name }}</span
+        >
+        <ng-icon name="heroArrowUpRight" size="0.55em" aria-hidden="true" />
+      </a>
+    </h2>
+    <span>{{ total }} {{ total === 1 ? 'merge' : 'merges' }}</span>
+  </div>
+  @if (activity().years.length > 1) {
+    <div
+      class="activity"
+      role="group"
+      aria-label="Monthly merges"
+      aria-description="Select a year to browse its pull requests. Select it again to show all years."
+    >
+      @for (period of activity().years; track period.year) {
+        @let label = period.year + ': ' + period.count + (period.count === 1 ? ' merge' : ' merges');
+        <button
+          type="button"
+          [disabled]="!period.count"
+          [attr.aria-label]="label"
+          [title]="label"
+          [attr.aria-pressed]="period.year === year"
+          (click)="changeYear(period.year)"
+        >
+          <span aria-hidden="true">
+            @for (count of period.months; track $index) {
+              <i [class.empty]="!count" [style.height.%]="count ? (100 * count) / activity().peak : 4"></i>
+            }
+          </span>
+          {{ period.year }}
+        </button>
+      }
+    </div>
+  }
+</div>
+<article aria-live="polite" aria-atomic="true" aria-label="Selected contribution">
+  <div class="meta">
+    <span>
+      @if (row.impact) {
+        <ng-icon name="heroSparkles" size="1.15em" aria-hidden="true" /> Highlight
+      } @else {
+        Merged
+      }
+    </span>
+    <time [attr.datetime]="row.date">{{ date() }}</time>
+  </div>
+  <h3 [class.long-title]="!row.story && row.title.length > 72">{{ row.story?.title ?? row.title }}</h3>
+  @if (row.impact) {
+    <p>{{ row.impact }}</p>
+  }
+  <div class="proof">
+    <a [href]="row.href" target="_blank" rel="noopener noreferrer">
+      View #{{ row.number }} <ng-icon name="heroArrowUpRight" size="1.1em" aria-hidden="true" />
+    </a>
+    @if (row.story?.related; as number) {
+      <a [href]="repoUrl() + '/pull/' + number" target="_blank" rel="noopener noreferrer">
+        Related #{{ number }} <ng-icon name="heroArrowUpRight" size="1.1em" aria-hidden="true" />
+      </a>
+    }
+    @if (row.story?.route; as route) {
+      <a [routerLink]="['/projects/personal', route]">
+        Case study <ng-icon name="heroArrowRight" size="1.1em" aria-hidden="true" />
+      </a>
+    }
+  </div>
+</article>
+@if (total > 1) {
+  <div class="actions">
+    @if (year) {
+      <button class="all" type="button" (click)="changeYear()">Show all years</button>
+    } @else {
+      <a #browse [href]="pullsUrl()" target="_blank" rel="noopener noreferrer">
+        Browse {{ total }} merges <ng-icon name="heroArrowUpRight" aria-hidden="true" size="1.1em" />
+      </a>
+    }
+    @if (sequence().length > 1) {
+      <div class="pager">
+        <button
+          type="button"
+          #newer
+          aria-label="Newer merge"
+          title="Newer merge"
+          [disabled]="index() === 0"
+          (click)="page(-1, older)"
+        >
+          <ng-icon name="heroChevronLeft" size="1.1em" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          #older
+          aria-label="Older merge"
+          title="Older merge"
+          [disabled]="index() === sequence().length - 1"
+          (click)="page(1, newer)"
+        >
+          <ng-icon name="heroChevronRight" size="1.1em" aria-hidden="true" />
+        </button>
+      </div>
+    }
+  </div>
+}

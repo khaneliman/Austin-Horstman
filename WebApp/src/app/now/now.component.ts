@@ -1,17 +1,37 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroArrowUpRight } from '@ng-icons/heroicons/outline';
-import { GITHUB_METRICS } from '../shared/data/github-metrics';
-import { CountUpDirective } from '../shared/directives/count-up.directive';
+import {
+  heroArrowUpRight,
+  heroBars3BottomLeft,
+  heroCodeBracket,
+  heroHome,
+  heroMagnifyingGlass,
+  heroSparkles,
+  heroWindow,
+  heroXMark,
+} from '@ng-icons/heroicons/outline';
+import { simpleNeovim, simpleNixos } from '@ng-icons/simple-icons';
 import { formatIsoDate } from '../shared/utils/date.utils';
+import {
+  featuredRepositories,
+  type OrbitMerge,
+  orbitAuthor,
+  orbitDate,
+  orbitMerges,
+  orbitRepositories,
+  repositoryFor,
+} from './orbit-data';
+import { OrbitDetailComponent, type OrbitSelection } from './orbit-detail.component';
+import { OrbitMapComponent } from './orbit-map.component';
+import { OrbitPickerComponent } from './orbit-picker.component';
 
-const repositoryPaths: Record<string, string> = {
-  Nixpkgs: 'NixOS/nixpkgs',
-  'Home Manager': 'nix-community/home-manager',
-  Nixvim: 'nix-community/nixvim',
-  Waybar: 'Alexays/Waybar',
-};
+function openingStory(): OrbitMerge {
+  const row = featuredRepositories.find((p) => p.lead.story?.route === 'waybar')?.lead ?? orbitMerges[0];
+  if (!row) throw new Error('Expected at least one public merge');
+  return row;
+}
 
 interface ShippedItem {
   title: string;
@@ -26,13 +46,31 @@ interface ShippedItem {
   templateUrl: './now.component.html',
   styleUrl: './now.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgIcon, CountUpDirective],
-  providers: [provideIcons({ heroArrowUpRight })],
+  imports: [DecimalPipe, RouterLink, NgIcon, OrbitMapComponent, OrbitDetailComponent, OrbitPickerComponent],
+  providers: [
+    provideIcons({
+      heroArrowUpRight,
+      heroBars3BottomLeft,
+      heroCodeBracket,
+      heroHome,
+      heroMagnifyingGlass,
+      heroSparkles,
+      heroWindow,
+      heroXMark,
+      simpleNeovim,
+      simpleNixos,
+    }),
+  ],
 })
 export class NowComponent {
-  readonly asOf = formatIsoDate(GITHUB_METRICS.asOf);
-  readonly totalMergedPrs = GITHUB_METRICS.totalMergedPrs;
-  readonly githubUser = 'khaneliman';
+  protected readonly selection = signal<OrbitSelection>({ row: openingStory() });
+  protected readonly project = computed(() => repositoryFor(this.selection().row));
+  protected readonly featured = featuredRepositories;
+  protected readonly snapshotDate = orbitDate;
+  protected readonly asOf = formatIsoDate(orbitDate);
+  protected readonly totalMergedPrs = orbitMerges.length;
+  protected readonly repoCount = orbitRepositories.length;
+  readonly githubUser = orbitAuthor;
   readonly githubProfileUrl = `https://github.com/${this.githubUser}`;
   // ghchart returns a static SVG, no API key required. Catppuccin teal (#179299)
   // matches the site accent and reads cleanly on both paper and slate.
@@ -117,16 +155,4 @@ export class NowComponent {
       body: 'Making long case studies easier to read on screen and on paper, with a reading progress bar and key takeaways.',
     },
   ];
-
-  readonly openSourceRepos = GITHUB_METRICS.repoMetrics.map(({ repo, mergedPrs }) => {
-    const query = encodeURIComponent(`is:pr is:merged author:${this.githubUser}`);
-    return {
-      name: repo,
-      mergedPrs,
-      href: repositoryPaths[repo]
-        ? `https://github.com/${repositoryPaths[repo]}/pulls?q=${query}`
-        : this.githubProfileUrl,
-    };
-  });
-  protected readonly largestCount = Math.max(1, ...this.openSourceRepos.map((repo) => repo.mergedPrs));
 }

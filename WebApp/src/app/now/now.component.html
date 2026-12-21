@@ -1,31 +1,46 @@
-<header class="page-banner rain">
-  <div class="page-width">
-    <div class="path">~/now</div>
-    <h1>Now</h1>
-    <p>What I’m working on and what I’ve shipped.</p>
-  </div>
-</header>
-<div class="page-width page-content">
-  <section>
-    <h2 class="section-title">Open source</h2>
-    <p>
-      <span [appCountUp]="totalMergedPrs"></span> merged pull requests as of {{ asOf }}. Select a repository to explore
-      the work on GitHub.
-    </p>
-    <ul class="graph">
-      @for (repo of openSourceRepos; track repo.name) {
-        <li>
-          <a [href]="repo.href" target="_blank" rel="noopener noreferrer">
-            {{ repo.name }}
-            <span class="track" aria-hidden="true"
-              ><span [style.width.%]="(100 * repo.mergedPrs) / largestCount"></span
-            ></span>
-            <strong>{{ repo.mergedPrs }}</strong>
-            <ng-icon name="heroArrowUpRight" aria-hidden="true" />
-          </a>
-        </li>
+<section class="orbit artwork" aria-label="Open source contributions" [style.--selected]="project().color">
+  <div class="orbit-width">
+    <header>
+      <h1><span aria-hidden="true">~/</span>now<span class="cursor" aria-hidden="true">_</span></h1>
+      <p>
+        <strong>{{ totalMergedPrs | number }}</strong> merged pull requests in <strong>{{ repoCount | number }}</strong
+        >&nbsp;repositories
+        <small
+          >Public GitHub activity as of <time [attr.datetime]="snapshotDate">{{ asOf }}</time></small
+        >
+      </p>
+      <button class="find" type="button" aria-haspopup="dialog" (click)="picker.open('repos')">
+        <ng-icon name="heroMagnifyingGlass" aria-hidden="true" size="1.2em" /> Find a repo
+      </button>
+    </header>
+    <div class="composition">
+      <app-orbit-map [merge]="selection().row" (pick)="selection.set({ row: $event })" />
+      <app-orbit-detail #detail [(selection)]="selection" />
+    </div>
+    <div class="work">
+      <h2 id="featured-title">Featured work</h2>
+      <button type="button" aria-haspopup="dialog" (click)="picker.open('highlights')">
+        <ng-icon name="heroSparkles" aria-hidden="true" size="1.1em" /> All {{ picker.highlightCount }} highlights
+      </button>
+    </div>
+    <div class="featured" role="group" aria-labelledby="featured-title">
+      @for (repo of featured; track repo.slug) {
+        <button
+          type="button"
+          [style.--key]="repo.color"
+          [attr.aria-pressed]="selection().row === repo.lead"
+          (click)="detail.select(repo.lead)"
+        >
+          <span><ng-icon [name]="repo.icon" aria-hidden="true" size="1.1em" /> {{ repo.name }}</span>
+          {{ repo.lead.story?.label }}
+        </button>
       }
-    </ul>
+    </div>
+    <app-orbit-picker #picker [merge]="selection().row" (pick)="detail.select($event)" />
+  </div>
+</section>
+<div class="page-width page-content">
+  <div class="more">
     <a routerLink="/projects/personal" class="text-link">View personal projects</a>
     <details>
       <summary>GitHub contribution history</summary>
@@ -51,7 +66,7 @@
         ></small
       >
     </details>
-  </section>
+  </div>
   <section>
     <h2 class="section-title">Current focus</h2>
     @for (item of focusItems; track item.title) {

@@ -154,6 +154,81 @@ runtimeTest('skip link focuses the current page without losing project filters',
   await expect(page.getByLabel('Project type')).toHaveValue('personal');
 });
 
+runtimeTest('Orbit connects map labels, featured work and the repository finder', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/now');
+  const story = page.getByRole('article', { name: 'Selected contribution' });
+  const map = page.getByLabel('Orbit: repository planets and merge stars');
+  const label = page.getByRole('button', { name: /^neotest-nix \d+$/ });
+  await expect(label).toBeVisible();
+  await expect(map).toHaveAccessibleDescription(/Arrow keys rotate.*Home resets/);
+  const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+  await map.press('+');
+  await expect(zoomOut).toBeEnabled();
+  await zoomOut.press('Enter');
+  await expect(zoomOut).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Zoom in/ })).toBeFocused();
+  if (testInfo.project.name === 'mobile') await label.tap();
+  else await label.click();
+  await expect(story.getByRole('link', { name: 'View #21' })).toHaveAttribute(
+    'href',
+    'https://github.com/khaneliman/neotest-nix/pull/21'
+  );
+  const featured = page.getByRole('group', { name: 'Featured work' });
+  await expect(featured.getByRole('button', { name: /neotest-nix/ })).toHaveAttribute('aria-pressed', 'true');
+
+  const find = page.getByRole('button', { name: 'Find a repo' });
+  await find.click();
+  const picker = page.getByRole('dialog', { name: 'Find a repository' });
+  const query = picker.getByRole('textbox');
+  await expect(query).toBeFocused();
+  await query.press('Escape');
+  await expect(find).toBeFocused();
+  await find.press('Enter');
+  await query.fill('home-manager');
+  await expect(picker.getByRole('button', { name: /khaneliman\/home-manager/ })).toBeVisible();
+  await query.fill('nix-community/home-manager');
+  await query.press('Enter');
+  await expect(picker).toBeHidden();
+  await expect(page.getByRole('link', { name: /nix-community.*Home Manager/ })).toBeFocused();
+  await expect(story.getByRole('link', { name: 'View #10236' })).toHaveAttribute(
+    'href',
+    'https://github.com/nix-community/home-manager/pull/10236'
+  );
+  await story.getByRole('link', { name: 'Case study' }).click();
+  await expect(page).toHaveURL('/projects/personal/home-manager');
+});
+
+runtimeTest('Orbit pages within a selected year and clears it when picking a highlight', async ({ page }) => {
+  await page.goto('/now');
+  const work = page.getByRole('group', { name: 'Featured work' });
+  await work.getByRole('button', { name: /Waybar/ }).click();
+  const year = page.getByRole('button', { name: /^2024: / });
+  await year.click();
+  const story = page.getByRole('article', { name: 'Selected contribution' });
+  const pr = story.getByRole('link', { name: /^View #/ });
+  const first = await pr.innerText();
+  await expect(year).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Newer merge' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Older merge' }).click();
+  await expect(pr).not.toHaveText(first);
+  await expect(story.locator('time')).toHaveAttribute('datetime', /^2024-/);
+  const second = await pr.innerText();
+  await page.getByRole('button', { name: 'Show all years' }).press('Enter');
+  await expect(page.getByRole('link', { name: /^Browse \d+ merges/ })).toBeFocused();
+  await expect(pr).toHaveText(second);
+  await year.click();
+
+  await page.getByRole('button', { name: /^All \d+ highlights$/ }).click();
+  const query = page.getByRole('dialog').getByRole('textbox');
+  await query.fill('Waybar queue limits');
+  await query.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(story.getByRole('link', { name: 'View #4890' })).toBeVisible();
+  await expect(year).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'Newer merge' })).toBeEnabled();
+});
+
 runtimeTest('mobile menu navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile');
   await page.goto('/home');

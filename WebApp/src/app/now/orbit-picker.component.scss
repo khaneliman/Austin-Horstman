@@ -1,0 +1,115 @@
+dialog {
+  margin: auto;
+  width: min(510px, 93%);
+  height: min(600px, 90dvh);
+  padding: clamp(15px, 4vw, 21px);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-sans);
+  box-shadow: 0 20px 90px #020313ae;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: #010416ad;
+    backdrop-filter: blur(6px);
+  }
+}
+
+header,
+button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+header {
+  justify-content: space-between;
+
+  button {
+    flex: none;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 7px;
+    font-size: 18px;
+  }
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+input {
+  flex: none;
+  min-width: 0;
+  margin: 14px 0;
+  height: 44px;
+  padding: 0 13px;
+  font-size: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+}
+
+input::placeholder,
+p {
+  color: var(--color-muted);
+}
+
+p {
+  margin: 3px 0 9px;
+  font: 13px/1.45 var(--font-mono);
+}
+
+button {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current] {
+    background: var(--color-surface);
+    outline-offset: -3px;
+  }
+}
+
+.matches {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-border) var(--color-paper);
+
+  button {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 6px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+
+  ng-icon,
+  small {
+    color: var(--key);
+    flex: none;
+  }
+
+  strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  small {
+    margin-left: auto;
+    font: 12px var(--font-mono);
+  }
+}
