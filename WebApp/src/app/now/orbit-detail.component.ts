@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   ElementRef,
   Injector,
   inject,
@@ -34,6 +35,7 @@ export interface OrbitSelection {
 export class OrbitDetailComponent {
   readonly selection = model.required<OrbitSelection>();
   readonly back = output<OrbitMerge>();
+  private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly projectLink = viewChild.required<ElementRef<HTMLAnchorElement>>('projectLink');
@@ -54,9 +56,12 @@ export class OrbitDetailComponent {
       () => {
         this.projectLink().nativeElement.focus({ preventScroll: true });
         const panel = this.host.nativeElement;
-        const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const view = this.document.defaultView;
+        const header = view
+          ? parseFloat(view.getComputedStyle(this.document.documentElement).scrollPaddingTop) || 0
+          : 0;
         // Show the map above the detail when possible without hiding the focused heading.
-        const fits = panel.offsetHeight + header <= window.innerHeight;
+        const fits = panel.offsetHeight + header <= (view?.innerHeight ?? 0);
         const block = selection.archiveOrigin ? 'end' : 'nearest';
         panel.scrollIntoView({ block: fits ? block : 'start' });
       },

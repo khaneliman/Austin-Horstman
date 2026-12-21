@@ -51,7 +51,6 @@ export class MergeArchiveComponent {
 
   protected readonly asOf = formatIsoDate(orbitDate);
   protected readonly repositories = [...orbitRepositories].sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
-  protected readonly repositoryFor = repositoryFor;
   protected readonly filters = computed(() => parseArchiveFilters(this.params()));
   protected readonly matches = computed(() => searchMerges(this.filters()));
   protected readonly highlights = computed(() => {
@@ -60,6 +59,9 @@ export class MergeArchiveComponent {
   });
   protected readonly results = computed(() =>
     archivePage(this.matches(), this.filters().year, Number(this.params().get('page')))
+  );
+  protected readonly resultRows = computed(() =>
+    this.results().rows.map((row) => ({ row, project: repositoryFor(row) }))
   );
   protected readonly pageNumbers = computed(() => {
     const { pages, page } = this.results();

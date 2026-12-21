@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, convertToParamMap, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -29,15 +29,14 @@ import { ProjectListComponent } from './project-list.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatalogueComponent {
+  readonly catalogueDefault = input<'all' | 'professional' | 'personal'>();
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly query = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
-  private readonly defaultKind =
-    this.route.snapshot.data['catalogueDefault'] === 'professional'
-      ? 'professional'
-      : this.route.snapshot.data['catalogueDefault'] === 'personal'
-        ? 'personal'
-        : 'all';
+  private readonly defaultKind = computed<'all' | 'professional' | 'personal'>(() => {
+    const value = this.catalogueDefault() ?? this.route.snapshot.data['catalogueDefault'];
+    return value === 'professional' ? 'professional' : value === 'personal' ? 'personal' : 'all';
+  });
   protected readonly selectors = [
     {
       key: 'kind',
@@ -55,7 +54,7 @@ export class CatalogueComponent {
     },
   ] as const;
 
-  protected readonly filters = computed(() => parseCatalogueFilters(this.query(), this.defaultKind));
+  protected readonly filters = computed(() => parseCatalogueFilters(this.query(), this.defaultKind()));
   protected readonly results = computed(() => filterCatalogue(this.filters()));
   protected readonly count = computed(() => this.results().professional.length + this.results().personal.length);
   protected readonly search = signal('');
@@ -82,7 +81,7 @@ export class CatalogueComponent {
 
   protected update(key: 'kind' | 'company', value: string): void {
     const query = convertToParamMap({ ...this.route.snapshot.queryParams, [key]: value });
-    this.navigate(parseCatalogueFilters(query, this.defaultKind));
+    this.navigate(parseCatalogueFilters(query, this.defaultKind()));
   }
 
   protected toggleTechnology(name: string, focusFallback: Element | null): void {
@@ -97,13 +96,13 @@ export class CatalogueComponent {
   protected reset(): void {
     this.search.set('');
     this.expanded.set(false);
-    this.navigate({ kind: this.defaultKind, company: '', technologies: [], match: 'all' });
+    this.navigate({ kind: this.defaultKind(), company: '', technologies: [], match: 'all' });
   }
 
   protected navigate(filters: CatalogueFilters): void {
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: catalogueQuery(filters, this.defaultKind),
+      queryParams: catalogueQuery(filters, this.defaultKind()),
       queryParamsHandling: 'merge',
       scroll: 'manual',
     });

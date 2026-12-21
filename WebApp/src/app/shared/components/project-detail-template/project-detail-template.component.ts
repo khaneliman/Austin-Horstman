@@ -5,6 +5,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  DOCUMENT,
   ElementRef,
   inject,
   input,
@@ -45,6 +46,7 @@ export class ProjectDetailTemplateComponent {
     return [...(study.technicalDetails ?? []), ...(study.specialSections ?? [])];
   });
 
+  private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly progressBar = viewChild.required<ElementRef<HTMLElement>>('progressBar');
 
@@ -53,24 +55,26 @@ export class ProjectDetailTemplateComponent {
     // directly from a passive listener keeps scrolling from re-running change
     // detection over the whole case study.
     afterNextRender(() => {
+      const view = this.document.defaultView;
+      if (!view) return;
       let frame = 0;
       const update = () => {
         frame = 0;
-        const doc = document.documentElement;
+        const doc = this.document.documentElement;
         const total = doc.scrollHeight - doc.clientHeight;
-        const ratio = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+        const ratio = total > 0 ? Math.min(1, Math.max(0, view.scrollY / total)) : 0;
         this.progressBar().nativeElement.style.transform = `scaleX(${ratio})`;
       };
       const schedule = () => {
-        frame ||= requestAnimationFrame(update);
+        frame ||= view.requestAnimationFrame(update);
       };
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule, { passive: true });
+      view.addEventListener('scroll', schedule, { passive: true });
+      view.addEventListener('resize', schedule, { passive: true });
       update();
       this.destroyRef.onDestroy(() => {
-        window.removeEventListener('scroll', schedule);
-        window.removeEventListener('resize', schedule);
-        cancelAnimationFrame(frame);
+        view.removeEventListener('scroll', schedule);
+        view.removeEventListener('resize', schedule);
+        view.cancelAnimationFrame(frame);
       });
     });
   }

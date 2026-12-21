@@ -27,4 +27,13 @@ export class TechnologyPickerComponent {
       .filter(({ key }) => key.includes(term))
       .sort((a, b) => Number(b.key === term) - Number(a.key === term));
   });
+
+  protected selectFirst(event: Event, dialog: HTMLDialogElement): void {
+    if (event instanceof KeyboardEvent && event.isComposing) return;
+    event.preventDefault();
+    const first = this.matches()[0];
+    if (!first) return;
+    dialog.close();
+    this.pick.emit(first.name);
+  }
 }

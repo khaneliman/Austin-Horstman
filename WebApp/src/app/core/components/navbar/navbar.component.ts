@@ -4,13 +4,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   ElementRef,
+  effect,
   inject,
   linkedSignal,
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroBars3, heroCommandLine, heroMagnifyingGlass, heroXMark } from '@ng-icons/heroicons/outline';
 import { simpleNixos } from '@ng-icons/simple-icons';
 import { ThemePickerComponent } from '../../../shared/components/theme-picker/theme-picker.component';
@@ -23,7 +25,7 @@ import { activeTab, NAV_TABS } from './navbar.helpers';
 @Component({
   selector: 'app-navbar',
   imports: [
-    NgIconComponent,
+    NgIcon,
     NgTemplateOutlet,
     RouterLink,
     RouterLinkActive,
@@ -36,13 +38,12 @@ import { activeTab, NAV_TABS } from './navbar.helpers';
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(document:click)': 'closeIfOutside($event)',
-    '(document:focusin)': 'closeIfOutside($event)',
     '(keydown.escape)': 'closeMenu()',
   },
 })
 export class NavbarComponent {
   protected readonly dialogs = inject(DialogService);
+  private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
   private readonly menu = viewChild<ElementRef<HTMLElement>>('menu');
@@ -62,6 +63,16 @@ export class NavbarComponent {
     afterRenderEffect(() => {
       const menu = this.menu()?.nativeElement;
       if (menu) [...menu.querySelectorAll('a')].find((link) => link.getClientRects().length)?.focus();
+    });
+    effect((onCleanup) => {
+      if (!this.menuOpen()) return;
+      const close = (event: Event) => this.closeIfOutside(event);
+      this.document.addEventListener('click', close);
+      this.document.addEventListener('focusin', close);
+      onCleanup(() => {
+        this.document.removeEventListener('click', close);
+        this.document.removeEventListener('focusin', close);
+      });
     });
   }
 

@@ -29,14 +29,14 @@
 </header>
 
 <nav #sectionNav aria-label="Resume sections">
-  <div [style.--count]="headings().length" [style.--active]="activeIndex()">
-    @for (heading of headings(); track heading; let index = $index) {
+  <div [style.--count]="sections().length" [style.--active]="activeIndex()">
+    @for (section of sections(); track section.element; let index = $index) {
       <button
         type="button"
         [attr.aria-current]="activeIndex() === index ? 'location' : null"
-        (click)="jumpTo(heading.nativeElement)"
+        (click)="jumpTo(section.element)"
       >
-        {{ heading.nativeElement.textContent }}
+        {{ section.label }}
       </button>
     }
   </div>

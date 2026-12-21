@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroMoon, heroSun } from '@ng-icons/heroicons/outline';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-theme-toggle',
-  imports: [NgIconComponent],
+  imports: [NgIcon],
   providers: [provideIcons({ heroSun, heroMoon })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `

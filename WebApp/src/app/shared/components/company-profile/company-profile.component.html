@@ -1,16 +1,19 @@
+@let employer = company();
+@let chain = history();
+@let employerProjects = projects();
 <header class="page-banner story">
   <div class="page-width">
     <div class="path">
-      <a class="text-link" routerLink="/personal/resume" [queryParams]="{ role: company.id }" fragment="employment">
+      <a class="text-link" routerLink="/personal/resume" [queryParams]="{ role: employer.id }" fragment="employment">
         <ng-icon name="heroArrowLeft" aria-hidden="true" /> Résumé
       </a>
       / Experience
     </div>
-    <h1>{{ company.name }}</h1>
-    <p>{{ company.position }} · {{ company.location }}</p>
+    <h1>{{ employer.name }}</h1>
+    <p>{{ employer.position }} · {{ employer.location }}</p>
     <p>
-      {{ range }}
-      @if (history?.length) {
+      {{ range() }}
+      @if (chain?.length) {
         (including prior roles)
       }
     </p>
@@ -19,28 +22,35 @@
 
 <div class="page-width page-content">
   <aside>
-    <img [src]="company.logoSrc" [alt]="company.logoAlt" [style.background]="logoBackground" />
-    @if (company.website) {
-      <a class="text-link" [href]="company.website" target="_blank" rel="noopener noreferrer">
+    <img
+      [ngSrc]="employer.logoSrc"
+      [width]="employer.logoWidth"
+      [height]="employer.logoHeight"
+      [alt]="employer.logoAlt"
+      [style.background]="logoBackground()"
+      priority
+    />
+    @if (employer.website) {
+      <a class="text-link" [href]="employer.website" target="_blank" rel="noopener noreferrer">
         Company website <ng-icon name="heroArrowTopRightOnSquare" aria-hidden="true" />
       </a>
     }
     <dl>
       <div>
         <dt>Years</dt>
-        <dd>{{ company.years }}</dd>
+        <dd>{{ employer.years }}</dd>
       </div>
       <div>
-        <dt>{{ company.projectLabel ?? 'Projects' }}</dt>
-        <dd>{{ company.projects.length }}</dd>
+        <dt>{{ employer.projectLabel ?? 'Projects' }}</dt>
+        <dd>{{ employer.projects.length }}</dd>
       </div>
     </dl>
 
-    @if (history?.length || successor) {
+    @if (chain?.length || successor()) {
       <h2>Company history</h2>
-      @for (entry of history; track entry.company.id) {
+      @for (entry of chain; track entry.company.id) {
         <div class="role">
-          @if (entry.company.id === company.id) {
+          @if (entry.company.id === employer.id) {
             <strong>{{ entry.company.name }}</strong>
           } @else {
             <a class="text-link" [routerLink]="entry.company.experienceRoute">{{ entry.company.name }}</a>
@@ -49,25 +59,27 @@
           <small>{{ entry.range }}</small>
         </div>
       }
-      @if (successor && acquisitionDate) {
-        <p class="role">
-          Acquired by <a class="text-link" [routerLink]="successor.experienceRoute">{{ successor.name }}</a> in
-          {{ acquisitionDate }}
-        </p>
+      @if (successor(); as acquiredBy) {
+        @if (acquisitionDate(); as acquiredOn) {
+          <p class="role">
+            Acquired by <a class="text-link" [routerLink]="acquiredBy.experienceRoute">{{ acquiredBy.name }}</a> in
+            {{ acquiredOn }}
+          </p>
+        }
       }
     }
   </aside>
 
   <div>
     <section>
-      <h2 class="section-title">{{ company.department || 'Overview' }}</h2>
-      <p>{{ company.description }}</p>
+      <h2 class="section-title">{{ employer.department || 'Overview' }}</h2>
+      <p>{{ employer.description }}</p>
     </section>
 
-    @if (projects.length) {
+    @if (employerProjects.length) {
       <section>
         <h2 class="section-title" id="projects" tabindex="-1">Projects</h2>
-        @for (project of projects; track project.route) {
+        @for (project of employerProjects; track project.route) {
           <article class="project">
             <h3>
               <a [routerLink]="project.route"
@@ -86,11 +98,11 @@
       </section>
     }
 
-    @if (company.achievements?.length) {
+    @if (employer.achievements?.length) {
       <section>
         <h2 class="section-title">Responsibilities and achievements</h2>
         <ul>
-          @for (achievement of company.achievements; track achievement) {
+          @for (achievement of employer.achievements; track achievement) {
             <li>{{ achievement }}</li>
           }
         </ul>

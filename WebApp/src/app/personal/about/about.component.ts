@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { getPersonalProfile } from '../../shared/data/profile';
@@ -6,7 +7,7 @@ import { getPersonalProfile } from '../../shared/data/profile';
   selector: 'app-about',
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
-  imports: [RouterLink],
+  imports: [NgOptimizedImage, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutComponent {

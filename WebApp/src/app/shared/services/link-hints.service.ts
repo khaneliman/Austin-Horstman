@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { computed, effect, Injectable, inject, linkedSignal } from '@angular/core';
+import { computed, DOCUMENT, effect, Injectable, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { DialogService } from './dialog.service';
 import { filterHintsByQuery, generateHintLabels, LINK_HINT_SELECTOR } from './link-hints.helpers';
@@ -43,10 +42,10 @@ export class LinkHintsService {
       if (!win || !this.isActive()) return;
 
       const dismiss = () => this.deactivate();
-      win.addEventListener('scroll', dismiss, true);
-      win.addEventListener('resize', dismiss);
+      win.addEventListener('scroll', dismiss, { capture: true, passive: true });
+      win.addEventListener('resize', dismiss, { passive: true });
       onCleanup(() => {
-        win.removeEventListener('scroll', dismiss, true);
+        win.removeEventListener('scroll', dismiss, { capture: true });
         win.removeEventListener('resize', dismiss);
       });
     });

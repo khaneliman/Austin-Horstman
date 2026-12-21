@@ -2,7 +2,7 @@
   <div appGridKeyboardNav>
     <h3><ng-icon [svg]="group.icon" aria-hidden="true" size="1.18em" /> {{ group.title }}</h3>
     @for (card of group.projects; track card.route) {
-      @let expanded = previewState.get(card.route) ?? $first;
+      @let expanded = previewState().get(card.route) ?? $first;
       <article class="preview">
         <h4>
           <a class="text-link" data-card-anchor [routerLink]="card.route">
@@ -14,7 +14,7 @@
           type="button"
           [attr.aria-label]="'Preview ' + card.title"
           [attr.aria-expanded]="expanded"
-          (click)="previewState.set(card.route, !expanded)"
+          (click)="togglePreview(card.route, !expanded)"
         >
           <ng-icon [name]="expanded ? 'heroMinus' : 'heroPlus'" size="1.25em" aria-hidden="true" />
         </button>

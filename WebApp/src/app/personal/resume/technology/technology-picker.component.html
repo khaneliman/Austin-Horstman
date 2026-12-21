@@ -27,6 +27,7 @@
     autocomplete="off"
     spellcheck="false"
     (input)="search.set(field.value); options.scrollTop = 0"
+    (keydown.enter)="selectFirst($event, dialog)"
   />
   <p role="status">
     @let count = matches().length;

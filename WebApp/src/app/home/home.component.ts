@@ -19,6 +19,7 @@ import { formatIsoDate } from '../shared/utils/date.utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
+  protected readonly hearts = [1, 2, 3] as const;
   protected readonly profile = getPersonalProfile();
   protected readonly selectedProjects = selectedProjects;
   protected readonly projectCount = professionalCards.length + personalCards.length;

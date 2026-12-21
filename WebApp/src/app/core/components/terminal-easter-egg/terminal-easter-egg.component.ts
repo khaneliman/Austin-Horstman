@@ -2,17 +2,15 @@ import {
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
-  effect,
   inject,
-  signal,
+  linkedSignal,
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { DialogService } from '../../../shared/services/dialog.service';
-import { isEditableTarget } from '../../../shared/services/keyboard-shortcuts.helpers';
 import { ThemeService } from '../../../shared/services/theme.service';
-import { matchesSequence, pushKey } from './konami';
 import { runTerminalCommand } from './terminal-commands';
 
 interface TerminalLine {
@@ -20,14 +18,16 @@ interface TerminalLine {
   text: string;
 }
 
+const INITIAL_LINES: TerminalLine[] = [
+  { kind: 'out', text: 'khanelinix tty' },
+  { kind: 'out', text: "type 'help' for commands, 'exit' to leave." },
+];
+
 @Component({
   selector: 'app-terminal-easter-egg',
   templateUrl: './terminal-easter-egg.component.html',
   styleUrl: './terminal-easter-egg.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(document:keydown)': 'onKeydown($event)',
-  },
 })
 export class TerminalEasterEggComponent {
   protected readonly dialogs = inject(DialogService);
@@ -36,37 +36,21 @@ export class TerminalEasterEggComponent {
   private readonly commandInput = viewChild<ElementRef<HTMLInputElement>>('cmdInput');
   private readonly scrollRegion = viewChild<ElementRef<HTMLElement>>('scrollRegion');
 
-  readonly lines = signal<TerminalLine[]>([]);
-  readonly command = signal('');
-
-  private buffer: string[] = [];
+  protected readonly isOpen = computed(() => this.dialogs.active() === 'terminal');
+  readonly lines = linkedSignal<boolean, TerminalLine[]>({
+    source: this.isOpen,
+    computation: (open) => (open ? [...INITIAL_LINES] : []),
+  });
+  readonly command = linkedSignal({ source: this.isOpen, computation: () => '' });
 
   constructor() {
-    effect(() => {
-      if (this.dialogs.active() !== 'terminal') return;
-      this.buffer = [];
-      this.command.set('');
-      this.lines.set([
-        { kind: 'out', text: 'khanelinix tty' },
-        { kind: 'out', text: "type 'help' for commands, 'exit' to leave." },
-      ]);
-    });
-
     afterRenderEffect(() => {
+      if (!this.isOpen()) return;
       this.lines();
       this.commandInput()?.nativeElement.focus();
       const region = this.scrollRegion()?.nativeElement;
       if (region) region.scrollTop = region.scrollHeight;
     });
-  }
-
-  onKeydown(event: KeyboardEvent): void {
-    if (this.dialogs.active()) return;
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (isEditableTarget(event.target)) return;
-
-    this.buffer = pushKey(this.buffer, event.key);
-    if (matchesSequence(this.buffer)) this.dialogs.open('terminal');
   }
 
   submit(): void {

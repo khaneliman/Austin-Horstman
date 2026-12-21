@@ -15,6 +15,7 @@
     [value]="query()"
     (focus)="matches.scrollTop = 0"
     (input)="query.set(search.value); matches.scrollTop = 0"
+    (keydown.enter)="selectFirst($event)"
   />
   <p role="status">
     @let count = results().length;

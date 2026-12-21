@@ -3,7 +3,9 @@ import {
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
+  DOCUMENT,
   type ElementRef,
   inject,
   input,
@@ -37,8 +39,9 @@ export class OrbitMapComponent {
   protected readonly repositories = orbitRepositories;
   protected readonly maxZoom = maxZoom;
   protected readonly unavailable = signal(false);
-  protected labels = true;
-  protected zoom = 1;
+  protected readonly labels = signal(true);
+  protected readonly zoom = signal(1);
+  private readonly document = inject(DOCUMENT);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly tip = viewChild.required<ElementRef<HTMLElement>>('tip');
   private readonly tags = viewChildren<ElementRef<HTMLButtonElement>>('tag');
@@ -46,10 +49,11 @@ export class OrbitMapComponent {
   private orbit?: ReturnType<typeof createOrbit>;
   private hovered: OrbitRepository | null = null;
   private drag?: { x: number; y: number; turn: number; tilt: number; moved: boolean };
-  private flight?: { start: number; from: number; to: number };
+  private readonly flight = signal<{ start: number; from: number; to: number } | undefined>(undefined);
   private frame = 0;
   private turn = 0;
-  private tilt = initialTilt;
+  private readonly tilt = signal(initialTilt);
+  protected readonly overhead = computed(() => (this.flight()?.to ?? this.tilt()) === top);
 
   constructor() {
     afterNextRender(() => {
@@ -62,7 +66,7 @@ export class OrbitMapComponent {
       this.orbit = createOrbit(this.repositories, mark);
       const observer = new ResizeObserver(() => this.refresh());
       observer.observe(canvas);
-      document.fonts.ready.then(() => this.requestDraw());
+      this.document.fonts.ready.then(() => this.requestDraw());
       this.destroyRef.onDestroy(() => {
         observer.disconnect();
         cancelAnimationFrame(this.frame);
@@ -75,40 +79,37 @@ export class OrbitMapComponent {
     });
   }
 
-  protected get overhead() {
-    return (this.flight?.to ?? this.tilt) === top;
-  }
-
   protected toggleView() {
-    const to = this.overhead ? initialTilt : top;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const to = this.overhead() ? initialTilt : top;
+    if (this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.rotate(this.turn, to);
     } else {
-      this.flight = { start: performance.now(), from: this.tilt, to };
+      this.flight.set({ start: performance.now(), from: this.tilt(), to });
       this.refresh();
     }
   }
 
   protected toggleLabels() {
-    this.labels = !this.labels;
+    this.labels.update((visible) => !visible);
     this.refresh();
   }
 
   protected changeZoom(delta: number, opposite?: HTMLButtonElement) {
-    this.zoom = clamp(this.zoom + delta, 1, maxZoom);
-    if (this.zoom === 1 || this.zoom === maxZoom) opposite?.focus({ preventScroll: true });
+    const next = clamp(this.zoom() + delta, 1, maxZoom);
+    this.zoom.set(next);
+    if (next === 1 || next === maxZoom) opposite?.focus({ preventScroll: true });
     this.refresh();
   }
 
   protected reset() {
-    this.zoom = 1;
+    this.zoom.set(1);
     this.rotate(0, initialTilt);
   }
 
   private rotate(turn: number, tilt: number) {
-    this.flight = undefined;
+    this.flight.set(undefined);
     this.turn = turn;
-    this.tilt = clamp(tilt, 0.23, top);
+    this.tilt.set(clamp(tilt, 0.23, top));
     this.refresh();
   }
 
@@ -116,16 +117,16 @@ export class OrbitMapComponent {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     switch (event.key) {
       case 'ArrowLeft':
-        this.rotate(this.turn - 0.22, this.tilt);
+        this.rotate(this.turn - 0.22, this.tilt());
         break;
       case 'ArrowRight':
-        this.rotate(this.turn + 0.22, this.tilt);
+        this.rotate(this.turn + 0.22, this.tilt());
         break;
       case 'ArrowUp':
-        this.rotate(this.turn, this.tilt + 0.12);
+        this.rotate(this.turn, this.tilt() + 0.12);
         break;
       case 'ArrowDown':
-        this.rotate(this.turn, this.tilt - 0.12);
+        this.rotate(this.turn, this.tilt() - 0.12);
         break;
       case '+':
       case '=':
@@ -145,14 +146,15 @@ export class OrbitMapComponent {
 
   private hit(event: PointerEvent) {
     const rect = this.canvas().nativeElement.getBoundingClientRect();
-    return this.orbit?.pick((event.clientX - rect.left) / this.zoom, (event.clientY - rect.top) / this.zoom);
+    const zoom = this.zoom();
+    return this.orbit?.pick((event.clientX - rect.left) / zoom, (event.clientY - rect.top) / zoom);
   }
 
   protected startDrag(event: PointerEvent) {
     if (event.button !== 0 || !event.isPrimary) return;
-    this.flight = undefined;
+    this.flight.set(undefined);
     this.clearHint();
-    this.drag = { x: event.clientX, y: event.clientY, turn: this.turn, tilt: this.tilt, moved: false };
+    this.drag = { x: event.clientX, y: event.clientY, turn: this.turn, tilt: this.tilt(), moved: false };
     this.canvas().nativeElement.setPointerCapture(event.pointerId);
   }
 
@@ -223,15 +225,17 @@ export class OrbitMapComponent {
     const { clientWidth: width, clientHeight: height } = canvas;
     const ctx = canvas.getContext('2d');
     if (!this.orbit || !ctx || !width || !height) return;
-    if (this.flight) {
-      const { from, to, start } = this.flight;
+    const flight = this.flight();
+    if (flight) {
+      const { from, to, start } = flight;
       const t = clamp((time - start) / 420, 0, 1);
-      this.tilt = t === 1 ? to : from + ((to - from) * (1 - Math.cos(t * Math.PI))) / 2;
-      if (t === 1) this.flight = undefined;
+      this.tilt.set(t === 1 ? to : from + ((to - from) * (1 - Math.cos(t * Math.PI))) / 2);
+      if (t === 1) this.flight.set(undefined);
       else this.requestDraw();
     }
 
-    const density = Math.min(3, window.devicePixelRatio * this.zoom);
+    const zoom = this.zoom();
+    const density = Math.min(3, (this.document.defaultView?.devicePixelRatio ?? 1) * zoom);
     const w = Math.round(width * density);
     const h = Math.round(height * density);
     if (canvas.width !== w || canvas.height !== h) {
@@ -246,14 +250,13 @@ export class OrbitMapComponent {
       width,
       height,
       turn: this.turn,
-      tilt: this.tilt,
+      tilt: this.tilt(),
       selected,
       hovered: this.hovered,
       row,
     });
     const center = points[selected.id];
     if (!center) return;
-    const zoom = this.zoom;
     const panX = clamp(width / 2 - center.x * zoom, width * (1 - zoom), 0);
     const panY = clamp(height / 2 - center.y * zoom, height * (1 - zoom), 0);
     canvas.style.transform = `translate(${panX}px,${panY}px) scale(${zoom})`;
@@ -299,8 +302,9 @@ export class OrbitMapComponent {
       const tag = tags[a.repo.id]?.nativeElement;
       return { a, tag, w: tag?.offsetWidth ?? 0, h: tag?.offsetHeight ?? 0 };
     });
+    const showLabels = this.labels();
     for (const { a, tag, w, h } of sizes) {
-      if (!this.labels || !tag) continue;
+      if (!showLabels || !tag) continue;
       const box = placeLabel(a, { w, h }, viewport, occupied, targets);
       if (!box) continue;
       const { x, y, edgeX, edgeY } = box;

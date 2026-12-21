@@ -71,8 +71,9 @@
 
   @if (resultPage.rows.length) {
     <ol [start]="resultPage.start" aria-label="Merged pull requests">
-      @for (row of resultPage.rows; track row.href) {
-        @let project = repositoryFor(row);
+      @for (item of resultRows(); track item.row.href) {
+        @let row = item.row;
+        @let project = item.project;
         <li [style.--key]="project.color">
           <a #result [href]="row.href" target="_blank" rel="noopener noreferrer">
             <time [attr.datetime]="row.date">{{ row.date }}</time>

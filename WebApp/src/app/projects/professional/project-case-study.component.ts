@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ProjectDetailTemplateComponent } from '../../shared/components/project-detail-template/project-detail-template.component';
-import { CaseStudyRouteData, resolveCaseStudy } from './case-study';
+import { ProjectDetailConfig } from '../../shared/interfaces/project-detail.interface';
+import { resolveCaseStudy } from './case-study';
 
 /** Renders the case study named by its route's data (see caseStudyRoute). */
 @Component({
   selector: 'app-project-case-study',
-  template: `<app-project-detail-template [config]="config" />`,
+  template: `<app-project-detail-template [config]="config()" />`,
   imports: [ProjectDetailTemplateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectCaseStudyComponent {
-  protected readonly config = resolveCaseStudy(inject(ActivatedRoute).snapshot.data as CaseStudyRouteData);
+  readonly project = input.required<string>();
+  readonly overrides = input<Partial<ProjectDetailConfig>>();
+  protected readonly config = computed(() =>
+    resolveCaseStudy({ project: this.project(), overrides: this.overrides() })
+  );
 }

@@ -1,5 +1,12 @@
-import { DOCUMENT } from '@angular/common';
-import { afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
+import {
+  afterEveryRender,
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { CommandPaletteComponent } from './core/components/command-palette/command-palette.component';
 import { FooterComponent } from './core/components/footer/footer.component';
@@ -8,9 +15,7 @@ import { NavbarComponent } from './core/components/navbar/navbar.component';
 import { ShortcutsHelpComponent } from './core/components/shortcuts-help/shortcuts-help.component';
 import { TerminalEasterEggComponent } from './core/components/terminal-easter-egg/terminal-easter-egg.component';
 import { DialogService } from './shared/services/dialog.service';
-import { KeyboardShortcutsService } from './shared/services/keyboard-shortcuts.service';
 import { LinkHintsService } from './shared/services/link-hints.service';
-import { ThemeService } from './shared/services/theme.service';
 
 const MODAL = '[role="dialog"][aria-modal="true"]';
 const PAGE_REGIONS = ':scope > .skip-to-content, :scope > app-navbar, :scope > main, :scope > app-footer';
@@ -42,8 +47,6 @@ const FOCUSABLE =
 export class AppComponent {
   protected readonly dialogs = inject(DialogService);
   protected readonly hintsActive = inject(LinkHintsService).isActive;
-  private readonly themeService = inject(ThemeService);
-  private readonly keyboardShortcuts = inject(KeyboardShortcutsService);
   private readonly document = inject(DOCUMENT);
   private readonly navbar = viewChild.required(NavbarComponent);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -53,7 +56,6 @@ export class AppComponent {
   private returnFocus: HTMLElement | null = null;
 
   constructor() {
-    this.keyboardShortcuts.init();
     afterEveryRender(() => this.syncModal());
   }
 

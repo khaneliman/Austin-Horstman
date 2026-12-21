@@ -41,15 +41,15 @@
     <div class="tools" role="group" aria-label="Map controls">
       <button
         type="button"
-        [attr.aria-pressed]="overhead"
+        [attr.aria-pressed]="overhead()"
         (click)="toggleView()"
-        [title]="overhead ? 'Return to angled view' : 'Look straight down'"
+        [title]="overhead() ? 'Return to angled view' : 'Look straight down'"
       >
-        <ng-icon [name]="overhead ? 'heroCube' : 'heroMap'" aria-hidden="true" size="1.1em" /> Top view
+        <ng-icon [name]="overhead() ? 'heroCube' : 'heroMap'" aria-hidden="true" size="1.1em" /> Top view
       </button>
       <button
         type="button"
-        [attr.aria-pressed]="labels"
+        [attr.aria-pressed]="labels()"
         (click)="toggleLabels()"
         aria-label="Repository labels"
         title="Show or hide repository labels"
@@ -60,7 +60,7 @@
         #zoomOut
         type="button"
         (click)="changeZoom(-0.5, zoomIn)"
-        [disabled]="zoom === 1"
+        [disabled]="zoom() === 1"
         aria-label="Zoom out"
         title="Zoom out"
       >
@@ -70,7 +70,7 @@
         #zoomIn
         type="button"
         (click)="changeZoom(0.5, zoomOut)"
-        [disabled]="zoom === maxZoom"
+        [disabled]="zoom() === maxZoom"
         aria-label="Zoom in on selected repository"
         title="Zoom in on selected repository"
       >

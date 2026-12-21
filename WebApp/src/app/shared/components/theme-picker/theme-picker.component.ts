@@ -1,16 +1,24 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  ElementRef,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroCheck, heroSwatch } from '@ng-icons/heroicons/outline';
 import { ThemeName, ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-theme-picker',
-  imports: [NgIconComponent],
+  imports: [NgIcon],
   providers: [provideIcons({ heroSwatch, heroCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'contents',
-    '(document:click)': 'onDocumentClick($event)',
     '(keydown.escape)': 'onEscape($event)',
   },
   template: `
@@ -55,10 +63,20 @@ import { ThemeName, ThemeService } from '../../services/theme.service';
 })
 export class ThemePickerComponent {
   protected readonly themeService = inject(ThemeService);
-  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly document = inject(DOCUMENT);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   protected readonly isOpen = signal(false);
+
+  constructor() {
+    effect((onCleanup) => {
+      if (!this.isOpen()) return;
+      const close = (event: MouseEvent) => this.onDocumentClick(event);
+      this.document.addEventListener('click', close);
+      onCleanup(() => this.document.removeEventListener('click', close));
+    });
+  }
 
   protected toggleOpen(): void {
     this.isOpen.update((open) => !open);
@@ -71,7 +89,7 @@ export class ThemePickerComponent {
   }
 
   protected onDocumentClick(event: MouseEvent): void {
-    if (this.isOpen() && !this.host.nativeElement.contains(event.target)) {
+    if (this.isOpen() && event.target instanceof Node && !this.host.nativeElement.contains(event.target)) {
       this.isOpen.set(false);
     }
   }

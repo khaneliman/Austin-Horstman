@@ -19,6 +19,8 @@ export interface CompanyInfo {
   displayName: string;
   name: string;
   logoSrc: string;
+  logoWidth: number;
+  logoHeight: number;
   logoAlt: string;
   logoBackground: 'white' | 'black' | 'dark';
   website?: string;
@@ -50,6 +52,8 @@ export const COMPANIES = {
     displayName: 'NRI-NA',
     name: 'NRI-NA',
     logoSrc: 'assets/images/nri-logo.png',
+    logoWidth: 256,
+    logoHeight: 171,
     logoAlt: 'NRI-NA logo',
     logoBackground: 'white',
     website: 'https://www.nri.com/en/worldwide/americas',
@@ -106,6 +110,8 @@ export const COMPANIES = {
     displayName: 'Core BTS',
     name: 'Core BTS',
     logoSrc: 'assets/images/corebts.webp',
+    logoWidth: 500,
+    logoHeight: 120,
     logoAlt: 'Core BTS logo',
     logoBackground: 'black',
     website: 'https://www.corebts.com',
@@ -149,7 +155,9 @@ export const COMPANIES = {
     id: 'skyline',
     displayName: 'Skyline Technologies',
     name: 'Skyline Technologies',
-    logoSrc: './assets/images/skyline-technologies.png',
+    logoSrc: 'assets/images/skyline-technologies.png',
+    logoWidth: 301,
+    logoHeight: 201,
     logoAlt: 'Skyline Technologies logo',
     logoBackground: 'white',
     website: 'https://www.skylinetechnologies.com',
@@ -180,7 +188,9 @@ export const COMPANIES = {
     id: 'west',
     displayName: 'West Corporation',
     name: 'West Corporation',
-    logoSrc: './assets/images/west.jpg',
+    logoSrc: 'assets/images/west.jpg',
+    logoWidth: 498,
+    logoHeight: 498,
     logoAlt: 'West Corporation logo',
     logoBackground: 'white',
     website: 'https://www.west.com',
@@ -205,7 +215,9 @@ export const COMPANIES = {
     id: 'bestbuy',
     displayName: 'Best Buy Geek Squad',
     name: 'Best Buy Geek Squad',
-    logoSrc: './assets/images/geeksquad.jpg',
+    logoSrc: 'assets/images/geeksquad.jpg',
+    logoWidth: 432,
+    logoHeight: 432,
     logoAlt: 'Best Buy Geek Squad logo',
     logoBackground: 'dark',
     website: 'https://www.bestbuy.com/site/geek-squad',

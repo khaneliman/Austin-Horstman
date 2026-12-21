@@ -1,10 +1,8 @@
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   computed,
   type ElementRef,
-  inject,
   input,
   output,
   signal,
@@ -25,7 +23,6 @@ export class OrbitPickerComponent {
   readonly merge = input.required<OrbitMerge>();
   readonly pick = output<OrbitMerge>();
 
-  private readonly changes = inject(ChangeDetectorRef);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly search = viewChild.required<ElementRef<HTMLInputElement>>('search');
 
@@ -40,9 +37,15 @@ export class OrbitPickerComponent {
   open(): void {
     this.active.set(true);
     this.query.set('');
-    this.changes.detectChanges();
     this.dialog().nativeElement.showModal();
     this.search().nativeElement.focus();
+  }
+
+  protected selectFirst(event: Event): void {
+    if (event instanceof KeyboardEvent && event.isComposing) return;
+    event.preventDefault();
+    const first = this.results()[0];
+    if (first) this.choose(first.lead);
   }
 
   protected choose(row: OrbitMerge): void {

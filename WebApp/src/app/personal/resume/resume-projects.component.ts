@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroBriefcase, heroChevronRight, heroMinus, heroPlus } from '@ng-icons/heroicons/outline';
@@ -57,5 +57,13 @@ export class ResumeProjectsComponent {
       route: '/projects/personal',
     },
   ];
-  protected readonly previewState = new Map<string, boolean>();
+  protected readonly previewState = signal<ReadonlyMap<string, boolean>>(new Map());
+
+  protected togglePreview(route: string, expanded: boolean): void {
+    this.previewState.update((current) => {
+      const next = new Map(current);
+      next.set(route, expanded);
+      return next;
+    });
+  }
 }

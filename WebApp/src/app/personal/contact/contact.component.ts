@@ -2,6 +2,7 @@ import {
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   ElementRef,
   inject,
   signal,
@@ -9,9 +10,10 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroArrowUpRight, heroClipboard } from '@ng-icons/heroicons/outline';
 import { SOCIAL_PROFILES } from '../../core/services/social-links.service';
+import { copyTextToClipboard } from '../../shared/utils/clipboard';
 
 interface Draft {
   text: string;
@@ -22,7 +24,7 @@ interface Draft {
   selector: 'app-contact',
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
-  imports: [NgIconComponent, ReactiveFormsModule],
+  imports: [NgIcon, ReactiveFormsModule],
   providers: [provideIcons({ heroArrowRight, heroArrowUpRight, heroClipboard })],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -32,6 +34,7 @@ export class ContactComponent {
     { label: 'GitHub', href: SOCIAL_PROFILES.links.github, description: 'Open source, Nix and developer tools.' },
   ];
 
+  private readonly document = inject(DOCUMENT);
   protected readonly contactForm = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
@@ -62,11 +65,11 @@ export class ContactComponent {
 
     const pending: Draft = { text: draft.text, state: 'copying' };
     this.draft.set(pending);
-    try {
-      await navigator.clipboard.writeText(draft.text);
-      if (this.draft() === pending) this.draft.set({ text: draft.text, state: 'copied' });
-    } catch {
-      if (this.draft() !== pending) return;
+    const copied = await copyTextToClipboard(this.document, draft.text);
+    if (this.draft() !== pending) return;
+    if (copied) {
+      this.draft.set({ text: draft.text, state: 'copied' });
+    } else {
       this.draft.set({ text: draft.text, state: 'failed' });
       preview.focus();
       preview.ownerDocument.getSelection()?.selectAllChildren(preview);

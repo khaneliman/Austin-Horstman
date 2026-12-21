@@ -24,6 +24,7 @@ const byProficiency = (a: TechnologySkill, b: TechnologySkill) => (b.skillLevel 
 export class ResumeSkillsComponent {
   protected readonly technologyCount = getAllTechnologyNames().length;
   protected readonly projectCounts = counts;
+  protected readonly levels = [1, 2, 3, 4, 5] as const;
   protected readonly skillGroups = [
     { title: 'Proficient', skills: getProficientTechnologies().sort(byProficiency) },
     { title: 'Learned', skills: getLearnedTechnologies().sort(byProficiency) },

@@ -1,14 +1,18 @@
-export function readPreference(key: string): string | null {
+export function readPreference(key: string, storage: Storage | undefined = globalThis.localStorage): string | null {
   try {
-    return window.localStorage.getItem(key);
+    return storage?.getItem(key) ?? null;
   } catch {
     return null;
   }
 }
 
-export function savePreference(key: string, value: string): void {
+export function savePreference(
+  key: string,
+  value: string,
+  storage: Storage | undefined = globalThis.localStorage
+): void {
   try {
-    window.localStorage.setItem(key, value);
+    storage?.setItem(key, value);
   } catch {
     // Privacy settings or a full quota must not prevent in-memory choices.
   }

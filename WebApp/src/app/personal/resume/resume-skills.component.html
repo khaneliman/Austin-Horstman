@@ -15,7 +15,7 @@
             @if (tech.skillLevel !== undefined) {
               <span class="sr-only print:not-sr-only">{{ tech.skillLevel }} out of 5</span>
               <span class="meter" aria-hidden="true">
-                @for (level of [1, 2, 3, 4, 5]; track level) {
+                @for (level of levels; track level) {
                   <span [class.filled]="level <= tech.skillLevel"></span>
                 }
               </span>

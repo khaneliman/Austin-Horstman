@@ -10,13 +10,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronLeft, heroChevronRight } from '@ng-icons/heroicons/outline';
 import { ProjectNavigationService } from '../../services/project-navigation.service';
 
 @Component({
   selector: 'app-project-nav-header',
-  imports: [RouterLink, NgIconComponent],
+  imports: [RouterLink, NgIcon],
   providers: [provideIcons({ heroChevronLeft, heroChevronRight })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-nav-header.component.html',

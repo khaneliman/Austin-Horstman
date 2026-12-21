@@ -3,10 +3,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   ElementRef,
   effect,
   inject,
-  signal,
+  linkedSignal,
   viewChild,
   viewChildren,
 } from '@angular/core';
@@ -21,6 +22,7 @@ import {
 import { DialogService } from '../../../shared/services/dialog.service';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { AVAILABLE_THEMES } from '../../../shared/services/theme-palette';
+import { copyTextToClipboard } from '../../../shared/utils/clipboard';
 import { SOCIAL_PROFILES } from '../../services/social-links.service';
 
 type CopyState = { kind: 'copying' } | { kind: 'copied' } | { kind: 'failed'; url: string };
@@ -108,21 +110,25 @@ const ACTION_ENTRIES: CommandEntry[] = [
   templateUrl: './command-palette.component.html',
   styleUrl: './command-palette.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(document:keydown)': 'handleShortcut($event)',
-  },
 })
 export class CommandPaletteComponent {
   protected readonly dialogs = inject(DialogService);
+  private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
   private readonly pageLink = viewChild<ElementRef<HTMLInputElement>>('pageLink');
-  protected readonly copyState = signal<CopyState | null>(null);
 
   readonly isOpen = computed(() => this.dialogs.active() === 'search');
-  readonly query = signal('');
-  readonly activeIndex = signal(0);
+  readonly query = linkedSignal({ source: this.isOpen, computation: () => '' });
+  protected readonly copyState = linkedSignal<boolean, CopyState | null>({
+    source: this.isOpen,
+    computation: () => null,
+  });
+  readonly activeIndex = linkedSignal({
+    source: () => [this.isOpen(), this.query()] as const,
+    computation: () => 0,
+  });
   readonly kindLabel = KIND_LABEL;
   readonly kindGlyph = KIND_GLYPH;
 
@@ -131,14 +137,14 @@ export class CommandPaletteComponent {
   readonly results = computed<RankedCommandEntry[]>(() => rankCommandEntries(this.index, this.query()));
 
   constructor() {
-    effect(() => {
-      if (this.isOpen()) {
-        this.activeIndex.set(0);
-        queueMicrotask(() => this.searchInput()?.nativeElement.focus());
-      } else {
-        this.query.set('');
-        this.copyState.set(null);
-      }
+    effect((onCleanup) => {
+      if (!this.isOpen()) return;
+      const listener = (event: KeyboardEvent) => this.handleShortcut(event);
+      this.document.addEventListener('keydown', listener);
+      onCleanup(() => this.document.removeEventListener('keydown', listener));
+    });
+    afterRenderEffect(() => {
+      if (this.isOpen() && !this.pageLink()) this.searchInput()?.nativeElement.focus();
     });
     afterRenderEffect(() => this.pageLink()?.nativeElement.focus());
   }
@@ -183,7 +189,7 @@ export class CommandPaletteComponent {
         }
         break;
       case 'external':
-        window.open(entry.url, '_blank', 'noopener,noreferrer');
+        this.document.defaultView?.open(entry.url, '_blank', 'noopener,noreferrer');
         break;
       case 'route':
         void this.router.navigateByUrl(entry.route);
@@ -196,15 +202,12 @@ export class CommandPaletteComponent {
     this.searchInput()?.nativeElement.focus();
     if (this.copyState()?.kind === 'copying') return;
 
-    const url = window.location.href;
+    const url = this.document.defaultView?.location.href ?? '';
     const pending: CopyState = { kind: 'copying' };
     this.copyState.set(pending);
-    try {
-      await navigator.clipboard.writeText(url);
-      if (this.copyState() === pending) this.copyState.set({ kind: 'copied' });
-    } catch {
-      if (this.copyState() === pending) this.copyState.set({ kind: 'failed', url });
-    }
+    const copied = await copyTextToClipboard(this.document, url);
+    if (this.copyState() !== pending) return;
+    this.copyState.set(copied ? { kind: 'copied' } : { kind: 'failed', url });
   }
 
   onBackdropClick(event: MouseEvent): void {

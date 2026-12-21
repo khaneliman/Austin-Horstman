@@ -2,7 +2,9 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
+  DOCUMENT,
   ElementRef,
   inject,
   signal,
@@ -47,7 +49,14 @@ export class ResumeComponent {
   protected readonly showHighlights = signal(false);
   protected readonly showCoursework = signal(false);
   protected readonly headings = viewChildren<ElementRef<HTMLHeadingElement>>('sectionHeading');
+  protected readonly sections = computed(() =>
+    this.headings().map(({ nativeElement }) => ({
+      element: nativeElement,
+      label: nativeElement.textContent?.trim() ?? '',
+    }))
+  );
   protected readonly activeIndex = signal(0);
+  private readonly document = inject(DOCUMENT);
   private readonly sectionNav = viewChild.required<ElementRef<HTMLElement>>('sectionNav');
   private readonly headingOffset = useAnchorOffset(() => this.sectionNav().nativeElement.offsetHeight);
   private jumpTarget?: HTMLHeadingElement;
@@ -57,30 +66,42 @@ export class ResumeComponent {
     const destroyRef = inject(DestroyRef);
     const route = inject(ActivatedRoute);
     afterNextRender(() => {
+      const view = this.document.defaultView;
+      if (!view) return;
       route.fragment.pipe(takeUntilDestroyed(destroyRef)).subscribe((id) => {
         this.jumpTarget = this.headings().find(
           ({ nativeElement }) => nativeElement.parentElement?.id === id
         )?.nativeElement;
         this.trackSection();
       });
-      const update = () => this.trackSection();
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
+      let frame = 0;
+      const run = () => {
+        frame = 0;
+        this.trackSection();
+      };
+      const schedule = () => {
+        frame ||= view.requestAnimationFrame(run);
+      };
+      view.addEventListener('scroll', schedule, { passive: true });
+      view.addEventListener('resize', schedule, { passive: true });
       destroyRef.onDestroy(() => {
-        window.removeEventListener('scroll', update);
-        window.removeEventListener('resize', update);
+        view.removeEventListener('scroll', schedule);
+        view.removeEventListener('resize', schedule);
+        if (frame) view.cancelAnimationFrame(frame);
       });
     });
   }
 
   private trackSection(): void {
+    const view = this.document.defaultView;
+    if (!view) return;
     const nav = this.sectionNav().nativeElement.getBoundingClientRect();
-    const { scrollHeight, clientHeight } = document.documentElement;
-    const remaining = scrollHeight - clientHeight - window.scrollY;
+    const { scrollHeight, clientHeight } = this.document.documentElement;
+    const remaining = scrollHeight - clientHeight - view.scrollY;
     const readingLine = nav.bottom + (clientHeight - nav.bottom) / 4;
     const headings = this.headings();
-    if (window.scrollY < this.previousY) this.jumpTarget = undefined;
-    this.previousY = window.scrollY;
+    if (view.scrollY < this.previousY) this.jumpTarget = undefined;
+    this.previousY = view.scrollY;
 
     let active = 0;
     for (const [index, { nativeElement }] of headings.entries()) {
@@ -97,7 +118,7 @@ export class ResumeComponent {
   }
 
   protected printResume(): void {
-    window.print();
+    this.document.defaultView?.print();
   }
 
   protected jumpTo(section: HTMLHeadingElement): void {

@@ -1,6 +1,6 @@
-import { DOCUMENT } from '@angular/common';
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { DestroyRef, DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { matchesSequence, pushKey } from '../../core/components/terminal-easter-egg/konami';
 import { readPreference, savePreference } from '../utils/preferences';
 import { DialogService } from './dialog.service';
 import {
@@ -31,17 +31,18 @@ export class KeyboardShortcutsService {
 
   private pendingPrefix: 'g' | null = null;
   private pendingTimer: ReturnType<typeof setTimeout> | null = null;
+  private konamiBuffer: string[] = [];
   private initialized = false;
 
   private readonly _singleKeysEnabled = signal(
-    parseSingleKeyPreference(readPreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY))
+    parseSingleKeyPreference(readPreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, this.document.defaultView?.localStorage))
   );
   /** Whether single-character shortcuts (j, k, g, f, /, ?, ...) respond. Modifier shortcuts are unaffected. */
   readonly singleKeysEnabled = this._singleKeysEnabled.asReadonly();
 
   setSingleKeysEnabled(enabled: boolean): void {
     this._singleKeysEnabled.set(enabled);
-    savePreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, enabled ? 'on' : 'off');
+    savePreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, enabled ? 'on' : 'off', this.document.defaultView?.localStorage);
     if (!enabled) {
       this.clearPrefix();
       this.linkHints.deactivate();
@@ -71,6 +72,15 @@ export class KeyboardShortcutsService {
     if (this.dialogs.active() && event.key !== '?') {
       this.clearPrefix();
       return;
+    }
+    if (!this.dialogs.active()) {
+      this.konamiBuffer = pushKey(this.konamiBuffer, event.key);
+      if (matchesSequence(this.konamiBuffer)) {
+        this.konamiBuffer = [];
+        this.clearPrefix();
+        this.dialogs.open('terminal');
+        return;
+      }
     }
     // The off switch covers character keys (WCAG 2.1.4); arrow keys still wake
     // the card grid.
@@ -165,6 +175,7 @@ export class KeyboardShortcutsService {
   }
 
   private activateHintTarget(el: HTMLElement): void {
+    if (!el.isConnected) return;
     el.focus({ preventScroll: false });
     el.click();
   }
