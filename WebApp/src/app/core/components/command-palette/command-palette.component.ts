@@ -12,19 +12,19 @@ import {
   viewChildren,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { ModalDialogDirective } from '../../../shared/directives/modal-dialog.directive';
+import { SOCIAL_PROFILES } from '../../../shared/data/social-links';
+import { copyTextToClipboard } from '../../../shared/utils/clipboard';
+import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
 import {
   buildCommandIndex,
   CommandEntry,
   CommandKind,
   RankedCommandEntry,
   rankCommandEntries,
-} from '../../../shared/services/command-index';
-import { DialogService } from '../../../shared/services/dialog.service';
-import { ThemeService } from '../../../shared/services/theme.service';
-import { AVAILABLE_THEMES } from '../../../shared/services/theme-palette';
-import { copyTextToClipboard } from '../../../shared/utils/clipboard';
-import { SOCIAL_PROFILES } from '../../services/social-links.service';
+} from '../../services/command-index';
+import { DialogService } from '../../services/dialog.service';
+import { ThemeService } from '../../services/theme.service';
+import { AVAILABLE_THEMES } from '../../services/theme-palette';
 
 type CopyState = { kind: 'copying' } | { kind: 'copied' } | { kind: 'failed'; url: string };
 

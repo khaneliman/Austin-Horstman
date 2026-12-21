@@ -6,8 +6,8 @@ import { LinkHintsComponent } from './core/components/link-hints/link-hints.comp
 import { NavbarComponent } from './core/components/navbar/navbar.component';
 import { ShortcutsHelpComponent } from './core/components/shortcuts-help/shortcuts-help.component';
 import { TerminalEasterEggComponent } from './core/components/terminal-easter-egg/terminal-easter-egg.component';
-import { DialogService } from './shared/services/dialog.service';
-import { LinkHintsService } from './shared/services/link-hints.service';
+import { DialogService } from './core/services/dialog.service';
+import { LinkHintsService } from './core/services/link-hints.service';
 
 @Component({
   selector: 'app-root',

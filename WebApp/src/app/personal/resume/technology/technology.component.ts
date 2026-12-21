@@ -14,7 +14,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroArrowUpRight, heroCircleStack, heroCodeBracket } from '@ng-icons/heroicons/outline';
 import { simpleAngular, simpleDotnet, simpleNixos, simpleTypescript } from '@ng-icons/simple-icons';
-import { parseCatalogueFilters } from '../../../projects/catalogue/catalogue';
+import { parseCatalogueFilters } from '../../../shared/data/catalogue';
 import { GITHUB_METRICS } from '../../../shared/data/github-metrics';
 import { formatIsoDate } from '../../../shared/utils/date.utils';
 import { traceProjects } from './stack-trace';

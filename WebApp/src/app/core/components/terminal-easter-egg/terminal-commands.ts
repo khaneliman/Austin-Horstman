@@ -1,5 +1,5 @@
 import { GITHUB_METRICS } from '../../../shared/data/github-metrics';
-import { AVAILABLE_THEMES, isThemeName, ThemeName } from '../../../shared/services/theme-palette';
+import { AVAILABLE_THEMES, isThemeName, ThemeName } from '../../services/theme-palette';
 
 /** Outcome of interpreting one terminal line. The component performs effects. */
 export interface TerminalResult {

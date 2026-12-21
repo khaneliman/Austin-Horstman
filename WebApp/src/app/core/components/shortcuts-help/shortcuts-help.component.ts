@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { ModalDialogDirective } from '../../../shared/directives/modal-dialog.directive';
-import { DialogService } from '../../../shared/services/dialog.service';
-import { SHORTCUT_GROUPS } from '../../../shared/services/keyboard-shortcuts.helpers';
-import { KeyboardShortcutsService } from '../../../shared/services/keyboard-shortcuts.service';
+import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
+import { DialogService } from '../../services/dialog.service';
+import { SHORTCUT_GROUPS } from '../../services/keyboard-shortcuts.helpers';
+import { KeyboardShortcutsService } from '../../services/keyboard-shortcuts.service';
 
 @Component({
   selector: 'app-shortcuts-help',

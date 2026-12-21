@@ -12,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroArrowUpRight, heroClipboard } from '@ng-icons/heroicons/outline';
-import { SOCIAL_PROFILES } from '../../core/services/social-links.service';
+import { SOCIAL_PROFILES } from '../../shared/data/social-links';
 import { copyTextToClipboard } from '../../shared/utils/clipboard';
 
 interface Draft {

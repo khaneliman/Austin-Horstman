@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { ProjectDetailTemplateComponent } from '../../shared/components/project-detail-template/project-detail-template.component';
 import { ProjectSlug } from '../../shared/data/project-configurations';
 import { ProjectDetailConfig } from '../../shared/interfaces/project-detail.interface';
+import { ProjectDetailTemplateComponent } from '../shared/project-detail-template/project-detail-template.component';
 import { resolveCaseStudy } from './case-study';
 
 /** Renders the case study named by its route's data (see caseStudyRoute). */

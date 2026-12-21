@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroBriefcase, heroChevronRight, heroMinus, heroPlus } from '@ng-icons/heroicons/outline';
 import { simpleNixos } from '@ng-icons/simple-icons';
-import { selectedProjects } from '../../projects/catalogue/catalogue';
+import { selectedProjects } from '../../shared/data/catalogue';
 import { GITHUB_METRICS } from '../../shared/data/github-metrics';
 import { getRepoMergedPrs } from '../../shared/data/github-metrics-lookup';
 import { PERSONAL_PROJECT_META } from '../../shared/data/personal-project-meta';

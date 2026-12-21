@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
+import { HOME_METADATA } from './core/services/route-metadata';
 import { HomeComponent } from './home/home.component';
-import { HOME_METADATA } from './shared/services/route-metadata';
 
 export const routes: Routes = [
   {

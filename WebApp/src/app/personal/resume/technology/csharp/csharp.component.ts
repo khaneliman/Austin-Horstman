@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { professionalCards } from '../../../../projects/catalogue/catalogue';
-import { ProjectListComponent } from '../../../../projects/catalogue/project-list.component';
+import { ProjectListComponent } from '../../../../shared/components/project-list/project-list.component';
+import { professionalCards } from '../../../../shared/data/catalogue';
 
 @Component({
   selector: 'app-csharp',

@@ -2,22 +2,11 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  heroArrowDown,
-  heroArrowUpRight,
-  heroBars3BottomLeft,
-  heroCodeBracket,
-  heroHome,
-  heroMagnifyingGlass,
-  heroSparkles,
-  heroWindow,
-  heroXMark,
-} from '@ng-icons/heroicons/outline';
-import { simpleNeovim, simpleNixos } from '@ng-icons/simple-icons';
+import { heroArrowDown, heroArrowUpRight, heroMagnifyingGlass, heroSparkles } from '@ng-icons/heroicons/outline';
 import { formatIsoDate } from '../shared/utils/date.utils';
-import { highlightCount } from './merge-archive';
-import { MergeArchiveComponent } from './merge-archive.component';
-import { buildRecentShipped, NOW_EXPLORING_ITEMS, NOW_FOCUS_ITEMS } from './now-content';
+import { highlightCount } from './archive/merge-archive';
+import { MergeArchiveComponent } from './archive/merge-archive.component';
+import { buildRecentShipped, NOW_EXPLORING_ITEMS, NOW_FOCUS_ITEMS } from './data/now-content';
 import {
   featuredRepositories,
   type OrbitMerge,
@@ -26,10 +15,11 @@ import {
   orbitMerges,
   orbitRepositories,
   repositoryFor,
-} from './orbit-data';
-import { OrbitDetailComponent, type OrbitSelection } from './orbit-detail.component';
-import { OrbitMapComponent } from './orbit-map.component';
-import { OrbitPickerComponent } from './orbit-picker.component';
+} from './data/orbit-data';
+import { ORBIT_REPO_ICONS } from './data/orbit-icons';
+import { OrbitDetailComponent, type OrbitSelection } from './orbit/orbit-detail.component';
+import { OrbitMapComponent } from './orbit/orbit-map.component';
+import { OrbitPickerComponent } from './orbit/orbit-picker.component';
 
 function openingStory(): OrbitMerge {
   const row = featuredRepositories.find((p) => p.lead.story?.route === 'waybar')?.lead ?? orbitMerges[0];
@@ -53,17 +43,11 @@ function openingStory(): OrbitMerge {
   ],
   providers: [
     provideIcons({
+      ...ORBIT_REPO_ICONS,
       heroArrowDown,
       heroArrowUpRight,
-      heroBars3BottomLeft,
-      heroCodeBracket,
-      heroHome,
       heroMagnifyingGlass,
       heroSparkles,
-      heroWindow,
-      heroXMark,
-      simpleNeovim,
-      simpleNixos,
     }),
   ],
 })

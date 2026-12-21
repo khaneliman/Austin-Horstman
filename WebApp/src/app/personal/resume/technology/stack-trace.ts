@@ -1,4 +1,4 @@
-import { cardTechnologies, filterCatalogue, technologyCounts } from '../../../projects/catalogue/catalogue';
+import { cardTechnologies, filterCatalogue, technologyCounts } from '../../../shared/data/catalogue';
 
 const allProjects = { kind: 'all', company: '', match: 'all', technologies: [] } as const;
 export const counts = technologyCounts(allProjects);

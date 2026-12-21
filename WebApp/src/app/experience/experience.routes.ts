@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { CompanyProfileComponent } from '../shared/components/company-profile/company-profile.component';
 import { COMPANIES } from '../shared/data/companies';
+import { CompanyProfileComponent } from './company-profile/company-profile.component';
 
 export const EXPERIENCE_ROUTES: Routes = [
   { path: '', redirectTo: 'nri-na', pathMatch: 'full' },

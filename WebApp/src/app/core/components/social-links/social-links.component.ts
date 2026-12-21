@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { simpleFacebook, simpleGithub, simpleGitlab, simpleInstagram, simpleX } from '@ng-icons/simple-icons';
-import { SocialLinksService } from '../../services/social-links.service';
+import { NAV_SOCIAL_LINKS, SOCIAL_LINKS } from '../../../shared/data/social-links';
 
 // Simple Icons omits LinkedIn, so inline its single SVG path instead of pulling bootstrap-icons.
 const linkedinIcon =
@@ -25,8 +25,5 @@ const linkedinIcon =
 })
 export class SocialLinksComponent {
   readonly location = input.required<'nav' | 'footer'>();
-  private readonly service = inject(SocialLinksService);
-  protected readonly links = computed(() =>
-    this.location() === 'nav' ? this.service.getNavSocialLinks() : this.service.getSocialLinks()
-  );
+  protected readonly links = computed(() => (this.location() === 'nav' ? NAV_SOCIAL_LINKS : SOCIAL_LINKS));
 }

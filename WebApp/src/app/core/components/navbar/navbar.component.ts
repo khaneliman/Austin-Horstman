@@ -16,11 +16,11 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroBars3, heroCommandLine, heroMagnifyingGlass, heroXMark } from '@ng-icons/heroicons/outline';
 import { simpleNixos } from '@ng-icons/simple-icons';
-import { ThemePickerComponent } from '../../../shared/components/theme-picker/theme-picker.component';
-import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
-import { DialogService } from '../../../shared/services/dialog.service';
-import { KeyboardShortcutsService } from '../../../shared/services/keyboard-shortcuts.service';
+import { DialogService } from '../../services/dialog.service';
+import { KeyboardShortcutsService } from '../../services/keyboard-shortcuts.service';
 import { SocialLinksComponent } from '../social-links/social-links.component';
+import { ThemePickerComponent } from '../theme-picker/theme-picker.component';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 import { activeTab, NAV_TABS } from './navbar.helpers';
 
 @Component({

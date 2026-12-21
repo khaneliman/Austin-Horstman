@@ -9,9 +9,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { ModalDialogDirective } from '../../../shared/directives/modal-dialog.directive';
-import { DialogService } from '../../../shared/services/dialog.service';
-import { ThemeService } from '../../../shared/services/theme.service';
+import { ModalDialogDirective } from '../../directives/modal-dialog.directive';
+import { DialogService } from '../../services/dialog.service';
+import { ThemeService } from '../../services/theme.service';
 import { runTerminalCommand } from './terminal-commands';
 
 interface TerminalLine {

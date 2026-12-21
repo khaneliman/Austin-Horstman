@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DialogService } from '../shared/services/dialog.service';
+import { DialogService } from '../core/services/dialog.service';
 
 @Component({
   selector: 'app-not-found',

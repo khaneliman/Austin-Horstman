@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowLeft, heroArrowTopRightOnSquare } from '@ng-icons/heroicons/outline';
-import { catalogueLink } from '../../../shared/components/project-detail-template/catalogue-link';
 import { GITHUB_METRICS } from '../../../shared/data/github-metrics';
 import { getRepoMetrics } from '../../../shared/data/github-metrics-lookup';
 import { PersonalCaseStudy } from '../../../shared/data/personal-case-studies';
 import { formatIsoDate } from '../../../shared/utils/date.utils';
+import { catalogueLink } from '../../shared/project-detail-template/catalogue-link';
 
 export type { PersonalCaseStudy };
 

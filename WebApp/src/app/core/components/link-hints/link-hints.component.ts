@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { LinkHintsService } from '../../../shared/services/link-hints.service';
+import { LinkHintsService } from '../../services/link-hints.service';
 
 interface RenderedHint {
   readonly label: string;

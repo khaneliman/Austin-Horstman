@@ -9,6 +9,7 @@ import {
   heroMagnifyingGlass,
   heroXMark,
 } from '@ng-icons/heroicons/outline';
+import { ProjectListComponent } from '../../shared/components/project-list/project-list.component';
 import {
   CatalogueFilters,
   catalogueQuery,
@@ -17,8 +18,7 @@ import {
   parseCatalogueFilters,
   technologies,
   technologyCounts,
-} from './catalogue';
-import { ProjectListComponent } from './project-list.component';
+} from '../../shared/data/catalogue';
 
 @Component({
   selector: 'app-project-catalogue',
