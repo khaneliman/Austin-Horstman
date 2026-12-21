@@ -94,8 +94,34 @@ section a {
   scroll-margin-top: var(--jump-height);
 }
 
-article {
-  margin-block: 1.5em;
+.degree {
+  display: flow-root;
+  margin-top: 1.25em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--color-border);
+
+  img {
+    float: right;
+    width: clamp(3.75rem, 20vw, 12rem);
+    margin: 0 3% 0 0.75rem;
+    transition: transform 250ms ease-out;
+  }
+
+  &:has(button[aria-expanded='true']) img {
+    transform: translateY(-0.4rem) rotate(-4deg);
+  }
+
+  h3 {
+    margin-top: 0.25em;
+    font-size: 1.4em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .actions {
+    gap: 0 1.5em;
+    margin-top: 0.4rem;
+  }
 }
 
 h3 {
@@ -105,17 +131,19 @@ h3 {
 }
 
 section .text-link {
-  margin-top: 0.7em;
+  min-height: 2.75rem;
 }
 
 button.text-link {
   text-align: left;
-  min-height: 2.75rem;
-  margin-top: 0.35em;
 
   &[aria-expanded='true'] ng-icon:last-child {
     transform: rotate(180deg);
   }
+}
+
+#employment button {
+  margin-top: 0.35em;
 }
 
 article p,
@@ -144,6 +172,10 @@ small {
 }
 
 @media (max-width: 800px) {
+  .degree img {
+    margin-right: 0;
+  }
+
   header .actions {
     font-size: 0.875rem;
     gap: 0.55em;
@@ -158,6 +190,11 @@ small {
 }
 
 @media (max-width: 370px) {
+  .degree .actions {
+    column-gap: 1em;
+    font-size: 0.9em;
+  }
+
   nav button::after {
     display: none;
   }
@@ -166,6 +203,8 @@ small {
 @media print {
   nav,
   .actions,
+  .degree img,
+  .degree app-coursework,
   .text-link {
     display: none;
   }

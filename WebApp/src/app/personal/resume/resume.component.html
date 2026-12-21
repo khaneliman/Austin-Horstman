@@ -67,11 +67,26 @@
 
   <section id="education">
     <h2 #sectionHeading class="section-title" tabindex="-1">Education</h2>
-    <article>
-      <small>2013 - 2015</small>
+    <article class="degree">
+      <img src="/assets/images/degree.svg" alt="" width="192" height="144" />
+      <small>2013 - 2015 · Appleton, WI</small>
       <h3>Fox Valley Technical College</h3>
       <p>Associate of Applied Science in IT Software Development</p>
-      <a class="text-link" routerLink="education/foxvalley">Education details</a>
+      <div class="actions">
+        <button
+          type="button"
+          class="text-link"
+          aria-controls="coursework"
+          [attr.aria-expanded]="showCoursework()"
+          (click)="showCoursework.set(!showCoursework())"
+        >
+          Coursework <ng-icon name="heroChevronDown" aria-hidden="true" size="1em" />
+        </button>
+        <a class="text-link" routerLink="education/foxvalley">
+          Education details <ng-icon name="heroArrowRight" aria-hidden="true" size="1em" />
+        </a>
+      </div>
+      <app-coursework id="coursework" class="block clear-both" [class.collapsed]="!showCoursework()" />
     </article>
   </section>
 </div>

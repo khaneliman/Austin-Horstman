@@ -12,11 +12,12 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroChevronDown, heroTrophy } from '@ng-icons/heroicons/outline';
+import { heroArrowRight, heroChevronDown, heroTrophy } from '@ng-icons/heroicons/outline';
 import { CareerTimelineComponent } from '../../shared/components/career-timeline/career-timeline.component';
 import { COMPANIES, FARMLINK_ACHIEVEMENTS, getAllCompanies } from '../../shared/data/companies';
 import { getPersonalProfile } from '../../shared/data/profile';
 import { useAnchorOffset } from '../../shared/utils/anchor-offset';
+import { CourseworkComponent } from './education/foxvalley/coursework.component';
 import { ResumeProjectsComponent } from './resume-projects.component';
 import { ResumeSkillsComponent } from './resume-skills.component';
 
@@ -24,8 +25,15 @@ import { ResumeSkillsComponent } from './resume-skills.component';
   selector: 'app-resume',
   templateUrl: './resume.component.html',
   styleUrl: './resume.component.scss',
-  imports: [RouterLink, NgIcon, CareerTimelineComponent, ResumeProjectsComponent, ResumeSkillsComponent],
-  providers: [provideIcons({ heroChevronDown, heroTrophy })],
+  imports: [
+    RouterLink,
+    NgIcon,
+    CareerTimelineComponent,
+    ResumeProjectsComponent,
+    ResumeSkillsComponent,
+    CourseworkComponent,
+  ],
+  providers: [provideIcons({ heroArrowRight, heroChevronDown, heroTrophy })],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResumeComponent {
@@ -35,6 +43,7 @@ export class ResumeComponent {
   protected readonly highlights = FARMLINK_ACHIEVEMENTS;
 
   protected readonly showHighlights = signal(false);
+  protected readonly showCoursework = signal(false);
   protected readonly headings = viewChildren<ElementRef<HTMLHeadingElement>>('sectionHeading');
   protected readonly activeIndex = signal(0);
   private readonly sectionNav = viewChild.required<ElementRef<HTMLElement>>('sectionNav');
