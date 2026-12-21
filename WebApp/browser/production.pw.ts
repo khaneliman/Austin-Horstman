@@ -865,6 +865,44 @@ runtimeTest('catalogue handles personal child technologies and empty results', a
   await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
 });
 
+runtimeTest('Stack trace switches projects and finds a child technology by keyboard', async ({ page }) => {
+  await page.goto('/personal/resume/technology');
+  const view = page.getByRole('link', { name: 'View project', exact: true });
+  await view.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kroger');
+  await expect(page.getByRole('main')).toContainText('Angular');
+  await page.goBack();
+
+  const project = page.getByRole('button', { name: 'Express Scripts' });
+  await project.click();
+  await expect(project).toHaveAttribute('aria-pressed', 'true');
+  await expect(view).toHaveAttribute('href', '/projects/professional/skyline/express-scripts');
+
+  await page.getByRole('button', { name: 'Find technology' }).press('Enter');
+  const dialog = page.getByRole('dialog');
+  const search = dialog.getByRole('searchbox', { name: 'Search technologies' });
+  await expect(search).toBeFocused();
+  await search.fill('no-such-skill');
+  await expect(dialog).toContainText('No matches');
+  await search.fill('wsl');
+  await search.press('ArrowDown');
+  await expect(dialog.getByRole('button', { name: /^WSL / })).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(search).toBeFocused();
+  await search.fill('REST API');
+  await search.press('Enter');
+  await expect(dialog).toBeHidden();
+  const connections = page.locator('.circuit > svg .lit path');
+  await expect(connections).toHaveCount(2);
+  expect(
+    await connections.evaluateAll((paths) => paths.every((p) => p instanceof SVGPathElement && p.getTotalLength() > 0))
+  ).toBe(true);
+  await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/khaneliman/Austin-Horstman'
+  );
+});
+
 runtimeTest('resume tracks scrolling and keyboard jumps, including short final sections', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/personal/resume#employment');

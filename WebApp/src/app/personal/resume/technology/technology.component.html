@@ -1,12 +1,98 @@
-<header class="page-banner studio">
+<header class="artwork">
   <div class="page-width">
-    <div class="path">~/personal/resume/technology</div>
-    <h1>Technology Skills</h1>
-    <p>I build enterprise applications with Angular and .NET and maintain open-source tools in the Nix ecosystem.</p>
+    <div class="heading">
+      <h1><span aria-hidden="true">~/</span>Technology Skills</h1>
+      <h2>Stack trace<span aria-hidden="true">_</span></h2>
+      <app-technology-picker [selected]="technology()" (pick)="trace($event)" />
+      <p>Pick a technology to find matching projects.</p>
+      @let count = projects().length;
+      <a class="text-link count" routerLink="/projects" [queryParams]="{ technology: technology() }">
+        {{ count }} {{ count === 1 ? 'project' : 'projects' }}
+        <span class="sr-only">using {{ technology() }}</span>
+        <ng-icon name="heroArrowRight" aria-hidden="true" />
+      </a>
+    </div>
+
+    @let current = selected();
+    <div class="circuit">
+      <svg aria-hidden="true">
+        @for (wire of wires(); track wire.key) {
+          <g [class.output]="wire.output" [class.lit]="wire.key === (wire.output ? current?.id : technology())">
+            <path [attr.d]="wire.path" pathLength="100" />
+            <circle [attr.cx]="wire.x" [attr.cy]="wire.y" r="1.7" />
+          </g>
+        }
+      </svg>
+      <div class="ports" role="group" aria-label="Technologies">
+        @for (name of ports(); track name) {
+          <button
+            #inputPort
+            type="button"
+            [value]="name"
+            [attr.aria-pressed]="name === technology()"
+            (click)="trace(name)"
+          >
+            {{ name }}
+          </button>
+        }
+      </div>
+      <div #processor class="chip" aria-hidden="true">
+        <ng-icon [svg]="chip().icon" [style.color]="chip().color" size="1em" />
+      </div>
+      <div class="ports output" role="group" [attr.aria-label]="technology() + ' projects'">
+        @for (project of projects(); track project.id) {
+          <button
+            #outputPort
+            type="button"
+            [value]="project.id"
+            [attr.aria-pressed]="project === current"
+            (click)="trace(technology(), project.id)"
+          >
+            {{ project.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (current) {
+      <div class="detail">
+        <div>
+          <h3 aria-live="polite" aria-atomic="true">
+            <span class="sr-only">{{ technology() }}, {{ count }} {{ count === 1 ? 'project' : 'projects' }}: </span>
+            {{ current.title }} <small>{{ current.context }}</small>
+          </h3>
+          <div class="tags" role="group" aria-label="Trace another technology from this project">
+            @for (name of current.technologies; track name) {
+              <button type="button" [attr.aria-pressed]="name === technology()" (click)="trace(name, current.id)">
+                {{ name }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="links">
+          @for (link of current.links; track link.route) {
+            <a class="text-link" [routerLink]="link.route">
+              {{ link.label }} <ng-icon name="heroArrowRight" aria-hidden="true" />
+            </a>
+          } @empty {
+            @if (current.githubUrl) {
+              <a class="text-link" [href]="current.githubUrl" target="_blank" rel="noopener noreferrer">
+                View on GitHub <ng-icon name="heroArrowUpRight" aria-hidden="true" />
+              </a>
+            } @else {
+              <a class="text-link" routerLink="/projects/personal" [queryParams]="{ technology: technology() }">
+                View in catalogue <ng-icon name="heroArrowRight" aria-hidden="true" />
+              </a>
+            }
+          }
+        </div>
+      </div>
+    }
   </div>
 </header>
 
 <div class="page-width page-content space-y-9">
+  <p>I build enterprise applications with Angular and .NET and maintain open-source tools in the Nix ecosystem.</p>
   <div class="grid gap-9 md:grid-cols-2">
     <section class="space-y-4">
       <h2 class="section-title">Frontend</h2>

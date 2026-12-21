@@ -1,0 +1,51 @@
+<button
+  type="button"
+  class="action-secondary"
+  aria-haspopup="dialog"
+  (click)="search.set(''); dialog.showModal(); field.focus()"
+>
+  <ng-icon name="heroMagnifyingGlass" size="1.2em" aria-hidden="true" /> Find technology
+</button>
+
+<dialog #dialog appPickerKeys closedby="any" aria-labelledby="find-title" (close)="search.set(null); field.value = ''">
+  <header class="flex items-center justify-between">
+    <h2 class="text-xl font-semibold" id="find-title">Find technology</h2>
+    <button
+      type="button"
+      class="grid size-11 cursor-pointer place-items-center"
+      aria-label="Close"
+      (click)="dialog.close()"
+    >
+      <ng-icon name="heroXMark" size="1.25em" aria-hidden="true" />
+    </button>
+  </header>
+  <input
+    #field
+    type="search"
+    aria-label="Search technologies"
+    placeholder="Search technologies"
+    autocomplete="off"
+    spellcheck="false"
+    (input)="search.set(field.value); options.scrollTop = 0"
+  />
+  <p role="status">
+    @let count = matches().length;
+    @if (count) {
+      {{ count }} {{ count === 1 ? 'technology' : 'technologies' }}
+    } @else {
+      No matches. Try a shorter search.
+    }
+  </p>
+  <div #options class="options">
+    @for (option of matches(); track option.name) {
+      <button
+        data-picker-option
+        type="button"
+        [attr.aria-pressed]="option.name === selected()"
+        (click)="dialog.close(); pick.emit(option.name)"
+      >
+        {{ option.name }} <small>{{ option.count }} {{ option.count === 1 ? 'project' : 'projects' }}</small>
+      </button>
+    }
+  </div>
+</dialog>
