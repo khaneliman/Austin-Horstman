@@ -62,7 +62,7 @@ describe('route metadata', () => {
       state(
         '/projects/professional/nri-na/farmlink-modernization?filter=x',
         String(route.title),
-        route.data?.['description']
+        route.data?.['description'] as string | undefined
       )
     );
     expect(project.title).toContain('FarmLink');

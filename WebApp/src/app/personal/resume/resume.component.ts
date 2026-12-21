@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -29,6 +30,7 @@ import { ResumeSkillsComponent } from './resume-skills.component';
   templateUrl: './resume.component.html',
   styleUrl: './resume.component.scss',
   imports: [
+    NgOptimizedImage,
     RouterLink,
     NgIcon,
     CareerTimelineComponent,

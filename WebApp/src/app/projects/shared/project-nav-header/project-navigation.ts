@@ -7,8 +7,8 @@ export interface ProjectNavItem {
 }
 
 /** Generate sibling project navigation items for a company from COMPANIES. */
-export function getProjectNavigationItems(companyKey: CompanyId | string, activeRoute?: string): ProjectNavItem[] {
-  const company = Object.hasOwn(COMPANIES, companyKey) ? COMPANIES[companyKey as CompanyId] : undefined;
+export function getProjectNavigationItems(companyKey: CompanyId, activeRoute?: string): ProjectNavItem[] {
+  const company = Object.hasOwn(COMPANIES, companyKey) ? COMPANIES[companyKey] : undefined;
   if (!company?.projects) return [];
 
   const baseRoute = company.projectsRoute;

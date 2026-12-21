@@ -11,7 +11,7 @@ import { getLogoBackgroundStyle } from './logo-background';
 
 function companyById(id: unknown) {
   const company = Object.values(COMPANIES).find((entry) => entry.id === id);
-  if (!company) throw new Error(`Unknown employer: ${id}`);
+  if (!company) throw new Error(`Unknown employer: ${String(id)}`);
   return company;
 }
 

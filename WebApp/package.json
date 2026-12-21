@@ -27,7 +27,7 @@
     "format": "bun run format:write",
     "check": "bun run lint && bun run format:check && bun run test:ci",
     "check:fix": "bun run lint:fix && bun run format && bun run test:ci",
-    "typecheck": "bunx tsc --noEmit",
+    "typecheck": "bunx tsc -p tsconfig.app.json --noEmit && bunx tsc -p tsconfig.test.json --noEmit",
     "clean": "rm -rf ./dist ./coverage ./.angular",
     "clean:all": "bun run clean && rm -rf ./node_modules && bun install",
     "prebuild": "bun run clean",

@@ -61,11 +61,10 @@
         [attr.aria-label]="'View ' + githubUser + ' on GitHub'"
       >
         <img
-          [src]="heatmapUrl"
+          [ngSrc]="heatmapUrl"
           [alt]="githubUser + ' GitHub contribution heatmap'"
           width="828"
           height="128"
-          loading="lazy"
           decoding="async"
         />
       </a>

@@ -43,7 +43,9 @@ describe('case study routes', () => {
         const route = routes?.find((entry) => `${company.projectsRoute}/${entry.path}` === project.route);
         expect(route?.data).toBeDefined();
         const study = resolveCaseStudy(route?.data as CaseStudyRouteData);
-        expect(study.technologies).toEqual(expect.arrayContaining([...project.technologies]));
+        for (const tech of project.technologies) {
+          expect(study.technologies).toContain(tech);
+        }
       }
     }
   });

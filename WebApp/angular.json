@@ -65,7 +65,13 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html",
+              "browser/**/*.ts",
+              "scripts/**/*.mjs",
+              "playwright.config.ts"
+            ]
           }
         }
       }

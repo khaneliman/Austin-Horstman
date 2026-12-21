@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import type { CompanyId } from '../../../shared/data/companies';
 import { getProjectNavigationItems } from './project-navigation';
 
 describe('getProjectNavigationItems', () => {
@@ -14,7 +15,7 @@ describe('getProjectNavigationItems', () => {
   });
 
   it('returns an empty array for an invalid company', () => {
-    expect(getProjectNavigationItems('invalid-company')).toEqual([]);
+    expect(getProjectNavigationItems('invalid-company' as CompanyId)).toEqual([]);
   });
 
   it('uses the company’s canonical project path even with a fragment', () => {

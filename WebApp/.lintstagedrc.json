@@ -1,5 +1,4 @@
 {
-  "src/**/*.{ts,js}": ["eslint --fix", "prettier --write"],
-  "{*,!(src)/**/*}.{ts,js,mjs}": ["prettier --write"],
+  "*.{ts,js,mjs}": ["eslint --fix", "prettier --write"],
   "*.{html,scss,css,json,md}": ["prettier --write"]
 }

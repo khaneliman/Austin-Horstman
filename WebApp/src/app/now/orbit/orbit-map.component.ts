@@ -62,11 +62,11 @@ export class OrbitMapComponent {
         this.unavailable.set(true);
         return;
       }
-      const mark = new Path2D(simpleNixos.match(/<path d="([^"]+)/)?.[1]);
+      const mark = new Path2D(/<path d="([^"]+)/.exec(simpleNixos)?.[1]);
       this.orbit = createOrbit(this.repositories, mark);
       const observer = new ResizeObserver(() => this.refresh());
       observer.observe(canvas);
-      this.document.fonts.ready.then(() => this.requestDraw());
+      void this.document.fonts.ready.then(() => this.requestDraw());
       this.destroyRef.onDestroy(() => {
         observer.disconnect();
         cancelAnimationFrame(this.frame);

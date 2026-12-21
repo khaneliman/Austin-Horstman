@@ -8,8 +8,8 @@ export const NAV_TABS = [
 ] as const;
 
 export function activeTab(url: string) {
-  const path = url.split(/[?#]/)[0] || '/';
-  if (path === '/' || path === '/home') return '/';
+  const path = url.split(/[?#]/)[0] ?? '';
+  if (path === '' || path === '/' || path === '/home') return '/';
   if (path === '/personal') return '/personal/about';
   if (path.startsWith('/experience/')) return '/personal/resume';
   return NAV_TABS.find(({ route }) => route !== '/' && (path === route || path.startsWith(`${route}/`)))?.route;

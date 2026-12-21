@@ -606,11 +606,12 @@ for (const mode of ['copied', 'denied', 'unavailable'] as const) {
           mode === 'unavailable'
             ? undefined
             : {
-                writeText: async (text: string) => {
-                  if (mode === 'denied') throw new DOMException('Denied', 'NotAllowedError');
+                writeText: (text: string) => {
+                  if (mode === 'denied') return Promise.reject(new DOMException('Denied', 'NotAllowedError'));
                   copied = text;
+                  return Promise.resolve();
                 },
-                readText: async () => copied,
+                readText: () => Promise.resolve(copied),
               },
       });
     }, mode);
@@ -706,7 +707,7 @@ runtimeTest('public URLs are correct before and after Angular starts', async ({ 
     await expect(page.locator(selector)).toHaveAttribute('content', `${publicOrigin}/assets/images/austin2.jpg`);
   }
   const person = await page.locator('script[type="application/ld+json"]').innerText();
-  const { name, jobTitle, url } = JSON.parse(person);
+  const { name, jobTitle, url } = JSON.parse(person) as { name: string; jobTitle: string; url: string };
   expect(url).toBe(publicOrigin);
   expect(jobTitle).toBe('Solution Architect');
   await expect(page).toHaveTitle(`${name} | ${jobTitle}`);

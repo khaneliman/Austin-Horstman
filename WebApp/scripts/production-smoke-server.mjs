@@ -15,7 +15,9 @@ const executable = nginx.includes('/')
         try {
           await access(candidate);
           return candidate;
-        } catch {}
+        } catch {
+          // Candidate not accessible; try the next PATH directory.
+        }
       }
       throw new Error('Install nginx or set NGINX_BIN');
     })();
@@ -30,7 +32,9 @@ for (const candidate of mimeCandidates) {
     await access(candidate);
     mime = candidate;
     break;
-  } catch {}
+  } catch {
+    // Candidate not accessible; try the next mime.types path.
+  }
 }
 if (!mime) throw new Error('Set NGINX_MIME_TYPES to the nginx mime.types file');
 await access(resolve('dist/web-app/browser/index.html'));
@@ -62,7 +66,7 @@ child.on('error', async (error) => {
   await rm(scratch, { recursive: true, force: true });
   process.exitCode = 1;
 });
-child.on('exit', async (code, signal) => {
+child.on('exit', async (code) => {
   await rm(scratch, { recursive: true, force: true });
   process.exitCode = stopping ? 0 : (code ?? 1);
 });

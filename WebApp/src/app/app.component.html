@@ -1,14 +1,14 @@
 <a [routerLink]="[]" queryParamsHandling="preserve" fragment="main-content" class="skip-to-content"
   >Skip to main content</a
 >
-<app-navbar></app-navbar>
+<app-navbar />
 <main id="main-content" tabindex="-1">
-  <router-outlet></router-outlet>
+  <router-outlet />
 </main>
-<app-footer></app-footer>
+<app-footer />
 @defer (when dialogs.active() !== null || hintsActive(); on idle) {
-  <app-command-palette></app-command-palette>
-  <app-shortcuts-help></app-shortcuts-help>
-  <app-link-hints></app-link-hints>
-  <app-terminal-easter-egg></app-terminal-easter-egg>
+  <app-command-palette />
+  <app-shortcuts-help />
+  <app-link-hints />
+  <app-terminal-easter-egg />
 }
