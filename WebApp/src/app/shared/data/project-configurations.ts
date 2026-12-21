@@ -1097,91 +1097,32 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
 
   cleartrend: {
-    // Navigation
     backRoute: '/experience/skyline',
     backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
-
-    // Content
-    title: 'ClearTrend Healthcare Analytics',
-    description:
-      'Advanced healthcare analytics and reporting platform providing comprehensive insights into clinical data, patient outcomes, and operational metrics for healthcare organizations.',
-    outcome:
-      'Enabled leadership decisions with faster clinical and operational analytics at enterprise healthcare scale.',
+    title: 'ClearTrend',
+    description: 'ClearTrend is an investment research application. I worked on image management for its website.',
     technologies: [
-      { name: 'ASP.NET', color: 'blue' },
-      { name: 'C#', color: 'purple' },
-      { name: 'JavaScript', color: 'green' },
-      { name: 'SQL Server', color: 'indigo' },
+      { name: 'React', color: 'cyan' },
+      { name: 'Redux', color: 'purple' },
+      { name: 'ASP.NET Core 2.1', color: 'blue' },
+      { name: 'JavaScript', color: 'yellow' },
+      { name: 'HTML', color: 'orange' },
     ],
     quickStats: [
-      { label: 'Development Year', value: '2014', icon: 'heroClock' },
-      { label: 'Industry Focus', value: 'Healthcare', icon: 'heroHeart' },
-      { label: 'Core Function', value: 'Analytics', icon: 'heroChartBar' },
-      { label: 'Scale', value: 'Enterprise', icon: 'heroBuildingOffice2' },
+      { label: 'Year', value: '2018', icon: 'heroCalendarDays' },
+      { label: 'Industry', value: 'Finance', icon: 'heroChartBar' },
+      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
     ],
     overview: {
-      title: 'Project Overview',
+      title: 'Reusable image controls',
       content:
-        "ClearTrend was a sophisticated healthcare analytics platform designed to help healthcare organizations gain deep insights into their clinical and operational data. The system processed complex healthcare datasets to generate meaningful reports and visualizations. Working as part of the Skyline Technologies consulting team, I contributed to the development of key features including data visualization components, reporting engines, and user interface improvements that enhanced the platform's usability and performance. The platform served healthcare executives, clinical directors, and operational managers by providing them with actionable insights to improve patient care and optimize organizational efficiency.",
-      icon: 'heroBuildingOffice2',
+        'I built React components for uploading and deleting images across the site. The front end used Redux for state management, and the website ran on ASP.NET Core 2.1.',
     },
-    features: [
-      {
-        title: 'Advanced Analytics',
-        description: 'Complex data analysis and trend identification',
-        icon: 'heroChartBar',
-      },
-      {
-        title: 'Custom Reports',
-        description: 'Flexible reporting engine with customizable outputs',
-        icon: 'heroDocumentText',
-      },
-      {
-        title: 'Data Visualization',
-        description: 'Interactive charts and graphs for data exploration',
-        icon: 'heroChartPie',
-      },
-      {
-        title: 'Multi-User System',
-        description: 'Role-based access and collaborative features',
-        icon: 'heroUsers',
-      },
-      {
-        title: 'HIPAA Compliance',
-        description: 'Healthcare data security and privacy protection',
-        icon: 'heroShieldCheck',
-      },
-      {
-        title: 'Performance Optimization',
-        description: 'Efficient data processing and query optimization',
-        icon: 'heroCog6Tooth',
-      },
-    ],
-    technicalDetails: [
-      {
-        title: 'Technical Implementation',
-        content:
-          'Built with ASP.NET Web Forms & MVC, JavaScript & jQuery, and Chart.js for data visualization on the frontend. Backend utilized C# business logic, SQL Server database, and stored procedures & views for data processing.',
-        icon: 'heroCodeBracket',
-        type: 'list',
-        items: [
-          'ASP.NET Web Forms & MVC',
-          'JavaScript & jQuery',
-          'Chart.js for Data Visualization',
-          'C# Business Logic',
-          'SQL Server Database',
-          'Stored Procedures & Views',
-        ],
-      },
-    ],
-    impact:
-      'Enhanced healthcare decision-making capabilities by providing organizations with powerful analytics tools, resulting in improved patient outcomes and operational efficiency through data-driven insights and streamlined reporting processes.',
-
-    // Layout Options
+    features: [],
     showQuickStats: true,
     showTechnicalHighlights: true,
-    showImpactSection: true,
+    showImpactSection: false,
   },
 
   'express-scripts': {

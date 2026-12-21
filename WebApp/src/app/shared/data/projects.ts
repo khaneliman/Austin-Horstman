@@ -142,11 +142,11 @@ const PROJECT_DETAILS = {
     technologies: ['Angular', '.NET Core', 'SQL Server', 'Rebates'],
   },
   cleartrend: {
-    description: 'Healthcare analytics platform',
+    description: 'Reusable React components for uploading and deleting images on an investment research website',
     icon: 'heroChartBarSquare',
     color: 'from-green-600 to-teal-700',
     status: 'Production' as const,
-    technologies: ['Angular', 'C#', 'SQL Server', 'Analytics'],
+    technologies: ['React', 'Redux', '.NET Core', 'JavaScript', 'HTML'],
   },
   'network-health': {
     description: 'Health insurance management system',
