@@ -23,7 +23,7 @@ import { ThemeName, ThemeService } from '../../services/theme.service';
       aria-label="Choose color theme"
       title="Choose color theme"
     >
-      <ng-icon name="heroSwatch" class="w-5 h-5" />
+      <ng-icon name="heroSwatch" class="w-5 h-5" aria-hidden="true" />
     </button>
 
     @if (isOpen()) {
@@ -45,7 +45,7 @@ import { ThemeName, ThemeService } from '../../services/theme.service';
             </span>
             <span class="flex-1">{{ option.label }}</span>
             @if (themeService.palette() === option.id) {
-              <ng-icon name="heroCheck" class="h-4 w-4 shrink-0 text-(--color-link)" />
+              <ng-icon name="heroCheck" class="h-4 w-4 shrink-0 text-(--color-link)" aria-hidden="true" />
             }
           </button>
         }

@@ -50,6 +50,7 @@ $classic-light: (
   'color-accent-cyan': #14b8a6,
   'color-accent-warm': #f59e0b,
   'color-accent-danger': #e11d48,
+  'color-pink': #d85d9e,
   'color-hero-start': #111827,
   'color-hero-mid': #102f34,
   'color-decor': #f43f5e,
@@ -71,6 +72,7 @@ $classic-dark: (
   'color-accent-cyan': #2dd4bf,
   'color-accent-warm': #fbbf24,
   'color-accent-danger': #fb7185,
+  'color-pink': #f472b6,
   'color-hero-start': #020617,
   'color-hero-mid': #12343a,
   'color-decor': #fb7185,
@@ -282,6 +284,7 @@ $catppuccin-semantic: (
   'accent-cyan': 'teal',
   'accent-warm': 'yellow',
   'accent-danger': 'red',
+  'pink': 'pink',
   'decor': 'mauve',
 );
 $catppuccin-light: theme-map(
@@ -406,6 +409,7 @@ $tokyo-night-semantic: (
   'accent-cyan': 'cyan',
   'accent-warm': 'yellow',
   'accent-danger': 'red',
+  'pink': 'magenta2',
   'decor': 'magenta',
 );
 $tokyo-night-light: theme-map(
@@ -504,6 +508,7 @@ $gruvbox-light: theme-map(
     'accent-cyan': 'faded_aqua',
     'accent-warm': 'faded_yellow',
     'accent-danger': 'faded_red',
+    'pink': 'faded_purple',
     'hero-start': 'dark0_hard',
     'hero-mid': 'dark1',
     'decor': 'neutral_purple',
@@ -548,6 +553,7 @@ $gruvbox-dark: theme-map(
     'accent-cyan': 'bright_aqua',
     'accent-warm': 'bright_yellow',
     'accent-danger': 'bright_red',
+    'pink': 'bright_purple',
     'hero-start': 'dark0_hard',
     'hero-mid': 'dark1',
     'decor': 'bright_purple',
@@ -625,6 +631,7 @@ $solarized-semantic: (
   'accent-cyan': 'cyan',
   'accent-warm': 'yellow',
   'accent-danger': 'red',
+  'pink': 'magenta',
   'hero-start': 'base03',
   'hero-mid': 'base02',
   'decor': 'magenta',

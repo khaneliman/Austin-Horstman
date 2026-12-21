@@ -57,7 +57,7 @@
         @if (metrics(); as metric) {
           <p>As of {{ asOf }}, {{ metric.repo }} had merged {{ metric.mergedPrs }} of my pull requests.</p>
         }
-        @for (pr of contributions.pullRequests; track pr.number) {
+        @for (pr of pullRequests(); track pr.number) {
           <article>
             <h3>
               <a
@@ -70,7 +70,7 @@
               </a>
             </h3>
             <p>
-              <time [attr.datetime]="pr.mergedAt">{{ pr.mergedAt }}</time> · {{ pr.impact }}
+              <time [attr.datetime]="pr.mergedAt">{{ pr.displayDate }}</time> · {{ pr.impact }}
             </p>
           </article>
         }

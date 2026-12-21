@@ -54,7 +54,7 @@ export class OrbitDetailComponent {
       () => {
         this.projectLink().nativeElement.focus({ preventScroll: true });
         const panel = this.host.nativeElement;
-        const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         // Show the map above the detail when possible without hiding the focused heading.
         const fits = panel.offsetHeight + header <= window.innerHeight;
         const block = selection.archiveOrigin ? 'end' : 'nearest';

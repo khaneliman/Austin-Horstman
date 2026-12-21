@@ -17,9 +17,9 @@ import { ThemeService } from '../../services/theme.service';
       title="{{ themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode' }}"
     >
       @if (themeService.isDarkMode()) {
-        <ng-icon name="heroSun" class="w-5 h-5" />
+        <ng-icon name="heroSun" class="w-5 h-5" aria-hidden="true" />
       } @else {
-        <ng-icon name="heroMoon" class="w-5 h-5" />
+        <ng-icon name="heroMoon" class="w-5 h-5" aria-hidden="true" />
       }
     </button>
   `,

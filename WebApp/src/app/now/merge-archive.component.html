@@ -69,58 +69,60 @@
     }
   </div>
 
-  <ol [start]="resultPage.start" aria-label="Merged pull requests">
-    @for (row of resultPage.rows; track row.href) {
-      @let project = repositoryFor(row);
-      <li [style.--key]="project.color">
-        <a #result [href]="row.href" target="_blank" rel="noopener noreferrer">
-          <time [attr.datetime]="row.date">{{ row.date }}</time>
-          <span class="source">
-            <ng-icon [name]="project.icon" size="1.2em" aria-hidden="true" />
-            <span
-              ><span class="owner">{{ project.owner }}/</span>{{ project.slug.slice(project.owner.length + 1) }}</span
-            >
-          </span>
-          <span class="subject">
-            @if (row.impact) {
-              <ng-icon name="heroSparkles" size="1.08em" aria-hidden="true" />
-              <span class="sr-only">Highlight: </span>
-            }
-            {{ row.title }}
-            @if (filter.highlights && row.impact) {
-              <small>{{ row.impact }}</small>
-            }
-          </span>
-          <span class="number"
-            >#{{ row.number }} <ng-icon name="heroArrowUpRight" size="1.1em" aria-hidden="true"
-          /></span>
-        </a>
-        <button
-          #planet
-          type="button"
-          class="locate"
-          [attr.aria-label]="'Show ' + project.slug + ' #' + row.number + ' in Orbit'"
-          title="Show in Orbit"
-          [attr.aria-current]="selected() === row ? 'true' : null"
-          (click)="locate.emit(row)"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-            aria-hidden="true"
+  @if (resultPage.rows.length) {
+    <ol [start]="resultPage.start" aria-label="Merged pull requests">
+      @for (row of resultPage.rows; track row.href) {
+        @let project = repositoryFor(row);
+        <li [style.--key]="project.color">
+          <a #result [href]="row.href" target="_blank" rel="noopener noreferrer">
+            <time [attr.datetime]="row.date">{{ row.date }}</time>
+            <span class="source">
+              <ng-icon [name]="project.icon" size="1.2em" aria-hidden="true" />
+              <span
+                ><span class="owner">{{ project.owner }}/</span>{{ project.slug.slice(project.owner.length + 1) }}</span
+              >
+            </span>
+            <span class="subject">
+              @if (row.impact) {
+                <ng-icon name="heroSparkles" size="1.08em" aria-hidden="true" />
+                <span class="sr-only">Highlight: </span>
+              }
+              {{ row.title }}
+              @if (filter.highlights && row.impact) {
+                <small>{{ row.impact }}</small>
+              }
+            </span>
+            <span class="number"
+              >#{{ row.number }} <ng-icon name="heroArrowUpRight" size="1.1em" aria-hidden="true"
+            /></span>
+          </a>
+          <button
+            #planet
+            type="button"
+            class="locate"
+            [attr.aria-label]="'Show ' + project.slug + ' #' + row.number + ' in Orbit'"
+            title="Show in Orbit"
+            [attr.aria-current]="selected() === row ? 'true' : null"
+            (click)="locate.emit(row)"
           >
-            <circle cx="12" cy="12" r="6.2" />
-            <ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-32 12 12)" />
-          </svg>
-          <span>Orbit</span>
-        </button>
-      </li>
-    }
-  </ol>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="6.2" />
+              <ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-32 12 12)" />
+            </svg>
+            <span>Orbit</span>
+          </button>
+        </li>
+      }
+    </ol>
+  }
 
   @if (resultPage.pages > 1) {
     <nav aria-label="Archive pages">

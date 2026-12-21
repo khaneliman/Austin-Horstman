@@ -39,4 +39,10 @@ export class PersonalCaseStudyShellComponent {
   protected readonly metrics = computed(() =>
     GITHUB_METRICS.repoMetrics.find((metric) => metric.repo === this.study().contributions?.repo)
   );
+  protected readonly pullRequests = computed(() =>
+    (this.study().contributions?.pullRequests ?? []).map((pr) => ({
+      ...pr,
+      displayDate: formatIsoDate(pr.mergedAt),
+    }))
+  );
 }

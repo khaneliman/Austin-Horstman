@@ -44,7 +44,7 @@ function routeWires(ports: HTMLButtonElement[], chip: HTMLElement, output: boole
     const dx = output ? -cut : cut;
     const dy = Math.sign(endY - y) * cut;
     const path = `M${x} ${y} H${bend - dx} L${bend} ${y + dy} V${endY - dy} L${bend + dx} ${endY} H${endX}`;
-    return { key: port.value, output, path, x: bend, y: y + dy };
+    return { key: port.value, trackKey: `${output ? 'out' : 'in'}:${port.value}`, output, path, x: bend, y: y + dy };
   });
 }
 

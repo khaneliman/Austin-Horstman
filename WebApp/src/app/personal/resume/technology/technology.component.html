@@ -16,7 +16,7 @@
     @let current = selected();
     <div class="circuit">
       <svg aria-hidden="true">
-        @for (wire of wires(); track wire.key) {
+        @for (wire of wires(); track wire.trackKey) {
           <g [class.output]="wire.output" [class.lit]="wire.key === (wire.output ? current?.id : technology())">
             <path [attr.d]="wire.path" pathLength="100" />
             <circle [attr.cx]="wire.x" [attr.cy]="wire.y" r="1.7" />
