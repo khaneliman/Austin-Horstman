@@ -57,7 +57,7 @@
                 if [ "$#" -eq 0 ]; then
                   set -- up
                 fi
-                exec docker-compose "$@"
+                exec docker compose "$@"
               '')
               (mkRepoCommand "web-test" ''
                 cd "$repo_root/WebApp"
