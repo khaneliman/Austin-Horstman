@@ -21,6 +21,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || '' }}
+          persist-credentials: false
       - name: Setup Bun runtime
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
@@ -31,6 +34,13 @@ jobs:
       - name: Run Full CI Pipeline
         working-directory: ./WebApp
         run: bun run ci:full
+      - name: Upload built frontend artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: webapp-dist
+          path: WebApp/dist/web-app
+          retention-days: 1
+          if-no-files-found: error
   smoke-web:
     needs: build-web
     # Playwright 1.59.1 has no Chromium build for Ubuntu 26.04.
@@ -39,6 +49,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || '' }}
+          persist-credentials: false
       - name: Setup Bun runtime
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
@@ -51,9 +64,11 @@ jobs:
       - name: Install Chromium
         working-directory: ./WebApp
         run: bun run smoke:install
-      - name: Build Production Frontend
-        working-directory: ./WebApp
-        run: bun run ci:build
+      - name: Download built frontend artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: webapp-dist
+          path: WebApp/dist/web-app
       - name: Run Production Browser Checks
         working-directory: ./WebApp
         run: bun run smoke

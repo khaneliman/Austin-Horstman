@@ -13,6 +13,10 @@ updates:
       interval: daily
     commit-message:
       prefix: deps(webapp)
+    groups:
+      angular:
+        patterns:
+          - '@angular/*'
 
   - package-ecosystem: nuget
     directory: /WebApi

@@ -11,36 +11,46 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}-webapi
 
 jobs:
   deploy-api:
     if: >-
-      ${{
-        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
-        github.event_name == 'release' ||
-        github.event_name == 'workflow_dispatch'
-      }}
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_sha &&
+       github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease) ||
+      github.event_name == 'workflow_dispatch'
+    concurrency: webapi-${{ github.event_name }}-${{ github.event.workflow_run.head_sha || github.ref }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+    env:
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      VERSION: ${{ github.event.release.tag_name }}
     steps:
+      - name: Validate image references
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            [[ "$VERSION" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]]
+            case "$VERSION" in
+              latest|main|stable|sha-*|tested-*|manual-*) echo "Reserved release tag: $VERSION" >&2; exit 1 ;;
+            esac
+          fi
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-webapi" >> "$GITHUB_ENV"
+
       - name: Checkout source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
 
       - name: Verify tested revision
-        if: github.event_name == 'workflow_run'
-        env:
-          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-
-      - name: Record source revision
-        id: source
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
       - name: Log into registry ${{ env.REGISTRY }}
         uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee # v4.2.0
@@ -53,20 +63,20 @@ jobs:
         id: meta
         uses: docker/metadata-action@80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9 # v6.1.0
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.IMAGE }}
           flavor: latest=false
           tags: |
-            type=raw,value=sha-${{ steps.source.outputs.sha }}
-            type=raw,value=latest,enable=${{ github.event_name == 'workflow_run' }}
-            type=ref,event=tag,priority=100,enable=${{ github.event_name == 'release' && github.event.release.tag_name != 'latest' }}
+            type=raw,value=sha-${{ env.SOURCE_SHA }},enable=${{ github.event_name != 'workflow_dispatch' }}
+            type=raw,value=manual-${{ env.SOURCE_SHA }},enable=${{ github.event_name == 'workflow_dispatch' }}
           labels: |
-            org.opencontainers.image.revision=${{ steps.source.outputs.sha }}
+            org.opencontainers.image.revision=${{ env.SOURCE_SHA }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@d7f5e7f509e45cec5c76c4d5afdd7de93d0b3df5 # v4.1.0
 
       - name: Build and push Docker image
+        id: build
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
           context: WebApi/
@@ -78,3 +88,31 @@ jobs:
           cache-to: type=gha,scope=${{ github.workflow }},mode=max
           provenance: mode=max
           sbom: true
+
+      - name: Smoke-test the pushed image by digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          ref="$IMAGE@$DIGEST"
+          docker pull "$ref"
+          revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref")
+          test "$revision" = "$SOURCE_SHA"
+          container=$(docker run --detach --publish 127.0.0.1:8080:8080 "$ref")
+          trap 'docker rm --force "$container"' EXIT
+          forecast=$(curl -fsS --max-time 3 --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/WeatherForecast)
+          grep -q 'temperatureC' <<< "$forecast"
+
+      - name: Promote the verified manifest without rebuilding
+        if: github.event_name == 'workflow_run' || github.event_name == 'release'
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        shell: bash
+        run: |
+          tag="$VERSION"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            tag="latest"
+          fi
+          docker buildx imagetools create --prefer-index=false --tag "$IMAGE:$tag" "$IMAGE@$DIGEST"
+          actual=$(docker buildx imagetools inspect "$IMAGE:$tag" --format '{{.Manifest.Digest}}')
+          test "$actual" = "$DIGEST"

@@ -42,7 +42,8 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # Use a PAT/App token when configured so PR checks trigger automatically.
+          token: ${{ secrets.METRICS_PR_TOKEN || secrets.GITHUB_TOKEN }}
           commit-message: 'chore: update github contribution metrics'
           title: 'chore: refresh GitHub contribution metrics'
           body: |
@@ -104,10 +105,10 @@ jobs:
         id: validate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.metrics-pr.outputs.number }}
         run: |
-          pr_number="${{ steps.metrics-pr.outputs.number }}"
           pr_json="$(
-            gh pr view "$pr_number" \
+            gh pr view "$PR_NUMBER" \
               --repo "$GITHUB_REPOSITORY" \
               --json author,baseRefName,headRefName,headRefOid,headRepositoryOwner,isCrossRepository,isDraft,title
           )"
@@ -120,7 +121,7 @@ jobs:
           is_draft="$(jq -r '.isDraft' <<< "$pr_json")"
           title="$(jq -r '.title' <<< "$pr_json")"
           repo_owner="${GITHUB_REPOSITORY%%/*}"
-          changed_files="$(gh pr diff "$pr_number" --repo "$GITHUB_REPOSITORY" --name-only)"
+          changed_files="$(gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --name-only)"
 
           if [ "$author" != "app/github-actions" ]; then
             echo "Unexpected PR author: $author"
@@ -169,8 +170,19 @@ jobs:
         if: steps.metrics-pr.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.metrics-pr.outputs.number }}
         run: |
-          gh pr checks "${{ steps.metrics-pr.outputs.number }}" \
+          check_count="$(
+            gh pr view "$PR_NUMBER" \
+              --repo "$GITHUB_REPOSITORY" \
+              --json statusCheckRollup \
+              --jq '.statusCheckRollup | length'
+          )"
+          if [ "$check_count" -eq 0 ]; then
+            echo "No PR checks were triggered for #$PR_NUMBER (configure METRICS_PR_TOKEN so automated PRs run CI checks before merging)." >&2
+            exit 1
+          fi
+          gh pr checks "$PR_NUMBER" \
             --repo "$GITHUB_REPOSITORY" \
             --watch \
             --fail-fast \
@@ -180,11 +192,13 @@ jobs:
         if: steps.metrics-pr.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.metrics-pr.outputs.number }}
+          HEAD_OID: ${{ steps.validate.outputs.head_oid }}
         run: |
-          gh pr merge "${{ steps.metrics-pr.outputs.number }}" \
+          gh pr merge "$PR_NUMBER" \
             --repo "$GITHUB_REPOSITORY" \
             --squash \
             --delete-branch \
-            --match-head-commit "${{ steps.validate.outputs.head_oid }}" \
+            --match-head-commit "$HEAD_OID" \
             --subject "$METRICS_PR_TITLE" \
             --body "Monthly automated merge of generated GitHub metrics."

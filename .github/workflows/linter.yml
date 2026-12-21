@@ -53,5 +53,4 @@ jobs:
           VALIDATE_TYPESCRIPT_STANDARD: false
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACTIONS_RUNNER_DEBUG: true
-          FILTER_REGEX_EXCLUDE: .*\/(obj|bin|assets|\.github|\.angular|dist|\.vs|\.vscode|node_modules|libs)\/.*
+          FILTER_REGEX_EXCLUDE: .*\/(obj|bin|assets|\.angular|dist|\.vs|\.vscode|node_modules|libs|design-mockups)\/.*
