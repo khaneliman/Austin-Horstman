@@ -1,20 +1,10 @@
 //
 // Theme token registry.
 //
-// Each theme is a light token map + a dark token map. `theme-tokens` emits the
-// tokens under `:root[data-theme='<name>']` (light) and
-// `:root[data-theme='<name>'].dark` (dark). Tailwind v4 utilities resolve to
-// `var(--color-*)`, so remapping these custom properties retints the whole UI;
-// the attribute selector outranks Tailwind's bare `:root` defaults.
-//
-// Add a theme: define `$<name>-light` / `$<name>-dark` and add one
-// `@include theme-tokens('<name>', …)`. A theme that only restyles the chrome
-// needs just the semantic tokens (see `classic`, which lets the default
-// Tailwind palette stand). A theme built on a published palette also retints
-// every `--color-<family>-{50..950}` ramp through `theme-map` (see below).
+// Each theme defines a light token map and a dark token map emitted under
+// `:root[data-theme='<name>']` and `:root[data-theme='<name>'].dark`.
 //
 @use 'sass:color';
-@use 'sass:list';
 @use 'sass:map';
 @use 'sass:math';
 @use 'sass:meta';
@@ -34,106 +24,8 @@
   }
 }
 
-// --- Classic -----------------------------------------------------------------
-$classic-light: (
-  'color-paper': #f5f8ff,
-  'color-surface': #edf2fc,
-  'color-surface-raised': #ffffff,
-  'color-surface-muted': #e5ecf7,
-  'color-ink': #141c35,
-  'color-muted': #43546c,
-  'color-border': #c5cfdf,
-  'color-night': #020617,
-  'color-on-night': #f8fafc,
-  'color-accent': #0d9488,
-  'color-accent-strong': #6366f1,
-  'color-accent-cyan': #14b8a6,
-  'color-accent-warm': #f59e0b,
-  'color-accent-danger': #e11d48,
-  'color-pink': #d85d9e,
-  'color-hero-start': #111827,
-  'color-hero-mid': #102f34,
-  'color-decor': #f43f5e,
-  'color-link': #006858,
-  'color-info': #194e96,
-);
-$classic-dark: (
-  'color-paper': #090e20,
-  'color-surface': #101931,
-  'color-surface-raised': #17233c,
-  'color-surface-muted': #0c142b,
-  'color-ink': #f6f4ff,
-  'color-muted': #b8c6dd,
-  'color-border': #26344e,
-  'color-night': #020617,
-  'color-on-night': #f8fafc,
-  'color-accent': #5eead4,
-  'color-accent-strong': #818cf8,
-  'color-accent-cyan': #2dd4bf,
-  'color-accent-warm': #fbbf24,
-  'color-accent-danger': #fb7185,
-  'color-pink': #f472b6,
-  'color-hero-start': #020617,
-  'color-hero-mid': #12343a,
-  'color-decor': #fb7185,
-  'color-link': #68f5ce,
-  'color-info': #87cfff,
-);
-@include theme-tokens('classic', $classic-light, $classic-dark);
-
-// --- Upstream palette themes ---------------------------------------------------
-// Every token below comes from the theme's published palette. `theme-map`
-// resolves a palette color name (quoted: `red` would parse as a CSS color) or
-// takes a literal color for colors borrowed from the sibling flavor.
-//
-// - Semantic and neutral tokens follow each upstream's own role guidance, listed
-//   per theme. The neutral ramp is assigned by role, not by lightness order,
-//   because the templates use the steps by role: 950/900 headings, 700 body,
-//   600 secondary text, 500 subtle text, 200/300 borders, 50/100 fills (and the
-//   mirror image in dark mode). `slate`, `gray`, and `stone` share one ramp.
-// - Accent families get the upstream accent at the steps the templates use for
-//   accent text (700 in light mode, 200 and 300 in dark mode). Other steps
-//   blend it toward the theme's own colors: lighter steps toward `color-white`,
-//   darker steps toward `color-night` (light mode) or `color-paper` (dark
-//   mode), so tints sit on the theme's background instead of pure white or
-//   black. Dark 700 stays deep enough for `color-white` text on buttons.
-$ramp-steps: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
-$ramp-anchor: (
-  light: 700,
-  dark: 200,
-);
-// Share of the blend target mixed into the accent at each step.
-$ramp-weights: (
-  light: (
-    50: 93%,
-    100: 87%,
-    200: 76%,
-    300: 64%,
-    400: 50%,
-    500: 34%,
-    600: 18%,
-    700: 0%,
-    800: 16%,
-    900: 32%,
-    950: 46%,
-  ),
-  dark: (
-    50: 45%,
-    100: 25%,
-    200: 0%,
-    300: 0%,
-    400: 16%,
-    500: 32%,
-    600: 50%,
-    700: 68%,
-    800: 78%,
-    900: 86%,
-    950: 91%,
-  ),
-);
-
 @function resolve($palette, $value) {
-  @if meta.type-of($value) != 'string' {
+  @if meta.type-of($value) != 'string' or string.index($value, '#') == 1 {
     @return $value;
   }
   $color: map.get($palette, $value);
@@ -158,205 +50,128 @@ $ramp-weights: (
   @return string.unquote($hex);
 }
 
-@function theme-map($palette, $mode, $semantic, $neutrals, $accents) {
+@function theme-map($palette, $semantic) {
   $tokens: ();
   @each $token, $value in $semantic {
     $tokens: map.set($tokens, 'color-#{$token}', resolve($palette, $value));
   }
-  @each $family in ('slate', 'gray', 'stone') {
-    @for $i from 1 through list.length($ramp-steps) {
-      $tokens: map.set(
-        $tokens,
-        'color-#{$family}-#{list.nth($ramp-steps, $i)}',
-        resolve($palette, list.nth($neutrals, $i))
-      );
-    }
-  }
-  $tint: map.get($tokens, 'color-white');
-  $shade: map.get($tokens, 'color-paper');
-  @if $mode == light {
-    $shade: map.get($tokens, 'color-night');
-  }
-  $anchor: map.get($ramp-anchor, $mode);
-  @each $family, $name in $accents {
-    $accent: resolve($palette, $name);
-    @each $step in $ramp-steps {
-      $target: $shade;
-      @if $step < $anchor {
-        $target: $tint;
-      }
-      $tokens: map.set(
-        $tokens,
-        'color-#{$family}-#{$step}',
-        blend($target, $accent, map.get($ramp-weights, $mode, $step))
-      );
-    }
-  }
   @return $tokens;
 }
 
-// --- Catppuccin ----------------------------------------------------------------
-// Latte (light) / Mocha (dark), catppuccin/palette v1.8.0. Style guide roles:
-// Base background pane, Mantle/Crust secondary panes, Surface 0-2 surface
-// elements, Text body copy and headlines, Subtext labels, Overlay 1 subtle text.
-// Secondary text uses Subtext 1 in Latte because Subtext 0 is 4.06:1 on Mantle
-// and the guide puts legibility first. Light mode borrows Mocha for dark bands.
+// --- Classic -----------------------------------------------------------------
+$classic-light: (
+  'color-paper': #f5f8ff,
+  'color-surface': #edf2fc,
+  'color-surface-raised': #ffffff,
+  'color-ink': #141c35,
+  'color-muted': #43546c,
+  'color-border': #c5cfdf,
+  'color-night': #020617,
+  'color-accent': #0d9488,
+  'color-accent-cyan': #14b8a6,
+  'color-accent-warm': #f59e0b,
+  'color-accent-danger': #e11d48,
+  'color-pink': #d85d9e,
+  'color-link': #006858,
+  'color-info': #194e96,
+);
+$classic-dark: (
+  'color-paper': #090e20,
+  'color-surface': #101931,
+  'color-surface-raised': #17233c,
+  'color-ink': #f6f4ff,
+  'color-muted': #b8c6dd,
+  'color-border': #26344e,
+  'color-night': #020617,
+  'color-accent': #5eead4,
+  'color-accent-cyan': #2dd4bf,
+  'color-accent-warm': #fbbf24,
+  'color-accent-danger': #fb7185,
+  'color-pink': #f472b6,
+  'color-link': #68f5ce,
+  'color-info': #87cfff,
+);
+@include theme-tokens('classic', $classic-light, $classic-dark);
+
+// --- Catppuccin --------------------------------------------------------------
+// Latte (light) / Mocha (dark), catppuccin/palette v1.8.0.
 $latte: (
-  'rosewater': #dc8a78,
-  'flamingo': #dd7878,
   'pink': #ea76cb,
-  'mauve': #8839ef,
   'red': #d20f39,
-  'maroon': #e64553,
-  'peach': #fe640b,
   'yellow': #df8e1d,
-  'green': #40a02b,
   'teal': #179299,
-  'sky': #04a5e5,
-  'sapphire': #209fb5,
   'blue': #1e66f5,
-  'lavender': #7287fd,
   'text': #4c4f69,
   'subtext1': #5c5f77,
-  'subtext0': #6c6f85,
-  'overlay2': #7c7f93,
-  'overlay1': #8c8fa1,
-  'overlay0': #9ca0b0,
-  'surface2': #acb0be,
   'surface1': #bcc0cc,
-  'surface0': #ccd0da,
   'base': #eff1f5,
   'mantle': #e6e9ef,
-  'crust': #dce0e8,
 );
 $mocha: (
-  'rosewater': #f5e0dc,
-  'flamingo': #f2cdcd,
   'pink': #f5c2e7,
-  'mauve': #cba6f7,
   'red': #f38ba8,
-  'maroon': #eba0ac,
-  'peach': #fab387,
   'yellow': #f9e2af,
-  'green': #a6e3a1,
   'teal': #94e2d5,
-  'sky': #89dceb,
-  'sapphire': #74c7ec,
   'blue': #89b4fa,
-  'lavender': #b4befe,
   'text': #cdd6f4,
-  'subtext1': #bac2de,
   'subtext0': #a6adc8,
-  'overlay2': #9399b2,
-  'overlay1': #7f849c,
-  'overlay0': #6c7086,
-  'surface2': #585b70,
   'surface1': #45475a,
   'surface0': #313244,
   'base': #1e1e2e,
   'mantle': #181825,
   'crust': #11111b,
 );
-$catppuccin-accents: (
-  'teal': 'teal',
-  'cyan': 'sky',
-  'sky': 'sky',
-  'blue': 'blue',
-  'indigo': 'lavender',
-  'violet': 'mauve',
-  'purple': 'mauve',
-  'fuchsia': 'pink',
-  'pink': 'pink',
-  'rose': 'maroon',
-  'red': 'red',
-  'orange': 'peach',
-  'amber': 'yellow',
-  'yellow': 'yellow',
-  'green': 'green',
-  'emerald': 'green',
-);
 $catppuccin-semantic: (
   'surface-raised': 'base',
   'ink': 'text',
   'border': 'surface1',
   'accent': 'blue',
-  'accent-strong': 'mauve',
   'accent-cyan': 'teal',
   'accent-warm': 'yellow',
   'accent-danger': 'red',
   'pink': 'pink',
-  'decor': 'mauve',
 );
 $catppuccin-light: theme-map(
   $latte,
-  light,
   map.merge(
     $catppuccin-semantic,
     (
       'paper': 'mantle',
       'surface': 'base',
-      'surface-muted': 'crust',
       'muted': 'subtext1',
       'night': map.get($mocha, 'crust'),
-      'on-night': map.get($mocha, 'text'),
-      'hero-start': map.get($mocha, 'base'),
-      'hero-mid': map.get($mocha, 'surface0'),
       'white': 'base',
       'black': map.get($mocha, 'crust'),
     )
-  ),
-  ('base', 'crust', 'surface0', 'surface1', 'surface2', 'overlay1', 'subtext1', 'text', 'text', 'text', 'text'),
-  $catppuccin-accents
+  )
 );
 $catppuccin-dark: theme-map(
   $mocha,
-  dark,
   map.merge(
     $catppuccin-semantic,
     (
       'paper': 'base',
       'surface': 'mantle',
       'surface-raised': 'surface0',
-      'surface-muted': 'crust',
       'muted': 'subtext0',
       'night': 'crust',
-      'on-night': 'text',
-      'hero-start': 'crust',
-      'hero-mid': 'surface0',
       'white': 'text',
       'black': #000000,
     )
-  ),
-  ('text', 'text', 'text', 'text', 'subtext0', 'overlay1', 'surface2', 'surface1', 'surface0', 'base', 'crust'),
-  $catppuccin-accents
+  )
 );
 @include theme-tokens('catppuccin', $catppuccin-light, $catppuccin-dark);
 
-// --- Tokyo Night ---------------------------------------------------------------
-// Day (light) / Night (dark), folke/tokyonight.nvim extras. Neovim roles: fg on
-// bg for Normal text, fg_dark for sidebar and secondary text, comment and dark5
-// for dim text, fg_gutter and bg_highlight for lines and raised rows. Day is the
-// computed inverse of Night and has no darker neutral than fg, so light mode
-// borrows Night for dark bands. `teal` uses green1 in both modes so the family
-// keeps one upstream name.
+// --- Tokyo Night -------------------------------------------------------------
+// Day (light) / Night (dark), folke/tokyonight.nvim extras.
 $tokyo-night-day: (
   'bg': #e1e2e7,
-  'bg_dark': #d0d5e3,
-  'bg_highlight': #c4c8da,
   'fg': #3760bf,
   'fg_dark': #6172b0,
   'fg_gutter': #a8aecb,
-  'comment': #848cb5,
-  'dark3': #8990b3,
-  'dark5': #68709a,
   'blue': #2e7de9,
   'cyan': #007197,
-  'green': #587539,
-  'green1': #387068,
-  'magenta': #9854f1,
   'magenta2': #d20065,
-  'orange': #b15c00,
-  'purple': #7847bd,
   'red': #f52a65,
   'yellow': #8c6c3e,
 );
@@ -367,37 +182,11 @@ $tokyo-night-night: (
   'fg': #c0caf5,
   'fg_dark': #a9b1d6,
   'fg_gutter': #3b4261,
-  'comment': #565f89,
-  'dark3': #545c7e,
-  'dark5': #737aa2,
   'blue': #7aa2f7,
   'cyan': #7dcfff,
-  'green': #9ece6a,
-  'green1': #73daca,
-  'magenta': #bb9af7,
   'magenta2': #ff007c,
-  'orange': #ff9e64,
-  'purple': #9d7cd8,
   'red': #f7768e,
   'yellow': #e0af68,
-);
-$tokyo-night-accents: (
-  'teal': 'green1',
-  'cyan': 'cyan',
-  'sky': 'cyan',
-  'blue': 'blue',
-  'indigo': 'purple',
-  'violet': 'magenta',
-  'purple': 'magenta',
-  'fuchsia': 'magenta',
-  'pink': 'magenta2',
-  'rose': 'red',
-  'red': 'red',
-  'orange': 'orange',
-  'amber': 'yellow',
-  'yellow': 'yellow',
-  'green': 'green',
-  'emerald': 'green',
 );
 $tokyo-night-semantic: (
   'paper': 'bg',
@@ -405,275 +194,157 @@ $tokyo-night-semantic: (
   'muted': 'fg_dark',
   'border': 'fg_gutter',
   'accent': 'blue',
-  'accent-strong': 'magenta',
   'accent-cyan': 'cyan',
   'accent-warm': 'yellow',
   'accent-danger': 'red',
   'pink': 'magenta2',
-  'decor': 'magenta',
 );
 $tokyo-night-light: theme-map(
   $tokyo-night-day,
-  light,
   map.merge(
     $tokyo-night-semantic,
     (
       'surface': 'bg',
       'surface-raised': 'bg',
-      'surface-muted': 'bg_dark',
-      'muted': color.mix(map.get($tokyo-night-night, 'bg_dark'), map.get($tokyo-night-day, 'fg_dark'), 25%),
+      'muted': blend(map.get($tokyo-night-night, 'bg_dark'), map.get($tokyo-night-day, 'fg_dark'), 25%),
       'night': map.get($tokyo-night-night, 'bg_dark'),
-      'on-night': map.get($tokyo-night-night, 'fg'),
-      'hero-start': map.get($tokyo-night-night, 'bg'),
-      'hero-mid': map.get($tokyo-night-night, 'bg_highlight'),
       'white': 'bg',
       'black': map.get($tokyo-night-night, 'bg_dark'),
     )
-  ),
-  ('bg', 'bg_dark', 'bg_highlight', 'fg_gutter', 'dark3', 'comment', 'fg_dark', 'fg', 'fg', 'fg', 'fg'),
-  $tokyo-night-accents
+  )
 );
 $tokyo-night-dark: theme-map(
   $tokyo-night-night,
-  dark,
   map.merge(
     $tokyo-night-semantic,
     (
       'surface': 'bg_dark',
       'surface-raised': 'bg_highlight',
-      'surface-muted': 'bg_dark',
       'night': 'bg_dark',
-      'on-night': 'fg',
-      'hero-start': 'bg_dark',
-      'hero-mid': 'bg_highlight',
       'white': 'fg',
       'black': #000000,
     )
-  ),
-  ('fg', 'fg', 'fg', 'fg', 'fg_dark', 'dark5', 'comment', 'fg_gutter', 'bg_highlight', 'bg', 'bg_dark'),
-  $tokyo-night-accents
+  )
 );
 @include theme-tokens('tokyo-night', $tokyo-night-light, $tokyo-night-dark);
 
-// --- Gruvbox -------------------------------------------------------------------
-// morhetz/gruvbox, medium contrast. Vim roles: fg1 on bg0 for Normal text, fg0
-// for emphasis, gray for comments, bg1-bg3 for raised rows and lines. Light mode
-// uses the faded accents and dark mode the bright ones, as upstream does.
-// Secondary text is fg3: fg4 is 4.29:1 on light bg0 and 4.17:1 on dark bg1.
+// --- Gruvbox -----------------------------------------------------------------
+// morhetz/gruvbox, medium contrast.
 $gruvbox: (
   'dark0_hard': #1d2021,
   'dark0': #282828,
   'dark1': #3c3836,
   'dark2': #504945,
   'dark3': #665c54,
-  'dark4': #7c6f64,
-  'gray': #928374,
   'light0_hard': #f9f5d7,
   'light0': #fbf1c7,
   'light1': #ebdbb2,
   'light2': #d5c4a1,
   'light3': #bdae93,
-  'light4': #a89984,
   'bright_red': #fb4934,
-  'bright_green': #b8bb26,
   'bright_yellow': #fabd2f,
   'bright_blue': #83a598,
   'bright_purple': #d3869b,
   'bright_aqua': #8ec07c,
-  'bright_orange': #fe8019,
-  'neutral_purple': #b16286,
   'faded_red': #9d0006,
-  'faded_green': #79740e,
   'faded_yellow': #b57614,
   'faded_blue': #076678,
   'faded_purple': #8f3f71,
   'faded_aqua': #427b58,
-  'faded_orange': #af3a03,
 );
 $gruvbox-light: theme-map(
   $gruvbox,
-  light,
   (
     'paper': 'light0',
     'surface': 'light0_hard',
     'surface-raised': 'light0_hard',
-    'surface-muted': 'light1',
     'ink': 'dark1',
     'muted': 'dark3',
     'border': 'light2',
     'night': 'dark0_hard',
-    'on-night': 'light0',
     'accent': 'faded_blue',
-    'accent-strong': 'faded_purple',
     'accent-cyan': 'faded_aqua',
     'accent-warm': 'faded_yellow',
     'accent-danger': 'faded_red',
     'pink': 'faded_purple',
-    'hero-start': 'dark0_hard',
-    'hero-mid': 'dark1',
-    'decor': 'neutral_purple',
     'white': 'light0_hard',
     'black': 'dark0_hard',
-  ),
-  ('light0_hard', 'light0', 'light1', 'light2', 'light3', 'gray', 'dark3', 'dark1', 'dark1', 'dark0', 'dark0'),
-  (
-    'teal': 'faded_aqua',
-    'cyan': 'faded_blue',
-    'sky': 'faded_blue',
-    'blue': 'faded_blue',
-    'indigo': 'faded_purple',
-    'violet': 'faded_purple',
-    'purple': 'faded_purple',
-    'fuchsia': 'faded_purple',
-    'pink': 'faded_purple',
-    'rose': 'faded_purple',
-    'red': 'faded_red',
-    'orange': 'faded_orange',
-    'amber': 'faded_yellow',
-    'yellow': 'faded_yellow',
-    'green': 'faded_green',
-    'emerald': 'faded_aqua',
   )
 );
 $gruvbox-dark: theme-map(
   $gruvbox,
-  dark,
   (
     'paper': 'dark0',
     'surface': 'dark0_hard',
     'surface-raised': 'dark1',
-    'surface-muted': 'dark0_hard',
     'ink': 'light1',
     'muted': 'light3',
     'border': 'dark2',
     'night': 'dark0_hard',
-    'on-night': 'light1',
     'accent': 'bright_blue',
-    'accent-strong': 'bright_purple',
     'accent-cyan': 'bright_aqua',
     'accent-warm': 'bright_yellow',
     'accent-danger': 'bright_red',
     'pink': 'bright_purple',
-    'hero-start': 'dark0_hard',
-    'hero-mid': 'dark1',
-    'decor': 'bright_purple',
     'white': 'light0',
     'black': #000000,
-  ),
-  ('light0', 'light0', 'light1', 'light1', 'light3', 'gray', 'dark4', 'dark3', 'dark2', 'dark1', 'dark0'),
-  (
-    'teal': 'bright_aqua',
-    'cyan': 'bright_blue',
-    'sky': 'bright_blue',
-    'blue': 'bright_blue',
-    'indigo': 'bright_purple',
-    'violet': 'bright_purple',
-    'purple': 'bright_purple',
-    'fuchsia': 'bright_purple',
-    'pink': 'bright_purple',
-    'rose': 'bright_purple',
-    'red': 'bright_red',
-    'orange': 'bright_orange',
-    'amber': 'bright_yellow',
-    'yellow': 'bright_yellow',
-    'green': 'bright_green',
-    'emerald': 'bright_aqua',
   )
 );
 @include theme-tokens('gruvbox', $gruvbox-light, $gruvbox-dark);
 
-// --- Solarized -----------------------------------------------------------------
-// altercation/solarized. Usage notes: light mode is base3 background, base2
-// highlights, base00 body text, base01 emphasis, base1 comments; dark mode
-// inverts to base03, base02, base0, base1, base01. Use the emphasis tones
-// for text, adjusted to retain 4.5:1 contrast on raised surfaces.
+// --- Solarized ---------------------------------------------------------------
+// altercation/solarized.
 $solarized: (
   'base03': #002b36,
   'base02': #073642,
   'base01': #586e75,
-  'base00': #657b83,
-  'base0': #839496,
   'base1': #93a1a1,
   'base2': #eee8d5,
   'base3': #fdf6e3,
   'yellow': #b58900,
-  'orange': #cb4b16,
   'red': #dc322f,
   'magenta': #d33682,
-  'violet': #6c71c4,
   'blue': #268bd2,
   'cyan': #2aa198,
-  'green': #859900,
-);
-$solarized-accents: (
-  'teal': 'cyan',
-  'cyan': 'cyan',
-  'sky': 'blue',
-  'blue': 'blue',
-  'indigo': 'violet',
-  'violet': 'violet',
-  'purple': 'violet',
-  'fuchsia': 'magenta',
-  'pink': 'magenta',
-  'rose': 'magenta',
-  'red': 'red',
-  'orange': 'orange',
-  'amber': 'yellow',
-  'yellow': 'yellow',
-  'green': 'green',
-  'emerald': 'green',
 );
 $solarized-semantic: (
   'night': 'base03',
-  'on-night': 'base1',
   'accent': 'blue',
-  'accent-strong': 'violet',
   'accent-cyan': 'cyan',
   'accent-warm': 'yellow',
   'accent-danger': 'red',
   'pink': 'magenta',
-  'hero-start': 'base03',
-  'hero-mid': 'base02',
-  'decor': 'magenta',
 );
 $solarized-light: theme-map(
   $solarized,
-  light,
   map.merge(
     $solarized-semantic,
     (
       'paper': 'base3',
       'surface': 'base2',
       'surface-raised': 'base3',
-      'surface-muted': 'base2',
       'ink': 'base03',
-      'muted': color.mix(map.get($solarized, 'base03'), map.get($solarized, 'base01'), 10%),
+      'muted': blend(map.get($solarized, 'base03'), map.get($solarized, 'base01'), 10%),
       'border': 'base2',
       'white': 'base3',
       'black': 'base03',
     )
-  ),
-  ('base3', 'base2', 'base2', 'base1', 'base1', 'base1', 'base00', 'base00', 'base01', 'base01', 'base01'),
-  $solarized-accents
+  )
 );
 $solarized-dark: theme-map(
   $solarized,
-  dark,
   map.merge(
     $solarized-semantic,
     (
       'paper': 'base03',
       'surface': 'base03',
       'surface-raised': 'base02',
-      'surface-muted': 'base03',
       'ink': 'base2',
       'muted': 'base1',
       'border': 'base02',
       'white': 'base1',
       'black': #000000,
     )
-  ),
-  ('base1', 'base1', 'base1', 'base0', 'base0', 'base01', 'base01', 'base02', 'base02', 'base03', 'base03'),
-  $solarized-accents
+  )
 );
 @include theme-tokens('solarized', $solarized-light, $solarized-dark);

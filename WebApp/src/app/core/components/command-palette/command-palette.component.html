@@ -1,6 +1,6 @@
 @if (isOpen()) {
   <div
-    class="command-palette-backdrop fixed inset-0 z-[100] flex items-start justify-center bg-[var(--color-night)]/40 px-4 pt-[min(10dvh,6rem)] backdrop-blur-md dark:bg-[var(--color-night)]/70"
+    class="command-palette-backdrop fixed inset-0 z-[100] flex items-start justify-center bg-(--color-night)/40 px-4 pt-[min(10dvh,6rem)] backdrop-blur-md dark:bg-(--color-night)/70"
     (click)="onBackdropClick($event)"
     role="presentation"
   >
@@ -83,7 +83,7 @@
                     kindGlyph[item.entry.kind]
                   }}</span>
                   <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="truncate text-sm font-medium">
+                    <span class="truncate text-sm font-semibold">
                       @for (seg of item.labelSegments; track $index) {
                         <span [class]="seg.matched ? 'text-(--color-link) font-semibold' : ''">{{ seg.text }}</span>
                       }

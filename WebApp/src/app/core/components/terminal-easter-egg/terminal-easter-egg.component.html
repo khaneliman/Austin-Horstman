@@ -1,19 +1,19 @@
 @if (dialogs.active() === 'terminal') {
   <div
-    class="term-backdrop fixed inset-0 z-[120] flex items-center justify-center bg-[var(--color-night)]/70 p-4 backdrop-blur-sm"
+    class="fixed inset-0 z-[120] flex items-center justify-center bg-(--color-night)/70 p-4 backdrop-blur-sm"
     (click)="onBackdropClick($event)"
     role="presentation"
   >
     <div
-      class="term-window artwork flex h-[28rem] max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-paper) font-mono text-sm text-(--color-link) shadow-2xl shadow-[color:var(--color-night)]/60"
+      class="term-window artwork flex h-[28rem] max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-paper) font-mono text-sm text-(--color-link) shadow-2xl shadow-(--color-night)/60"
       role="dialog"
       aria-modal="true"
       aria-label="Terminal"
     >
       <div class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
-        <span class="h-3 w-3 rounded-full bg-rose-500/80" aria-hidden="true"></span>
-        <span class="h-3 w-3 rounded-full bg-amber-400/80" aria-hidden="true"></span>
-        <span class="h-3 w-3 rounded-full bg-emerald-400/80" aria-hidden="true"></span>
+        <span class="h-3 w-3 rounded-full bg-(--color-accent-danger)/80" aria-hidden="true"></span>
+        <span class="h-3 w-3 rounded-full bg-(--color-accent-warm)/80" aria-hidden="true"></span>
+        <span class="h-3 w-3 rounded-full bg-(--color-accent-cyan)/80" aria-hidden="true"></span>
         <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-(--color-muted)"
           >khaneliman&#64;portfolio: ~</span
         >
@@ -51,7 +51,7 @@
           autocapitalize="off"
           autocorrect="off"
           spellcheck="false"
-          class="term-caret min-w-0 flex-1 bg-transparent placeholder:text-(--color-muted) focus:outline-none"
+          class="min-w-0 flex-1 bg-transparent placeholder:text-(--color-muted) focus:outline-none"
           placeholder="type a command…"
           aria-label="Terminal command input"
         />

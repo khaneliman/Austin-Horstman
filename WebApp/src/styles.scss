@@ -1,11 +1,10 @@
 @use 'tailwindcss';
-@use 'palettes';
 @use 'themes';
 @use 'type';
 @use 'layout';
 
 /* Dark mode variant configuration for Tailwind v4 */
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
