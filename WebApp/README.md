@@ -23,6 +23,20 @@ bun run check          # lint, format check, and tests with coverage
 
 See the [repository README](../README.md) for Docker and deployment.
 
+## Orbit on /now
+
+Orbit loads a [dated snapshot](src/app/now/merges.json) of
+[merged public pull requests authored by khaneliman](https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Akhaneliman&type=pullrequests),
+including personal repositories. It does not query GitHub in the browser. The
+[metrics job](../.github/workflows/update-github-metrics.yml) counts four selected
+repositories for other pages and does not refresh Orbit.
+
+When refreshing the snapshot, sort repositories by merge count and list merges newest
+first as `[repository index, PR number, UTC merge date, title]`. Update the snapshot date
+with the rows. [Featured stories](src/app/now/orbit-stories.ts) and
+[case study highlights](src/app/shared/data/selected-pull-requests.ts) use repository
+names and PR numbers, not indices. Run `bun test src/app/now` to check the joins and dates.
+
 ## Production browser smoke checks
 
 The Chromium suite serves the production build through the real `nginx.conf`,

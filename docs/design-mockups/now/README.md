@@ -15,11 +15,7 @@ repository, pull request and portfolio links open their real destinations.
   Home to reset the camera, or / to find any repository. Hide labels to pick small targets.
   Select a year on a project's activity chart to browse its merges for that year.
 
-The [Orbit dataset](../../../WebApp/src/app/now/merges.json) is a dated snapshot of
-[public merged pull requests by khaneliman](https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Akhaneliman&type=pullrequests),
-including personal repositories. Repository names are ordered by merge count. Rows are newest
-first: repository index, pull request number, UTC merge date and title. This is not a count of
-commits, issues or reviews. The mockup does not update the production counter.
-
-The mockup and the Angular page share the snapshot, editorial picks and case-study notes.
-The picks let smaller projects be featured regardless of merge volume.
+The mockup and the Angular page share the [Orbit renderer](../../../WebApp/src/app/now/orbit-renderer.ts),
+[public merge snapshot and editorial picks](../../../WebApp/README.md#orbit-on-now).
+The picks let smaller projects be featured regardless of merge volume. On the Angular
+page, `/` opens site search. Use **Find a repo** to search within Orbit.
