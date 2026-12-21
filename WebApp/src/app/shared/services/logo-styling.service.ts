@@ -19,20 +19,4 @@ export class LogoStylingService {
         return '#ffffff';
     }
   }
-
-  /**
-   * Get CSS classes for logo background
-   */
-  getLogoBackgroundClasses(logoBackground: 'white' | 'black' | 'dark' | undefined): string {
-    switch (logoBackground) {
-      case 'white':
-        return 'bg-white';
-      case 'black':
-        return 'bg-black';
-      case 'dark':
-        return 'bg-gray-900';
-      default:
-        return 'bg-white';
-    }
-  }
 }

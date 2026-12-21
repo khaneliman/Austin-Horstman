@@ -29,12 +29,6 @@ export interface CompanyInfo {
   department?: string;
   acquisitionChain?: readonly AcquisitionEntry[];
   acquiredBy?: AcquisitionSuccessor;
-  colorScheme: {
-    theme: string;
-    primary: string;
-    secondary: string;
-    accent: string;
-  };
   projectLabel?: string;
   description: string;
   achievements?: readonly string[];
@@ -82,12 +76,6 @@ export const COMPANIES = {
         position: 'Software Engineer',
       },
     ],
-    colorScheme: {
-      theme: 'nri',
-      primary: 'blue-500',
-      secondary: 'indigo-600',
-      accent: 'sky-600',
-    },
     description:
       'I joined Skyline Technologies in 2017 and stayed through two acquisitions, first by Core BTS and then by NRI-NA. I progressed from Software Engineer to Senior Software Engineer and then Solution Architect. At NRI-NA, my work has included replacing legacy insurance applications and helping underwriters review submissions.',
     achievements: [
@@ -138,12 +126,6 @@ export const COMPANIES = {
       companyId: 'nri-na',
       acquisitionDate: '2025-04',
     },
-    colorScheme: {
-      theme: 'green',
-      primary: 'emerald-600',
-      secondary: 'teal-500',
-      accent: 'green-500',
-    },
     description:
       'I continued as a Software Engineer when Core BTS acquired Skyline Technologies in January 2021. Core BTS promoted me to Senior Software Engineer in January 2022. I stayed on through the NRI-NA acquisition in April 2025.',
     achievements: [
@@ -180,12 +162,6 @@ export const COMPANIES = {
       companyId: 'corebts',
       acquisitionDate: '2021-01',
     },
-    colorScheme: {
-      theme: 'blue',
-      primary: 'blue-800',
-      secondary: 'sky-400',
-      accent: 'cyan-500',
-    },
     description:
       'I worked on mobile apps, public websites and reporting tools for Skyline clients. I built forms for comparing health plans and finding doctors, converted school reports to Angular and worked on rebate processing and database deployments for Express Scripts.',
     experienceRoute: '/experience/skyline',
@@ -213,12 +189,6 @@ export const COMPANIES = {
     dateStart: '2015-05',
     dateEnd: '2017-10',
     department: 'IT Department',
-    colorScheme: {
-      theme: 'red',
-      primary: 'red-600',
-      secondary: 'orange-600',
-      accent: 'yellow-600',
-    },
     projectLabel: 'Tools Built',
     description:
       "As a Programmer at West, I built tools to find client databases and check SSIS job schedules. I extended my supervisor's OnContact Quick Launch tool to clear caches and switch database settings for CRM developers. I later brought both search tools and work requests into one ASP.NET MVC portal.",
@@ -244,12 +214,6 @@ export const COMPANIES = {
     dateStart: '2013-08',
     dateEnd: '2015-07',
     department: 'Geek Squad Services',
-    colorScheme: {
-      theme: 'orange',
-      primary: 'orange-800',
-      secondary: 'gray-900',
-      accent: 'orange-600',
-    },
     description:
       'As an Advanced Repair Agent, I built a C# desktop app to track sales and budgets for our Geek Squad team. I used WPF and SQL Server so our manager could import corporate budgets and export sales reports by employee or date range.',
     experienceRoute: '/experience/bestbuy',
@@ -265,32 +229,4 @@ export function getCompanyWithTenure(id: keyof typeof COMPANIES): CompanyInfo & 
 
 export function getAllCompanies(): CompanyInfo[] {
   return Object.values(COMPANIES);
-}
-
-// Derive card status based on career progression
-export function getResumeCardStatus(
-  companyId: keyof typeof COMPANIES
-): 'success' | 'primary' | 'warning' | 'danger' | 'info' {
-  // Career progression order (most recent to oldest)
-  const careerOrder: (keyof typeof COMPANIES)[] = ['nri-na', 'corebts', 'skyline', 'west', 'bestbuy'];
-  const index = careerOrder.indexOf(companyId);
-
-  if (index === 0) return 'success'; // Current role
-  if (index === 1) return 'primary'; // Recent role
-  if (index <= 3) return 'primary'; // Mid-career roles
-  return 'warning'; // Early career role
-}
-
-// For professional projects grid compatibility
-export function getCompaniesForProfessionalGrid() {
-  return getAllCompanies().map((company) => ({
-    title: `${company.displayName} Projects`,
-    description: company.description.split('.')[0], // First sentence for brevity
-    company: company.displayName,
-    route: company.experienceRoute,
-    logo: company.logoSrc,
-    theme: company.colorScheme.theme,
-    logoBackground: company.logoBackground,
-    projects: [], // Will be populated by project data separately
-  }));
 }

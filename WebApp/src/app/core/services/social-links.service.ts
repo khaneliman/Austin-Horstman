@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { SocialLink } from '../../shared/types';
 
 export const SOCIAL_PROFILES = {
-  twitterHandle: '@khaneliman12',
   links: {
     facebook: 'https://facebook.com/khaneliman',
     twitter: 'https://twitter.com/khaneliman12',
@@ -53,7 +52,7 @@ export class SocialLinksService {
     {
       platform: 'linkedin',
       link: SOCIAL_PROFILES.links.linkedin,
-      iconName: 'bootstrapLinkedin',
+      iconName: 'linkedinIcon',
       tooltip: 'Connect on LinkedIn',
     },
   ] satisfies SocialLink[];
@@ -64,9 +63,5 @@ export class SocialLinksService {
 
   getNavSocialLinks(): SocialLink[] {
     return this.socialLinks.filter((site) => SocialLinksService.navPlatforms.has(site.platform));
-  }
-
-  getStructuredDataLinks(): string[] {
-    return [SOCIAL_PROFILES.links.linkedin, SOCIAL_PROFILES.links.github, SOCIAL_PROFILES.links.gitlab];
   }
 }

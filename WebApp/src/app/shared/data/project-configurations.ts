@@ -9,26 +9,23 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     title: 'Accident & Health',
     description:
       'A new agent-facing quote interface that aims to reuse Underwriting Workbench backend ingestion and extraction to pre-populate quotes for insurance agents.',
-    casePanel: { eyebrow: 'New', title: 'Agent-facing quote workflow', status: 'In development' },
+    casePanel: { status: 'In development' },
     technologies: PROJECT_DETAILS['accident-health'].technologies,
-    quickStats: [{ label: 'Role', value: 'UI team', icon: 'heroUserGroup' }],
+    quickStats: [{ label: 'Role', value: 'UI team' }],
     overview: {
       title: 'Project Overview',
       content:
         'Accident & Health is a new effort building on the approach used for Underwriting Workbench and FarmLink, with a new UI and design path. Unlike the underwriter-facing Workbench, this interface is for insurance agents.',
-      icon: 'heroDocumentText',
     },
     features: [
       {
         title: 'Quote pre-population',
         description:
           'Aims to reuse the underlying Underwriting Workbench backend ingestion and extraction to pre-populate quotes for insurance agents.',
-        icon: 'heroDocumentText',
       },
       {
         title: 'UI integration',
         description: 'Austin is on the UI team integrating the new design and backends.',
-        icon: 'heroComputerDesktop',
       },
     ],
     showQuickStats: true,
@@ -42,8 +39,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'skyline',
     title: 'Renaissance Learning',
     quickStats: [
-      { label: 'Dates', value: 'Apr–Jul 2018', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
+      { label: 'Dates', value: 'Apr–Jul 2018' },
+      { label: 'Role', value: 'Software Engineer' },
     ],
     overview: {
       title: 'Moving reports to Angular',
@@ -63,8 +60,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'west',
     title: 'OnContact Quick Launch',
     quickStats: [
-      { label: 'Year', value: '2016', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Programmer', icon: 'heroCodeBracket' },
+      { label: 'Year', value: '2016' },
+      { label: 'Role', value: 'Programmer' },
     ],
     overview: {
       title: 'Switching between client databases',
@@ -84,8 +81,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'west',
     title: 'West IT Portal',
     quickStats: [
-      { label: 'Year', value: '2017', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Programmer', icon: 'heroCodeBracket' },
+      { label: 'Year', value: '2017' },
+      { label: 'Role', value: 'Programmer' },
     ],
     overview: {
       title: 'Bringing desktop tools to the web',
@@ -109,8 +106,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'west',
     title: 'Database and SSIS Job Search',
     quickStats: [
-      { label: 'Year', value: '2016', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Programmer', icon: 'heroCodeBracket' },
+      { label: 'Year', value: '2016' },
+      { label: 'Role', value: 'Programmer' },
     ],
     overview: {
       title: 'Searching across servers',
@@ -133,8 +130,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'bestbuy',
     title: 'Geek Squad Stat Tracker',
     quickStats: [
-      { label: 'Year', value: '2015', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Advanced Repair Agent', icon: 'heroUser' },
+      { label: 'Year', value: '2015' },
+      { label: 'Role', value: 'Advanced Repair Agent' },
     ],
     overview: {
       title: 'Tracking sales against the budget',
@@ -244,37 +241,32 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
       'GPT-5.4',
     ],
     quickStats: [
-      { label: 'Delivery Time', value: '11mo', icon: 'heroClock' },
-      { label: 'Original Estimate', value: '3-4yr', icon: 'heroCalendarDays' },
-      { label: 'License Savings', value: '$500K+/yr', icon: 'heroBanknotes' },
-      { label: 'Parity Target', value: '100%', icon: 'heroCheckCircle' },
+      { label: 'Delivery Time', value: '11mo' },
+      { label: 'Original Estimate', value: '3-4yr' },
+      { label: 'License Savings', value: '$500K+/yr' },
+      { label: 'Parity Target', value: '100%' },
     ],
     overview: {
       title: 'Project Overview',
       content:
         'For SECURA Insurance, I led and built an agent-assisted modernization workflow that migrated legacy MuleSoft services into custom .NET APIs. The project combined deep legacy analysis, generated system documentation, feature-parity implementation, and a new automated unit test foundation so the team could replace the MuleSoft runtime with maintainable internal services.',
-      icon: 'heroComputerDesktop',
     },
     features: [
       {
         title: 'Agentic Legacy Analysis',
         description: 'LLM agents analyzed MuleSoft flows, dependencies, payload contracts, and integration behavior',
-        icon: 'heroDocumentArrowUp',
       },
       {
         title: 'Feature-Parity .NET APIs',
         description: 'Migrated legacy integration behavior into custom .NET APIs with explicit parity tracking',
-        icon: 'heroArrowPathRoundedSquare',
       },
       {
         title: 'MCP Migration Tooling',
         description: 'Built MCP servers, skills, and commands to automate repository inspection and migration work',
-        icon: 'heroRectangleStack',
       },
       {
         title: 'New Regression Safety Net',
         description: 'Added unit tests around migrated behavior where the legacy system had no equivalent coverage',
-        icon: 'heroChartBarSquare',
       },
     ],
     technicalDetails: [
@@ -282,19 +274,16 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
         title: 'Agentic Migration System',
         content:
           'Started with a custom TypeScript application using the model SDKs, o4-mini, and prompt orchestration available at the beginning of 2025, then migrated the workflow into Claude Code and Codex CLI as the tooling matured. Created LLM agents, reusable skills, custom prompts, commands, and MCP servers that could inspect MuleSoft repositories, summarize flows, identify dependencies, map data transformations, and produce implementation guidance.',
-        icon: 'heroCog6Tooth',
       },
       {
         title: '.NET API Migration',
         content:
           'Translated MuleSoft HTTP listeners, flows, sub-flows, connector behavior, and error handling into custom .NET APIs with clear service boundaries. The migration preserved externally visible behavior while replacing MuleSoft-specific runtime concerns with maintainable .NET implementation patterns.',
-        icon: 'heroArrowPathRoundedSquare',
       },
       {
         title: 'Documentation and Test Coverage',
         content:
           'Produced full analysis documentation explaining how the legacy systems worked before migration, including endpoint behavior, orchestration logic, data transformations, dependencies, and operational assumptions. Added unit tests for the new APIs to create regression coverage the original MuleSoft implementation did not have.',
-        icon: 'heroComputerDesktop',
       },
     ],
     specialSections: [
@@ -302,8 +291,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
         title: 'Model and Workflow Evolution',
         content:
           'The project followed the 2025 model lifecycle from early o4-mini and Claude Sonnet 3.7 usage to Claude Sonnet 4.5, then shifted into GPT-5.3 Codex and GPT-5.4 as those became stronger for repository-scale implementation. The team used a repeatable analyze, document, implement, and verify loop where agents performed legacy discovery, engineers reviewed the findings, .NET APIs were implemented against documented behavior, and tests verified feature parity before rollout.',
-        icon: 'heroBeaker',
-        type: 'text',
       },
     ],
     impact:
@@ -335,56 +322,48 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
       'Extended a 90-day proof of concept into a longer-term project that converts emailed submissions into structured, enriched records for underwriter review.',
     technologies: PROJECT_DETAILS['underwriting-workbench'].technologies,
     quickStats: [
-      { label: 'Initial Scope', value: '90-day POC', icon: 'heroClock' },
-      { label: 'Delivery', value: 'Long-term', icon: 'heroArrowPath' },
-      { label: 'Intake', value: 'Email + files', icon: 'heroDocumentArrowUp' },
-      { label: 'Review', value: 'Underwriter', icon: 'heroUser' },
+      { label: 'Initial Scope', value: '90-day POC' },
+      { label: 'Delivery', value: 'Long-term' },
+      { label: 'Intake', value: 'Email + files' },
+      { label: 'Review', value: 'Underwriter' },
     ],
     overview: {
       title: 'Project Overview',
       content:
         'SECURA Insurance relied on spreadsheets, emailed forms and attachments, manual data entry, and manual approval steps for underwriting intake. A small team designed and implemented a new application with front-end and API layers, structured submission data, and an underwriter review workflow.',
-      icon: 'heroClipboardDocumentList',
     },
     features: [
       {
         title: 'Automated Submission Intake',
         description: 'Processes forms and attachments received through email instead of relying on manual data entry',
-        icon: 'heroDocumentArrowUp',
       },
       {
         title: 'AI Classification',
         description: 'Parses submitted form text and stores the extracted values as structured application data',
-        icon: 'heroSparkles',
       },
       {
         title: 'Underwriter Review',
         description: 'Presents classified data for an underwriter to review and correct before it moves forward',
-        icon: 'heroUser',
       },
       {
         title: 'Data Enrichment',
         description: 'Retrieves data from external endpoints and uses AI-assisted normalization to align the results',
-        icon: 'heroCloudArrowDown',
       },
     ],
     technicalDetails: [
       {
         title: 'AI-Assisted Application Delivery',
         content: 'The team used AI to help design and implement the application front end and API layers.',
-        icon: 'heroCodeBracket',
       },
       {
         title: 'Classification Pipeline',
         content:
           'The ingestion workflow parses text from emailed forms and attachments, classifies the submitted information, and persists it in a structured format. The workbench then exposes the record for human review and correction.',
-        icon: 'heroCircleStack',
       },
       {
         title: 'Enrichment and Normalization',
         content:
           'A later workflow retrieves supporting information from multiple external endpoints. AI-assisted normalization converts inconsistent source data into a consistent representation for the underwriter.',
-        icon: 'heroArrowPathRoundedSquare',
       },
     ],
     specialSections: [
@@ -392,8 +371,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
         title: 'Proof of Concept to Long-Term Delivery',
         content:
           'The work began as a 90-day proof of concept with a small team. It continued as a longer-term modernization effort focused on reducing spreadsheet handling, manual data entry, and manual-processing costs.',
-        icon: 'heroRocketLaunch',
-        type: 'text',
       },
     ],
     impact:
@@ -425,38 +402,33 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
       'Delivered the complete browser-based front end in 90 days and passed all 1,369 parity tests without changing a single rating result.',
     technologies: [...PROJECT_DETAILS['farmlink-modernization'].technologies, 'Requirements Mapping'],
     quickStats: [
-      { label: 'Delivery Time', value: '90 days', icon: 'heroClock' },
-      { label: 'Core Team', value: '6 people', icon: 'heroUserGroup' },
-      { label: 'Parity Tests', value: '1,369', icon: 'heroCheckCircle' },
-      { label: 'Recognition', value: '2026 Impact Award', icon: 'heroStar' },
+      { label: 'Delivery Time', value: '90 days' },
+      { label: 'Core Team', value: '6 people' },
+      { label: 'Parity Tests', value: '1,369' },
+      { label: 'Recognition', value: '2026 Impact Award' },
     ],
     overview: {
       title: 'Project Overview',
       content:
         "SECURA Insurance needed to replace FarmLink's 40-year-old desktop front end, which had limited documentation, Windows 11 compatibility issues, and heavy reliance on institutional knowledge. A six-person core team delivered the browser-based replacement in 90 days. Full-solution validation passed 1,369 of 1,369 parity tests without changing a single rating result.",
-      icon: 'heroComputerDesktop',
     },
     features: [
       {
         title: 'AI-Assisted Discovery',
         description: 'Documented legacy behavior and mapped requirements from a system with limited documentation',
-        icon: 'heroDocumentArrowUp',
       },
       {
         title: 'Front-End Parity',
         description: 'Delivered quote search, policy views, underwriting screens, and rating integration in Blazor',
-        icon: 'heroArrowPathRoundedSquare',
       },
       {
         title: 'Existing System Integration',
         description:
           'Connected the new web application to the existing rating engine and quote and policy data services',
-        icon: 'heroLink',
       },
       {
         title: 'Parity Validation',
         description: 'Passed all 1,369 automated tests without changing a single rating result',
-        icon: 'heroCheckCircle',
       },
     ],
     technicalDetails: [
@@ -464,27 +436,22 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
         title: 'AI-Assisted Delivery Workflow',
         content:
           'The team used AI agents for code generation, requirements extraction, and validation, with Azure DevOps managing the backlog. Custom skills and plugins supported migration work and reviews while engineers maintained human oversight of AI-generated output.',
-        icon: 'heroCog6Tooth',
       },
       {
         title: 'Blazor Front-End Rewrite',
         content:
           "Replaced FarmLink's desktop front end with a browser-based Blazor and .NET application. The new application preserved the insurer's existing rating engine and quote and policy data services.",
-        icon: 'heroCodeBracket',
       },
       {
         title: 'Delivery Pace',
         content:
           'Reached the document-generation stage within roughly 25 business days and completed all major user-interface areas by day 40. Ongoing demonstrations and validation guided each successive sprint.',
-        icon: 'heroChartBarSquare',
       },
     ],
     specialSections: [
       {
         title: 'Recognition',
         content: 'The FarmLink modernization received a 2026 Insurance Technology Impact Award.',
-        icon: 'heroStar',
-        type: 'text',
       },
     ],
     impact:
@@ -518,28 +485,23 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
       title: 'Project Overview',
       content:
         'Built a React/Remix web application that helps NRI-NA tax analysts efficiently evaluate tax document relevance and generate standardized business impact summaries. The tool uses Azure OpenAI to analyze tax authority documents and determine their applicability to NRI-NA operations with confidence scoring and structured analysis.',
-      icon: 'heroSparkles',
     },
     features: [
       {
         title: 'PDF Document Processing',
         description: 'Structured text extraction from tax authority PDFs',
-        icon: 'heroDocumentText',
       },
       {
         title: 'Azure OpenAI Integration',
         description: 'AI-powered relevance analysis with confidence scoring',
-        icon: 'heroSparkles',
       },
       {
         title: 'Zod Schema Validation',
         description: 'Structured AI responses with type safety',
-        icon: 'heroShieldCheck',
       },
       {
         title: 'NRI-NA Profile Matching',
         description: 'Operational profile matching across jurisdictions',
-        icon: 'heroScale',
       },
     ],
     technicalDetails: [
@@ -547,19 +509,16 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
         title: 'Document Processing & Analysis',
         content:
           'Built with React/Remix architecture using modern web technologies for efficient tax document processing. Uses pdf-parse and pdfjs-dist libraries to extract structured text content from tax authority PDFs. Designed to run locally with direct access to folder-based document collections. Leverages Azure OpenAI GPT models for intelligent document relevance analysis.',
-        icon: 'heroCog6Tooth',
       },
       {
         title: 'AI-Powered Relevance Analysis',
         content:
           "Implements structured AI analysis using Zod schema validation for consistent, reliable results. Analyzes each document against NRI-NA's operational footprint including office locations, business activities, and corporate structure. Provides HIGH/MEDIUM/LOW confidence levels with detailed reasoning chains. Uses Zod schemas to ensure consistent AI response format with type safety. Creates standardized business-focused summaries with citations to source documents.",
-        icon: 'heroScale',
       },
       {
         title: 'Tax Analyst Workflow',
         content:
           'Designed for tax professionals to efficiently process multiple documents with comprehensive analysis. Processes entire folders of tax documents from various state and federal authorities. Uses detailed company profile to evaluate relevance across geographic jurisdictions and business activities. Generates detailed impact summaries and overall tax impact reports for management review.',
-        icon: 'heroDocumentText',
       },
     ],
     impact:
@@ -579,9 +538,9 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     description: 'ClearTrend is an investment research application. I worked on image management for its website.',
     technologies: PROJECT_DETAILS.cleartrend.technologies,
     quickStats: [
-      { label: 'Year', value: '2018', icon: 'heroCalendarDays' },
-      { label: 'Industry', value: 'Finance', icon: 'heroChartBar' },
-      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
+      { label: 'Year', value: '2018' },
+      { label: 'Industry', value: 'Finance' },
+      { label: 'Role', value: 'Software Engineer' },
     ],
     overview: {
       title: 'Reusable image controls',
@@ -601,8 +560,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'skyline',
     title: 'Express Scripts',
     quickStats: [
-      { label: 'Started', value: 'Nov 2018', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
+      { label: 'Started', value: 'Nov 2018' },
+      { label: 'Role', value: 'Software Engineer' },
     ],
     overview: {
       title: 'Updating the rebate applications',
@@ -634,8 +593,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'skyline',
     title: 'J.J. Keller',
     quickStats: [
-      { label: 'Dates', value: 'Oct 2017–Mar 2018', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
+      { label: 'Dates', value: 'Oct 2017–Mar 2018' },
+      { label: 'Role', value: 'Software Engineer' },
     ],
     overview: {
       title: 'An electronic logbook for drivers',
@@ -662,8 +621,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'skyline',
     title: 'Mile of Music',
     quickStats: [
-      { label: 'Dates', value: 'Mar–Aug 2018', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
+      { label: 'Dates', value: 'Mar–Aug 2018' },
+      { label: 'Role', value: 'Software Engineer' },
     ],
     overview: {
       title: 'Music and festival updates',
@@ -683,8 +642,8 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     companyKey: 'skyline',
     title: 'Network Health',
     quickStats: [
-      { label: 'Dates', value: 'Aug–Oct 2018', icon: 'heroCalendarDays' },
-      { label: 'Role', value: 'Software Engineer', icon: 'heroCodeBracket' },
+      { label: 'Dates', value: 'Aug–Oct 2018' },
+      { label: 'Role', value: 'Software Engineer' },
     ],
     overview: {
       title: 'Choosing a health plan',

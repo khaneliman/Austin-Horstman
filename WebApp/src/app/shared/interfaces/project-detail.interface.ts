@@ -1,26 +1,20 @@
 export interface QuickStat {
   label: string;
   value: string;
-  icon: string;
 }
 
 export interface Feature {
   title: string;
   description: string;
-  icon: string;
 }
 
 export interface CasePanelConfig {
-  eyebrow?: string;
-  title?: string;
   status?: string;
 }
 
 export interface ContentSection {
   title: string;
   content: string;
-  icon?: string;
-  type?: 'text' | 'html' | 'list';
   items?: string[];
 }
 

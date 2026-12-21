@@ -46,10 +46,8 @@ describe('Project Configurations', () => {
         config.quickStats.forEach((stat) => {
           expect(stat).toHaveProperty('label');
           expect(stat).toHaveProperty('value');
-          expect(stat).toHaveProperty('icon');
           expect(typeof stat.label).toBe('string');
           expect(typeof stat.value).toBe('string');
-          expect(typeof stat.icon).toBe('string');
         });
       }
     });
@@ -129,7 +127,7 @@ describe('Project Configurations', () => {
       expect(farmLink?.outcome).toContain('1,369 parity tests');
       expect(farmLink?.technologies).toContain('Agent Skills');
       expect(farmLink?.technologies).toContain('Custom Plugins');
-      expect(farmLink?.quickStats?.find((stat) => stat.label === 'Recognition')?.icon).toBe('heroStar');
+      expect(farmLink?.quickStats?.find((stat) => stat.label === 'Recognition')?.value).toBe('2026 Impact Award');
       expect(farmLink?.quickStats?.find((stat) => stat.label === 'Core Team')?.value).toBe('6 people');
       expect(farmLink?.specialSections?.find((section) => section.title === 'Recognition')?.content).toContain(
         '2026 Insurance Technology Impact Award'
@@ -161,7 +159,6 @@ it('records new Accident & Health work without an invented stack or results', ()
   const project = PROJECT_CONFIGURATIONS['accident-health'];
   expect(project?.companyKey).toBe('nri-na');
   expect(project?.casePanel?.status).toBe('In development');
-  expect(project?.casePanel?.eyebrow).toBe('New');
   expect(project?.technologies).toEqual([]);
   expect(project?.overview.content).toContain('Unlike the underwriter-facing Workbench');
   expect(project?.quickStats?.find((stat) => stat.label === 'Role')?.value).toBe('UI team');

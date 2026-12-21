@@ -59,8 +59,3 @@ export function getInterestedTechnologies(): TechnologySkill[] {
 export function getAllTechnologyNames(): string[] {
   return TECHNOLOGY_SKILLS.map((tech) => tech.name);
 }
-
-// Get technology by name
-export function getTechnologyByName(name: string): TechnologySkill | undefined {
-  return TECHNOLOGY_SKILLS.find((tech) => tech.name.toLowerCase() === name.toLowerCase());
-}

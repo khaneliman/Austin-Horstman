@@ -94,11 +94,7 @@
 </div>
 
 <ng-template #prose let-block>
-  @if (block.type === 'html') {
-    <div [innerHTML]="block.content"></div>
-  } @else {
-    <p>{{ block.content }}</p>
-  }
+  <p>{{ block.content }}</p>
   @if (block.items?.length) {
     <ul>
       @for (item of block.items; track item) {

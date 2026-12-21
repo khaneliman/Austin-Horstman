@@ -4,7 +4,6 @@ import {
   getInterestedTechnologies,
   getLearnedTechnologies,
   getProficientTechnologies,
-  getTechnologyByName,
   TECHNOLOGY_SKILLS,
 } from './technologies';
 
@@ -108,29 +107,6 @@ describe('Technologies Data', () => {
         expect(typeof name).toBe('string');
         expect(name.length).toBeGreaterThan(0);
       });
-    });
-  });
-
-  describe('getTechnologyByName', () => {
-    it('should find technology by exact name', () => {
-      const angular = getTechnologyByName('Angular');
-
-      expect(angular).toBeDefined();
-      expect(angular!.name).toBe('Angular');
-      expect(angular!.skillLevel).toBe(5);
-    });
-
-    it('should find technology by case-insensitive name', () => {
-      const typescript = getTechnologyByName('typescript');
-
-      expect(typescript).toBeDefined();
-      expect(typescript!.name).toBe('TypeScript');
-    });
-
-    it('should return undefined for non-existent technology', () => {
-      const nonExistent = getTechnologyByName('NonExistentTech');
-
-      expect(nonExistent).toBeUndefined();
     });
   });
 

@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import {
-  generateProfessionalProjectsGrid,
-  getProjectsForCompany,
-  getResumeProjectCards,
-  selectProjectCards,
-} from './projects';
+import { getAllCompanies } from './companies';
+import { getProjectsForCompany, getResumeProjectCards, selectProjectCards } from './projects';
 
 describe('Projects Data', () => {
   it('keeps the same Do It Best work under both company routes', () => {
@@ -40,19 +36,14 @@ describe('Projects Data', () => {
     expect(Array.isArray(skylineProjects)).toBe(true);
   });
 
-  it('should use geeksquad route paths for Best Buy project grid links', () => {
-    const projectsGrid = generateProfessionalProjectsGrid();
-    const bestBuyGrid = projectsGrid.find((company) => company.company === 'Best Buy Geek Squad');
-
-    expect(bestBuyGrid).toBeDefined();
-    expect(bestBuyGrid?.projects[0]?.route).toBe('/projects/professional/geeksquad/stat-tracker');
+  it('should use geeksquad route paths for Best Buy project links', () => {
+    const bestBuyProjects = getProjectsForCompany('bestbuy');
+    expect(bestBuyProjects[0]?.route).toBe('/projects/professional/geeksquad/stat-tracker');
   });
 
-  it('should route company grid calls to canonical experience pages', () => {
-    const projectsGrid = generateProfessionalProjectsGrid();
-
-    projectsGrid.forEach((company) => {
-      expect(company.route.startsWith('/experience/')).toBe(true);
+  it('should route companies to canonical experience pages', () => {
+    getAllCompanies().forEach((company) => {
+      expect(company.experienceRoute.startsWith('/experience/')).toBe(true);
     });
   });
 

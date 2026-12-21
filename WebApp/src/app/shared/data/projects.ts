@@ -1,4 +1,4 @@
-import { COMPANIES, getResumeCardStatus } from './companies';
+import { COMPANIES } from './companies';
 
 export interface ProjectInfo {
   name: string;
@@ -131,28 +131,12 @@ export function getProjectsForCompany(companyKey: keyof typeof COMPANIES): Proje
   }));
 }
 
-export function generateProfessionalProjectsGrid() {
-  return Object.values(COMPANIES)
-    .filter((company) => company.projects.length)
-    .map((company) => ({
-      title: `${company.displayName} Projects`,
-      description: company.description.split('.')[0] || company.description,
-      company: company.displayName,
-      route: company.experienceRoute,
-      logo: company.logoSrc,
-      theme: company.colorScheme.theme,
-      logoBackground: company.logoBackground,
-      projects: getProjectsForCompany(company.id).map(({ name, route }) => ({ name, route })),
-    }));
-}
-
 export function getResumeProjectCards() {
   return Object.values(COMPANIES).flatMap((company) =>
     getProjectsForCompany(company.id).map(({ name, route, description, technologies, isNew }) => ({
       id: route.slice('/projects/professional/'.length),
       title: name,
       company: company.displayName,
-      status: getResumeCardStatus(company.id),
       description,
       technologies,
       isNew,
