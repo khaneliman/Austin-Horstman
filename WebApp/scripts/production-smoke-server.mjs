@@ -41,14 +41,25 @@ await access(resolve('dist/web-app/browser/index.html'));
 await mkdir('tmp', { recursive: true });
 const scratch = await mkdtemp(resolve('tmp/production-smoke-'));
 const quote = (value) => '"' + value.replaceAll('\\', '\\\\').replaceAll('"', '\\"') + '"';
+const replaceOrThrow = (source, pattern, replacement, label) => {
+  const updated = source.replace(pattern, replacement);
+  if (updated === source) {
+    throw new Error(`Expected nginx.conf to match ${label}`);
+  }
+  return updated;
+};
 let config = await readFile('nginx.conf', 'utf8');
-config = config
-  .replace('http {', 'http {\n    access_log ' + quote(resolve(scratch, 'access.log')) + ';')
-  .replace('/tmp/nginx.pid', quote(resolve(scratch, 'nginx.pid')))
-  .replace('/etc/nginx/mime.types', quote(mime))
-  .replace('/usr/share/nginx/html', quote(resolve('dist/web-app/browser')))
-  .replace('listen       8080;', 'listen       127.0.0.1:' + port + ';')
-  .replaceAll(/\/tmp\/([a-z]+_temp)/g, (_, name) => quote(resolve(scratch, name)));
+config = replaceOrThrow(
+  config,
+  /\bhttp\s*\{/,
+  'http {\n    access_log ' + quote(resolve(scratch, 'access.log')) + ';',
+  'http block'
+);
+config = replaceOrThrow(config, /\/tmp\/nginx\.pid/, quote(resolve(scratch, 'nginx.pid')), 'pid path');
+config = replaceOrThrow(config, /\/etc\/nginx\/mime\.types/, quote(mime), 'mime.types path');
+config = replaceOrThrow(config, /\/usr\/share\/nginx\/html/, quote(resolve('dist/web-app/browser')), 'document root');
+config = replaceOrThrow(config, /\blisten\s+8080;/, 'listen       127.0.0.1:' + port + ';', 'listen directive');
+config = config.replaceAll(/\/tmp\/([a-z]+_temp)/g, (_, name) => quote(resolve(scratch, name)));
 const configPath = resolve(scratch, 'nginx.conf');
 await writeFile(configPath, config);
 const child = spawn(executable, ['-p', scratch + '/', '-c', configPath, '-e', 'stderr', '-g', 'daemon off;'], {

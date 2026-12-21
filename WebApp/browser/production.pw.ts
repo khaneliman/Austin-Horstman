@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
 
 const publicOrigin = 'https://austinhorstman.khaneliman.com';
@@ -8,11 +9,45 @@ test.afterEach(async ({ page }, testInfo) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+const pagesBlockingScripts = new WeakSet<Page>();
+
+async function withBlockedScripts(page: Page, action: () => Promise<void>) {
+  pagesBlockingScripts.add(page);
+  await page.route(/\.js(?:\?|$)/, (route) => route.abort());
+  try {
+    await action();
+  } finally {
+    await page.unroute(/\.js(?:\?|$)/);
+    pagesBlockingScripts.delete(page);
+  }
+}
+
 const runtimeTest = test.extend<{ runtimeErrors: string[] }>({
   runtimeErrors: [
-    async ({ page }, use) => {
+    async ({ page, baseURL }, use) => {
       const errors: string[] = [];
-      page.on('pageerror', (error) => errors.push(error.message));
+      const origin = baseURL ?? 'http://127.0.0.1';
+      page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+      page.on('console', (message) => {
+        if (message.type() === 'error') {
+          const text = message.text();
+          if (pagesBlockingScripts.has(page) && text.includes('ERR_FAILED')) return;
+          errors.push(`console.error: ${text}`);
+        }
+      });
+      page.on('requestfailed', (request) => {
+        const url = request.url();
+        if (!url.startsWith(origin)) return;
+        if (pagesBlockingScripts.has(page) && /\.js(?:\?|$)/.test(url)) return;
+        errors.push(`requestfailed: ${request.method()} ${url} (${request.failure()?.errorText ?? 'unknown'})`);
+      });
+      page.on('response', (response) => {
+        const url = response.url();
+        if (!url.startsWith(origin)) return;
+        if (response.status() >= 400) {
+          errors.push(`http ${response.status()}: ${url}`);
+        }
+      });
       await use(errors);
       expect(errors).toEqual([]);
     },
@@ -460,12 +495,12 @@ runtimeTest('theme persists and applies before application bootstrap', async ({ 
   await expect(page.locator('html')).toHaveClass(/dark/);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
   await page.evaluate(() => localStorage.setItem('theme-palette', 'catppuccin'));
-  await page.route(/\.js(?:\?|$)/, (route) => route.abort());
-  await page.reload();
-  await expect(page.locator('html')).toHaveClass(/dark/);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'catppuccin');
-  await expect(page.locator('app-root')).toBeEmpty();
-  await page.unroute(/\.js(?:\?|$)/);
+  await withBlockedScripts(page, async () => {
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'catppuccin');
+    await expect(page.locator('app-root')).toBeEmpty();
+  });
   await page.reload();
 });
 
@@ -698,20 +733,20 @@ runtimeTest('Home gateways have working destinations', async ({ page }) => {
 });
 
 runtimeTest('public URLs are correct before and after Angular starts', async ({ page }) => {
-  await page.route('**/*.js', (route) => route.abort());
-  await page.goto('/');
-  await expect(page.locator('app-root')).toBeEmpty();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/`);
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${publicOrigin}/`);
-  for (const selector of ['[property="og:image"]', '[name="twitter:image"]']) {
-    await expect(page.locator(selector)).toHaveAttribute('content', `${publicOrigin}/assets/images/austin2.jpg`);
-  }
-  const person = await page.locator('script[type="application/ld+json"]').innerText();
-  const { name, jobTitle, url } = JSON.parse(person) as { name: string; jobTitle: string; url: string };
-  expect(url).toBe(publicOrigin);
-  expect(jobTitle).toBe('Solution Architect');
-  await expect(page).toHaveTitle(`${name} | ${jobTitle}`);
-  await page.unroute('**/*.js');
+  await withBlockedScripts(page, async () => {
+    await page.goto('/');
+    await expect(page.locator('app-root')).toBeEmpty();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}/`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${publicOrigin}/`);
+    for (const selector of ['[property="og:image"]', '[name="twitter:image"]']) {
+      await expect(page.locator(selector)).toHaveAttribute('content', `${publicOrigin}/assets/images/austin2.jpg`);
+    }
+    const person = await page.locator('script[type="application/ld+json"]').innerText();
+    const { name, jobTitle, url } = JSON.parse(person) as { name: string; jobTitle: string; url: string };
+    expect(url).toBe(publicOrigin);
+    expect(jobTitle).toBe('Solution Architect');
+    await expect(page).toHaveTitle(`${name} | ${jobTitle}`);
+  });
   await page.goto('/personal/resume');
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${publicOrigin}/personal/resume`);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
@@ -1083,4 +1118,32 @@ runtimeTest('Resume keeps detail links and visible print history', async ({ page
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/personal\/resume\/technology$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+runtimeTest('representative routes pass axe WCAG 2 A/AA checks in light and dark modes', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop');
+  const routes = [
+    '/',
+    '/personal/resume',
+    '/projects',
+    '/personal/contact',
+    '/now',
+    '/projects/professional/nri-na/farmlink-modernization',
+    '/experience/nri-na',
+  ];
+
+  for (const mode of ['light', 'dark'] as const) {
+    await page.addInitScript((theme) => localStorage.setItem('theme', theme), mode);
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(
+        results.violations.map(
+          (v) => `${mode} ${route}: ${v.id} (${v.impact ?? 'unknown'}) -> ${v.nodes.length} nodes`
+        ),
+        `Axe violations on ${route} (${mode})`
+      ).toEqual([]);
+    }
+  }
 });

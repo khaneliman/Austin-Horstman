@@ -51,6 +51,21 @@ export default defineConfig(
     },
   },
   {
+    files: ['src/**/*.spec.ts'],
+    extends: [
+      eslint.configs.recommended,
+      ...tseslint.configs.recommendedTypeChecked,
+      ...tseslint.configs.stylisticTypeChecked,
+      eslintConfigPrettier,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.spec.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
     files: ['src/**/*.test.ts', 'browser/**/*.ts', 'playwright.config.ts'],
     extends: [
       eslint.configs.recommended,
