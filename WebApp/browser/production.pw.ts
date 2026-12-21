@@ -235,6 +235,56 @@ runtimeTest('Orbit pages within a selected year and clears it when picking a hig
   await expect(page.getByRole('button', { name: 'Newer merge' })).toBeEnabled();
 });
 
+runtimeTest('the merge archive keeps exact searches, repository and year in shareable links', async ({ page }) => {
+  await page.goto('/now#archive');
+  const archive = page.getByRole('region', { name: 'Merge archive' });
+  const query = archive.getByRole('searchbox');
+  const repo = archive.getByRole('combobox', { name: 'Repository' });
+  const year = archive.getByRole('button', { name: /^Archive year 2023:/ });
+  const rows = archive.getByRole('list', { name: 'Merged pull requests' });
+  await query.fill('#1');
+  await expect(rows.getByRole('link').nth(1)).toBeVisible();
+  await year.click();
+  await repo.selectOption('khaneliman/dotfiles');
+  await expect(rows.getByRole('link')).toHaveAttribute('href', 'https://github.com/khaneliman/dotfiles/pull/1');
+  await page.reload();
+  await expect(query).toHaveValue('#1');
+  await expect(year).toHaveAttribute('aria-pressed', 'true');
+  await expect(repo).toHaveValue('khaneliman/dotfiles');
+  await query.fill('no/such/merge');
+  await expect(archive.getByRole('status')).toContainText('No matching merges');
+  await archive.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(query).toBeFocused();
+  await expect(repo).toHaveValue('');
+  await expect(year).toHaveAttribute('aria-pressed', 'false');
+  await page.goBack();
+  await expect(query).toHaveValue('no/such/merge');
+  await expect(repo).toHaveValue('khaneliman/dotfiles');
+});
+
+runtimeTest('the merge archive pages to older work and focuses the first new result', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/now#archive');
+  const pages = page.getByRole('navigation', { name: 'Archive pages' });
+  const first = page.getByRole('list', { name: 'Merged pull requests' }).getByRole('link').first();
+  const next = pages.getByRole('button', { name: 'Next page' });
+  const newest = await first.innerText();
+  await next.press('Enter');
+  await expect(page).toHaveURL(/page=2#archive$/);
+  await expect(first).not.toHaveText(newest);
+  await expect(first).toBeFocused();
+  await expect(first).toBeInViewport();
+  await pages
+    .getByRole('button', { name: /^Page \d+$/ })
+    .last()
+    .click();
+  await expect(next).toBeDisabled();
+  await expect(page.getByRole('link', { name: /2019-07-22.*Develop/ })).toHaveAttribute(
+    'href',
+    'https://github.com/khaneliman/Austin-Horstman/pull/1'
+  );
+});
+
 runtimeTest('mobile menu navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile');
   await page.goto('/home');

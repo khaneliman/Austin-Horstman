@@ -39,6 +39,7 @@
     <app-orbit-picker #picker [merge]="selection().row" (pick)="detail.select($event)" />
   </div>
 </section>
+<app-merge-archive class="artwork" [selected]="selection().row" (locate)="detail.select($event)" />
 <div class="page-width page-content">
   <div class="more">
     <a routerLink="/projects/personal" class="text-link">View personal projects</a>

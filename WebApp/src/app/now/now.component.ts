@@ -14,6 +14,7 @@ import {
 } from '@ng-icons/heroicons/outline';
 import { simpleNeovim, simpleNixos } from '@ng-icons/simple-icons';
 import { formatIsoDate } from '../shared/utils/date.utils';
+import { MergeArchiveComponent } from './merge-archive.component';
 import {
   featuredRepositories,
   type OrbitMerge,
@@ -46,7 +47,15 @@ interface ShippedItem {
   templateUrl: './now.component.html',
   styleUrl: './now.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, RouterLink, NgIcon, OrbitMapComponent, OrbitDetailComponent, OrbitPickerComponent],
+  imports: [
+    DecimalPipe,
+    RouterLink,
+    NgIcon,
+    OrbitMapComponent,
+    OrbitDetailComponent,
+    OrbitPickerComponent,
+    MergeArchiveComponent,
+  ],
   providers: [
     provideIcons({
       heroArrowUpRight,

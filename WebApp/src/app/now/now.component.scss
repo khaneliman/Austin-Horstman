@@ -1,4 +1,6 @@
-.orbit {
+.orbit,
+app-merge-archive {
+  --orbit-width: min(90%, 80.625rem);
   --color-paper: #090b1d;
   --color-ink: #f4f7ff;
   --color-muted: #b8c7e0;
@@ -8,6 +10,10 @@
   --divider: #2e3051;
   color-scheme: dark;
   color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+.orbit {
   background:
     radial-gradient(ellipse 46% 55% at 31% 39%, #181e52 2%, #101336cf 52%, transparent),
     radial-gradient(ellipse 42% 38% at 16% 15%, #211839, transparent), var(--color-paper);
@@ -15,7 +21,7 @@
 }
 
 .orbit-width {
-  width: min(90%, 80.625rem);
+  width: var(--orbit-width);
   margin-inline: auto;
   padding-block: 20px 32px;
 }

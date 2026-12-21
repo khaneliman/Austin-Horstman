@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { monthlyActivity, type OrbitMerge } from './orbit-data';
+import { monthlyActivity, type OrbitMerge, orbitMerges } from './orbit-data';
 
 @Component({
   selector: 'app-merge-timeline',
@@ -10,6 +10,9 @@ import { monthlyActivity, type OrbitMerge } from './orbit-data';
 export class MergeTimelineComponent {
   readonly rows = input.required<readonly OrbitMerge[]>();
   readonly year = input<number>();
+  readonly archive = input(false);
   readonly choose = output<number>();
-  protected readonly activity = computed(() => monthlyActivity(this.rows()));
+  protected readonly activity = computed(() =>
+    monthlyActivity(this.rows(), this.archive() ? orbitMerges : this.rows())
+  );
 }

@@ -1,16 +1,18 @@
 @if (activity().years.length > 1) {
   <div
     class="activity"
+    [class.archive]="archive()"
+    [class.scoped]="year()"
     role="group"
-    aria-label="Monthly merges"
+    [attr.aria-label]="archive() ? 'Filter archive by year' : 'Monthly merges'"
     aria-description="Select a year to browse its pull requests. Select it again to show all years."
   >
     @for (period of activity().years; track period.year) {
       @let label = period.year + ': ' + period.count + (period.count === 1 ? ' merge' : ' merges');
       <button
         type="button"
-        [disabled]="!period.count"
-        [attr.aria-label]="label"
+        [disabled]="!period.count && period.year !== year()"
+        [attr.aria-label]="archive() ? 'Archive year ' + label : label"
         [title]="label"
         [attr.aria-pressed]="period.year === year()"
         (click)="choose.emit(period.year)"
@@ -21,6 +23,9 @@
           }
         </span>
         {{ period.year }}
+        @if (archive()) {
+          <b>{{ period.count }}</b>
+        }
       </button>
     }
   </div>

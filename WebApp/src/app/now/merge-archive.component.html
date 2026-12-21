@@ -1,0 +1,160 @@
+@let filter = filters();
+@let resultPage = results();
+<section aria-labelledby="archive">
+  <header>
+    <h2 id="archive" class="section-title" tabindex="-1">Merge archive</h2>
+    <span>Public merges as of {{ asOf }}</span>
+  </header>
+
+  <div class="filters">
+    <label class="search">
+      <ng-icon name="heroMagnifyingGlass" aria-hidden="true" size="1.15em" />
+      <input
+        #search
+        aria-label="Search pull requests"
+        type="search"
+        placeholder="Search titles, repos or #123"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="filter.query"
+        (input)="update({ query: search.value })"
+      />
+    </label>
+    <label class="repository">
+      <select #repo aria-label="Repository" (change)="update({ repo: repo.value })">
+        <option value="" [selected]="!filter.repo">All repositories</option>
+        @for (project of repositories; track project.slug) {
+          <option [value]="project.slug" [selected]="filter.repo === project.slug">{{ project.slug }}</option>
+        }
+      </select>
+      <ng-icon name="heroChevronDown" aria-hidden="true" size="1em" />
+    </label>
+    <button
+      type="button"
+      class="highlights"
+      [attr.aria-pressed]="filter.highlights"
+      (click)="update({ highlights: !filter.highlights })"
+    >
+      <ng-icon name="heroSparkles" aria-hidden="true" size="1.15em" />
+      Highlights <span>{{ highlights() | number }}</span>
+    </button>
+  </div>
+
+  <app-merge-timeline
+    [archive]="true"
+    [rows]="matches()"
+    [year]="filter.year"
+    (choose)="update({ year: $event === filter.year ? undefined : $event })"
+  />
+
+  <div class="summary" #summary>
+    <p role="status">
+      @if (filter.repo) {
+        {{ filter.repo }} ·
+      }
+      @if (filter.year) {
+        {{ filter.year }} ·
+      }
+      @if (!resultPage.total) {
+        No matching merges.
+      } @else if (resultPage.pages === 1) {
+        {{ resultPage.total }} {{ resultPage.total === 1 ? 'merge' : 'merges' }}
+      } @else {
+        {{ resultPage.start | number }}–{{ resultPage.start + resultPage.rows.length - 1 | number }} of
+        {{ resultPage.total | number }} merges
+      }
+    </p>
+    @if (filter.repo || filter.year || filter.query || filter.highlights) {
+      <button type="button" (click)="clear(search)">Clear filters</button>
+    } @else {
+      <span>Select a year above</span>
+    }
+  </div>
+
+  <ol [start]="resultPage.start" aria-label="Merged pull requests">
+    @for (row of resultPage.rows; track row.href) {
+      @let project = repositoryFor(row);
+      <li [style.--key]="project.color">
+        <a #result [href]="row.href" target="_blank" rel="noopener noreferrer">
+          <time [attr.datetime]="row.date">{{ row.date }}</time>
+          <span class="source">
+            <ng-icon [name]="project.icon" size="1.2em" aria-hidden="true" />
+            <span
+              ><span class="owner">{{ project.owner }}/</span>{{ project.slug.slice(project.owner.length + 1) }}</span
+            >
+          </span>
+          <span class="subject">
+            @if (row.impact) {
+              <ng-icon name="heroSparkles" size="1.08em" aria-hidden="true" />
+              <span class="sr-only">Highlight: </span>
+            }
+            {{ row.title }}
+            @if (filter.highlights && row.impact) {
+              <small>{{ row.impact }}</small>
+            }
+          </span>
+          <span class="number"
+            >#{{ row.number }} <ng-icon name="heroArrowUpRight" size="1.1em" aria-hidden="true"
+          /></span>
+        </a>
+        <button
+          type="button"
+          class="locate"
+          [attr.aria-label]="'Show ' + project.slug + ' #' + row.number + ' in Orbit'"
+          title="Show in Orbit"
+          [attr.aria-current]="selected() === row ? 'true' : null"
+          (click)="locate.emit(row)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="6.2" />
+            <ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-32 12 12)" />
+          </svg>
+          <span>Orbit</span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  @if (resultPage.pages > 1) {
+    <nav aria-label="Archive pages">
+      <button
+        type="button"
+        aria-label="Previous page"
+        [disabled]="resultPage.page === 1"
+        (click)="goTo(resultPage.page - 1)"
+      >
+        <ng-icon name="heroChevronLeft" aria-hidden="true" size="1.2em" />
+      </button>
+      @let numbers = pageNumbers();
+      @for (number of numbers; track number) {
+        @if (!$first && number > (numbers[$index - 1] ?? 0) + 1) {
+          <span aria-hidden="true">…</span>
+        }
+        <button
+          type="button"
+          [attr.aria-label]="'Page ' + number"
+          [attr.aria-current]="number === resultPage.page ? 'page' : null"
+          (click)="goTo(number)"
+        >
+          {{ number }}
+        </button>
+      }
+      <button
+        type="button"
+        aria-label="Next page"
+        [disabled]="resultPage.page === resultPage.pages"
+        (click)="goTo(resultPage.page + 1)"
+      >
+        <ng-icon name="heroChevronRight" aria-hidden="true" size="1.2em" />
+      </button>
+    </nav>
+  }
+</section>
