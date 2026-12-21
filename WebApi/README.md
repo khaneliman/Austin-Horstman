@@ -1,4 +1,4 @@
-# Austin Horstman Dotnet Angular App
+# WebApi (.NET 10 Demo)
 
 ![Badge for GitHub repo top language](https://img.shields.io/github/languages/top/khaneliman/austin-horstman?style=flat&logo=appveyor)
 ![Badge for GitHub last commit](https://img.shields.io/github/last-commit/khaneliman/austin-horstman?style=flat&logo=appveyor)
@@ -8,70 +8,48 @@
 
 ## Demo status
 
-WebApi is the ASP.NET Core weather forecast template, not a backend dependency of the portfolio. Production Compose runs only WebApp by default. From the repository root, opt in with `docker compose --profile demo up --build --detach`. The demo remains on the internal network with no host API port.
+WebApi is an optional .NET 10 Minimal API weather forecast demo, not a backend dependency of the portfolio. Production Compose runs only WebApp by default. From the repository root, opt in with `docker compose --profile demo up --build --detach`. The demo remains on the internal network with no host API port.
 
-## Description
+## Endpoints
 
-_The what, why, and how:_
-
-A retained ASP.NET Core sample exposing `GET /WeatherForecast`. The portfolio frontend does not call it.
-
-## Table of Contents
-
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [Tests](#tests)
-- [License](#license)
+- `GET /WeatherForecast`: Returns five dated forecasts backed by an injectable `TimeProvider` and an immutable `DateOnly` record.
+- `GET /health`: ASP.NET Core health check endpoint returning `Healthy` (also probed via `dotnet WebApi.dll --healthcheck` inside read-only containers).
+- `GET /openapi/v1.json`: Built-in `Microsoft.AspNetCore.OpenApi` document, mapped in Development only.
 
 ## Installation
 
-_Steps required to install project and how to get the development environment running:_
+Install the .NET 10 SDK matching `global.json` (`10.0.400` with `latestFeature` roll-forward), or enter `nix develop` from the repository root.
 
-Use the exact [.NET](https://dotnet.microsoft.com/download/) SDK pinned in `global.json`. Node.js 22+ is required for the endpoint tests.
+If this is your first time running HTTPS locally, trust the local development certificate:
 
-If this is your first time with dotnet development locally. You must trust the local https development certificates.
-
-    dotnet dev-certs https --trust
+```bash
+dotnet dev-certs https --trust
+```
 
 ## Usage
 
-_Instructions and examples for use:_
-
-    cd WebApi
-    dotnet watch run
+```bash
+cd WebApi
+dotnet watch run --project WebApi.csproj
+```
 
 ## Contributing
 
-_If you would like to contribute it, you can follow these guidelines for how to do so._
-
-- Create feature branches and submit a PR into develop.
+- Create feature branches and submit a PR into `main`.
 
 ## Tests
-
-_Tests for application and how to run them:_
 
 Run inside `WebApi` so `global.json` selects the SDK:
 
 ```bash
 cd WebApi
-dotnet restore --locked-mode
-dotnet build --configuration Release --no-restore
-node --test tests/endpoints.test.mjs
+dotnet restore WebApi.slnx --locked-mode
+dotnet build WebApi.slnx --configuration Release --no-restore
+dotnet test WebApi.slnx --configuration Release --no-build
 ```
 
-The Node built-in runner starts the Release DLL in Production on a dynamically assigned loopback HTTP port, waits for the listening message, and stops it afterward. Three HTTP tests check five forecasts (dates, Celsius range, derived Fahrenheit, and summaries) and verify Swagger UI and JSON both return 404 in Production. No external test packages or containers are needed. There is no .NET test project; `dotnet test` does not execute these checks.
+`WebApi.Tests` runs xUnit integration tests via `WebApplicationFactory<Program>` against both Production and Development host configurations. `Directory.Build.props` enables `latest-recommended` analyzers, code-style checks, and `TreatWarningsAsErrors`.
 
 ## License
 
 [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html)
-
----
-
-## Questions?
-
-  <img src="https://avatars.githubusercontent.com/u/1778670?v=4" alt="khaneliman" width="40%" />
-
-For any questions, please contact me with the information below:
-
-GitHub: [@khaneliman](https://api.github.com/users/khaneliman)

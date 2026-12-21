@@ -39,7 +39,7 @@ Use the explicit development file for local development:
 docker compose -f docker-compose.development.yml up --build
 ```
 
-`docker-compose.production.yml` mirrors the default production configuration for compatibility. Keep both production files identical.
+`docker-compose.production.yml` includes `docker-compose.yml` for compatibility so production settings stay in one file.
 
 ## Unraid template
 
@@ -69,7 +69,7 @@ Use these WebApp extra parameters when the Unraid fields do not expose equivalen
 --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=64 --memory=128m --cpus=0.5 --tmpfs /tmp:rw,noexec,nosuid,size=16m
 ```
 
-For the optional WebApi demo, use `--pids-limit=128 --memory=256m --cpus=0.5`. Keep the other controls unchanged.
+For the optional WebApi demo, use `--pids-limit=128 --memory=256m --cpus=0.5`. Keep the other controls unchanged. The container exposes `/health` and supports `dotnet WebApi.dll --healthcheck` for read-only health probes without `curl` or `wget`.
 
 ## WebApp deployment channels
 

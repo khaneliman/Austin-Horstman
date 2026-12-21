@@ -3,10 +3,5 @@ additional-dependency-files:
     type: npm-package-json
   - path: WebApi/WebApi.csproj
     type: dotnet-csharp-project
-
-ignore-failures:
-  csharp:
-    - Microsoft.VisualStudio.Azure.Containers.Tools.Targets
-  javascript:
-    - karma-chrome-launcher
-    - karma-junit-reporter
+  - path: WebApi/WebApi.Tests/WebApi.Tests.csproj
+    type: dotnet-csharp-project

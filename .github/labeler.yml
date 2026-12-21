@@ -1,35 +1,38 @@
 # WebApp label for changes under WebApp folder
 WebApp:
   - changed-files:
-    - any-glob-to-any-file: 'WebApp/**/*'  # Matches any file change under WebApp
+      - any-glob-to-any-file: 'WebApp/**/*'
 
 # WebApi label for changes under WebApi folder
 WebApi:
   - changed-files:
-    - any-glob-to-any-file: 'WebApi/**/*'  # Matches any file change under WebApi
+      - any-glob-to-any-file: 'WebApi/**/*'
 
-# Test label for changes in .spec.js files under WebApp/khaneliman/apps/austin-horstman/src
+# Test label for changes in frontend or backend tests
 test:
   - changed-files:
-    - any-glob-to-any-file: 'WebApp/khaneliman/apps/austin-horstman/src/**/*.spec.js'  # Matches changes in specific .spec.js files
+      - any-glob-to-any-file:
+          - 'WebApp/src/**/*.{test,spec}.ts'
+          - 'WebApp/browser/**/*.pw.ts'
+          - 'WebApi/WebApi.Tests/**/*.cs'
 
-# Angular label for changes under WebApp/khaneliman/apps
+# Angular label for changes under WebApp/src
 Angular:
   - changed-files:
-    - any-glob-to-any-file: 'WebApp/khaneliman/apps/**/*'  # Matches any file change under WebApp/khaneliman/apps
+      - any-glob-to-any-file: 'WebApp/src/**/*'
 
 repo:
-- changed-files:
-  - any-glob-to-any-file: '*'
+  - changed-files:
+      - any-glob-to-any-file: '*'
 
 GitHub-Action:
-- changed-files:
-  - any-glob-to-any-file: '.github/workflows/*'
+  - changed-files:
+      - any-glob-to-any-file: '.github/workflows/*'
 
 # Add 'feature' label to any PR where the head branch name starts with `feature` or has a `feature` section in the name
 feature:
- - head-branch: ['^feature', 'feature']
+  - head-branch: ['^feature', 'feature']
 
 # Add 'release' label to any PR that is opened against the `main` branch
 release:
- - base-branch: 'main'
+  - base-branch: 'main'

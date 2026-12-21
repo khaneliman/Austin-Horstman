@@ -1,18 +1,16 @@
-# Austin Horstman Dotnet Angular App
+# Austin Horstman Portfolio
 
 ![Badge for GitHub repo top language](https://img.shields.io/github/languages/top/khaneliman/austin-horstman?style=flat&logo=appveyor)
 ![Badge for GitHub last commit](https://img.shields.io/github/last-commit/khaneliman/austin-horstman?style=flat&logo=appveyor)
 
-[![Docker WebApp - Develop](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapp.yml/badge.svg)](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapp.yml)
-[![Docker WebApi - Develop](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapi.yml/badge.svg)](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapi.yml)
+[![Docker WebApp](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapp.yml/badge.svg)](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapp.yml)
+[![Docker WebApi](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapi.yml/badge.svg)](https://github.com/khaneliman/austin-horstman/actions/workflows/docker-webapi.yml)
 [![Angular WebApp Build](https://github.com/khaneliman/austin-horstman/actions/workflows/angular-webapp.yml/badge.svg)](https://github.com/khaneliman/austin-horstman/actions/workflows/angular-webapp.yml)
 [![.NET WebApi Build](https://github.com/khaneliman/austin-horstman/actions/workflows/dotnet-webapi.yml/badge.svg)](https://github.com/khaneliman/austin-horstman/actions/workflows/dotnet-webapi.yml)
 
 ## Description
 
-_The what, why, and how:_
-
-Personal portfolio website showcasing professional experience, projects, and skills. Built with Angular 22.x and powered by Bun for optimal performance. The application features a modern navigation system, interactive project showcases, and comprehensive professional information. Contains all projects related to my time as a software engineer and detailed resume information for anyone interested in learning more.
+Personal portfolio website showcasing professional experience, projects, open-source contributions, and skills. Built with Angular 22 (standalone, zoneless, signals) and powered by Bun, paired with an optional .NET 10 Minimal API demo.
 
 ## Table of Contents
 
@@ -25,34 +23,30 @@ Personal portfolio website showcasing professional experience, projects, and ski
 
 ## Installation
 
-_Steps required to install project and how to get the development environment running:_
-
 ### Prerequisites
 
 - **Bun**: Install [Bun](https://bun.sh/) runtime and package manager
-- **.NET SDK** (demo only): Use the exact SDK pinned in `WebApi/global.json` for the optional WebApi demo
-- **Node.js 22+** (demo tests only): Runs the built-in HTTP integration tests
+- **.NET 10 SDK** (demo only): Matches `WebApi/global.json` (`10.0.400` with `latestFeature` roll-forward)
 - **Docker** (optional): For containerized deployment
+- **Nix** (optional): Run `nix develop` for a complete dev shell with Bun, .NET 10, Nginx, Playwright, and Docker Compose
 
 ### Frontend Setup (Angular WebApp)
 
 ```bash
 cd WebApp
-bun install                # Install dependencies
+bun install                # Install dependencies and activate Husky hooks
 bun run start:dev          # Start development server
 ```
 
 ### Optional demo setup (.NET WebApi)
 
-If this is your first time with dotnet development locally, you must trust the local https development certificates:
+If this is your first time with dotnet development locally, trust the local HTTPS development certificate:
 
 ```bash
 dotnet dev-certs https --trust
 ```
 
 ## Usage
-
-_Instructions and examples for use:_
 
 ### Frontend Development
 
@@ -67,7 +61,7 @@ bun run watch              # Watch mode development
 
 ```bash
 cd WebApi
-dotnet watch run           # Development server with hot reload
+dotnet watch run --project WebApi.csproj
 ```
 
 ### Production Build
@@ -80,13 +74,13 @@ bun run docker:build       # Docker production build
 
 ## Docker Deployment
 
-Production Compose uses the hardened image and binds WebApp to `127.0.0.1:8080`:
+Production Compose uses the hardened Nginx image and binds WebApp to `127.0.0.1:8080`:
 
 ```bash
 docker compose up --build --detach
 ```
 
-The default stack runs only the frontend. WebApi is a template demo, not a portfolio dependency. Opt in explicitly:
+The default stack runs only the frontend. WebApi is a .NET 10 Minimal API demo, not a portfolio dependency. Opt in explicitly:
 
 ```bash
 docker compose --profile demo up --build --detach
@@ -104,45 +98,41 @@ Read the [homelab deployment controls](docs/homelab-deployment.md) before config
 
 ## Contributing
 
-_If you would like to contribute it, you can follow these guidelines for how to do so._
-
-- Create feature branches and submit a PR into main.
+- Create feature branches and submit a PR into `main`.
 
 ## Tests
 
-_Tests for application and how to run them:_
-
-### Frontend Tests (Bun)
+### Frontend Tests (Bun, Vitest, and Playwright)
 
 ```bash
 cd WebApp
-bun run test               # Run all tests
-bun run test:coverage      # Run tests with coverage report
-bun run test:watch         # Run tests in watch mode
-bun run test:ci            # Run tests for CI environment
+bun run test               # Bun unit tests for helpers, data, and routes (*.test.ts)
+bun run test:coverage      # Bun tests with coverage report
+bun run test:unit          # Angular TestBed component/service/directive tests via Vitest (*.spec.ts)
+bun run smoke:prod         # Production Nginx + Playwright desktop/mobile smoke and axe checks
 ```
 
-### Optional demo endpoint tests
+### Optional demo tests (.NET xUnit)
 
-Use the pinned .NET SDK and Node.js 22+. Run inside `WebApi` so `global.json` selects the SDK:
+Run inside `WebApi` so `global.json` selects the SDK:
 
 ```bash
 cd WebApi
-dotnet restore --locked-mode
-dotnet build --configuration Release --no-restore
-node --test tests/endpoints.test.mjs
+dotnet restore WebApi.slnx --locked-mode
+dotnet build WebApi.slnx --configuration Release --no-restore
+dotnet test WebApi.slnx --configuration Release --no-build
 ```
 
-These execute three HTTP integration tests against the Release DLL in Production: weather forecast data and two Swagger routes that must return 404. There is no .NET test project; `dotnet test` does not exercise these endpoints.
+`WebApi.Tests` uses `WebApplicationFactory<Program>` to verify `/WeatherForecast`, `/health`, and Development-only `/openapi/v1.json` exposure.
 
 ### Quality Assurance
 
 ```bash
 cd WebApp
-bun run check              # Run full quality check (lint + format + test)
-bun run lint               # Lint code
-bun run format             # Format code with Biome and Prettier
-bun run typecheck          # TypeScript compilation check
+bun run check              # Full check: lint + format:check + Bun tests + Vitest unit tests
+bun run lint               # Type-checked ESLint + angular-eslint
+bun run format             # Format all WebApp files with Prettier
+bun run typecheck          # Type-check tsconfig.app.json, tsconfig.test.json, and tsconfig.spec.json
 ```
 
 ## License
@@ -153,8 +143,6 @@ bun run typecheck          # TypeScript compilation check
 
 ## Questions?
 
-  <img src="https://avatars.githubusercontent.com/u/1778670?v=4" alt="khaneliman" width="40%" />
+<img src="https://avatars.githubusercontent.com/u/1778670?v=4" alt="khaneliman" width="40%" />
 
-For any questions, please contact me with the information below:
-
-GitHub: [@khaneliman](https://api.github.com/users/khaneliman)
+GitHub: [@khaneliman](https://github.com/khaneliman)

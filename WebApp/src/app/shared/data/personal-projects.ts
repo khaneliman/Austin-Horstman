@@ -203,9 +203,10 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
         },
         {
           name: 'Modern Tooling',
-          description: "Bun runtime with Biome linting, Bun's native test runner, and optimized build pipeline",
+          description:
+            'Bun runtime with ESLint, Prettier, Vitest component tests, Bun unit tests, and Playwright smoke checks',
           route: '',
-          technologies: ['Bun', 'Biome', 'Bun Test', 'TypeScript'],
+          technologies: ['Bun', 'ESLint', 'Prettier', 'Vitest', 'TypeScript'],
         },
         {
           name: 'DevOps Pipeline',
@@ -216,10 +217,10 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
       ],
       highlights: [
         'Standalone Angular components with signal-based state',
-        'Modern build tooling with Bun runtime and Biome linting',
-        'TailwindCSS + SCSS styling with custom gradients',
-        "Comprehensive testing with Bun's native test runner and coverage reporting",
-        'Production-ready Docker containers with nginx optimization',
+        'Modern build tooling with Bun, ESLint, and Prettier',
+        'TailwindCSS + SCSS styling with custom themes',
+        'Unit, component, and Playwright browser tests with axe accessibility checks',
+        'Production-ready Docker containers with Nginx CSP and caching hardening',
       ],
     },
     {

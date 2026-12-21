@@ -1,6 +1,6 @@
 # WebApp
 
-Angular 22 front end for the portfolio, built and tested with [Bun](https://bun.sh/).
+Angular 22 front end for the portfolio, built and tested with [Bun](https://bun.sh/), Vitest, and Playwright.
 
 ## Development
 
@@ -14,18 +14,19 @@ bun run build:analyze  # production build plus a bundle treemap in dist/web-app/
 ## Checks
 
 ```bash
-bun run test           # Bun unit tests for helpers, data, and routes
-bun run typecheck      # tsc --noEmit
-bun run lint           # angular-eslint
-bun run format:check   # Biome for TypeScript, Prettier for templates
-bun run check          # lint, format check, and tests with coverage
+bun run test           # Bun unit tests for helpers, data, and routes (*.test.ts)
+bun run test:unit      # Angular TestBed component/service/directive specs via Vitest (*.spec.ts)
+bun run typecheck      # tsc across tsconfig.app.json, tsconfig.test.json, and tsconfig.spec.json
+bun run lint           # type-checked ESLint + angular-eslint
+bun run format:check   # Prettier across TypeScript, templates, styles, configs, and scripts
+bun run check          # lint, format check, Bun tests with coverage, and Vitest unit tests
 ```
 
 See the [repository README](../README.md) for Docker and deployment.
 
 ## Orbit on /now
 
-Orbit loads a [dated snapshot](src/app/now/merges.json) of
+Orbit loads a [dated snapshot](src/app/now/data/merges.json) of
 [merged public pull requests authored by khaneliman](https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Akhaneliman&type=pullrequests),
 including personal repositories. It does not query GitHub in the browser. The
 [metrics job](../.github/workflows/update-github-metrics.yml) counts four selected
@@ -39,14 +40,14 @@ exact `#number` search with the full repository name, for example
 
 When refreshing the snapshot, sort repositories by merge count and list merges newest
 first as `[repository index, PR number, UTC merge date, title]`. Update the snapshot date
-with the rows. [Featured stories](src/app/now/orbit-stories.ts) and
+with the rows. [Featured stories](src/app/now/data/orbit-stories.ts) and
 [case study highlights](src/app/shared/data/selected-pull-requests.ts) use repository
 names and PR numbers, not indices. Run `bun test src/app/now` to check the joins and dates.
 
 ## Production browser smoke checks
 
-The Chromium suite serves the production build through the real `nginx.conf`,
-not the Angular development server. Use Bun 1.3.14 and Node.js 22 or newer.
+The Chromium suite serves the production build through the real `nginx.conf` and
+`nginx-security-headers.conf`, not the Angular development server.
 
 With Nix, enter `nix develop` at the repository root, then run:
 
@@ -57,7 +58,7 @@ bun run smoke:prod
 ```
 
 The flake supplies nginx and the browsers matching the exact
-`@playwright/test` 1.59.1 dependency. The runner uses the full Chromium channel
+`@playwright/test` `1.65.2` dependency. The runner uses the full Chromium channel
 so both Nix browsers and Playwright's downloaded Chromium work. When updating
 the runner, update the flake browser revision together.
 
@@ -82,11 +83,12 @@ normal downloaded browser cache. Docker is not required.
 `SMOKE_PORT` selects a free unprivileged port (default 4173). An existing server
 on that port is not reused. The launcher changes only native filesystem/log
 paths and the loopback listener in an ignored temporary configuration; it
-retains production locations, caching, and security headers. It removes its
-server scratch directory on shutdown. Failure traces remain under
+retains production locations, caching, strict SHA-256 CSP, and security headers.
+It removes its server scratch directory on shutdown. Failure traces remain under
 `tmp/playwright-results` for `bunx playwright show-trace <trace.zip>`.
 
-The `.pw.ts` suite is discovered only by Playwright, not by `bun test`.
+The `.pw.ts` suite is discovered only by Playwright, not by `bun test` or Vitest.
 Desktop and mobile checks cover legacy routes, case-study navigation, menu
-navigation, modal focus, persisted preferences, prepared contact drafts,
-layout, uncaught runtime exceptions, and HTTP caching/security headers.
+navigation, native `<dialog>` focus switching, persisted preferences, prepared
+contact drafts, layout, uncaught exceptions, console/network errors, WCAG 2 A/AA
+axe accessibility audits, and HTTP caching/security headers.
