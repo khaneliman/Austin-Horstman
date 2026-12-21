@@ -1,8 +1,3 @@
-export interface TechnologyTag {
-  name: string;
-  color: string;
-}
-
 export interface QuickStat {
   label: string;
   value: string;
@@ -21,12 +16,6 @@ export interface CasePanelConfig {
   status?: string;
 }
 
-export interface SidebarPanelConfig {
-  overviewEyebrow?: string;
-  overviewText?: string;
-  impactHeading?: string;
-}
-
 export interface ContentSection {
   title: string;
   content: string;
@@ -37,7 +26,6 @@ export interface ContentSection {
 
 export interface ProjectDetailConfig {
   casePanel?: CasePanelConfig;
-  sidebar?: SidebarPanelConfig;
 
   // Navigation
   backRoute: string;
@@ -48,7 +36,7 @@ export interface ProjectDetailConfig {
   title: string;
   description: string;
   outcome?: string;
-  technologies: TechnologyTag[];
+  technologies: readonly string[];
   quickStats?: QuickStat[];
   overview: ContentSection;
   features: Feature[];

@@ -31,16 +31,10 @@ describe('Project Configurations', () => {
     });
   });
 
-  it('should have valid technology items in configurations', () => {
+  it('has distinct, nonempty technology labels for each case study', () => {
     Object.values(PROJECT_CONFIGURATIONS).forEach((config) => {
-      config.technologies.forEach((tech) => {
-        expect(tech).toHaveProperty('name');
-        expect(tech).toHaveProperty('color');
-        expect(typeof tech.name).toBe('string');
-        expect(typeof tech.color).toBe('string');
-        expect(tech.name.length).toBeGreaterThan(0);
-        expect(tech.color.length).toBeGreaterThan(0);
-      });
+      expect(new Set(config.technologies).size).toBe(config.technologies.length);
+      for (const technology of config.technologies) expect(technology.trim()).not.toBe('');
     });
   });
 
@@ -133,8 +127,8 @@ describe('Project Configurations', () => {
       expect(farmLink?.description).toContain('Blazor');
       expect(farmLink?.outcome).toContain('90 days');
       expect(farmLink?.outcome).toContain('1,369 parity tests');
-      expect(farmLink?.technologies.map((technology) => technology.name)).toContain('Agent Skills');
-      expect(farmLink?.technologies.map((technology) => technology.name)).toContain('Custom Plugins');
+      expect(farmLink?.technologies).toContain('Agent Skills');
+      expect(farmLink?.technologies).toContain('Custom Plugins');
       expect(farmLink?.quickStats?.find((stat) => stat.label === 'Recognition')?.icon).toBe('heroStar');
       expect(farmLink?.quickStats?.find((stat) => stat.label === 'Core Team')?.value).toBe('6 people');
       expect(farmLink?.specialSections?.find((section) => section.title === 'Recognition')?.content).toContain(
@@ -150,8 +144,8 @@ describe('Project Configurations', () => {
       expect(workbench?.companyKey).toBe('nri-na');
       expect(workbench?.outcome).toContain('90-day proof of concept');
       expect(workbench?.outcome).toContain('longer-term project');
-      expect(workbench?.technologies.map((technology) => technology.name)).toContain('AI Classification');
-      expect(workbench?.technologies.map((technology) => technology.name)).toContain('Data Enrichment');
+      expect(workbench?.technologies).toContain('AI Classification');
+      expect(workbench?.technologies).toContain('Data Enrichment');
       expect(workbench?.quickStats?.find((stat) => stat.label === 'Delivery')?.value).toBe('Long-term');
       expect(workbench?.quickStats?.find((stat) => stat.label === 'Review')?.value).toBe('Underwriter');
       expect(workbench?.features.map((feature) => feature.title)).toContain('Automated Submission Intake');

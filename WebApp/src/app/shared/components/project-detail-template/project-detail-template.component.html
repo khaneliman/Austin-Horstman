@@ -35,17 +35,14 @@
     }
     @if (study.showTechnicalHighlights && study.technologies.length) {
       <ul class="tech-tags" aria-label="Technology stack">
-        @for (technology of study.technologies; track technology.name) {
-          <li>{{ technology.name }}</li>
+        @for (technology of study.technologies; track technology) {
+          <li>{{ technology }}</li>
         }
       </ul>
     }
 
     <section>
       <h2 class="section-title">{{ study.overview.title }}</h2>
-      @if (study.sidebar?.overviewText; as introduction) {
-        <p>{{ introduction }}</p>
-      }
       <ng-container *ngTemplateOutlet="prose; context: { $implicit: study.overview }" />
     </section>
 
@@ -75,7 +72,7 @@
 
     @if (study.showImpactSection && study.impact) {
       <section>
-        <h2 class="section-title">{{ study.sidebar?.impactHeading ?? 'Impact' }}</h2>
+        <h2 class="section-title">Impact</h2>
         <p>{{ study.impact }}</p>
       </section>
     }

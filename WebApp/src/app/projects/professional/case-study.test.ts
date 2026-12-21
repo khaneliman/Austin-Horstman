@@ -2,6 +2,7 @@ import '@angular/compiler';
 import { describe, expect, it } from 'bun:test';
 import { Routes } from '@angular/router';
 import { COMPANIES } from '../../shared/data/companies';
+import { getProjectsForCompany } from '../../shared/data/projects';
 import { CaseStudyRouteData, resolveCaseStudy } from './case-study';
 import { COREBTS_ROUTES } from './corebts/corebts.routes';
 import { GEEKSQUAD_ROUTES } from './geeksquad/geeksquad.routes';
@@ -35,13 +36,14 @@ describe('case study routes', () => {
     }
   });
 
-  it('cover every project each company lists', () => {
+  it('links every company project to a case study containing its filter technologies', () => {
     for (const company of Object.values(COMPANIES)) {
       const routes = COMPANY_ROUTES[company.projectsRoute.split('/').pop() ?? ''];
-      expect(routes).toBeDefined();
-      const paths = new Set(routes?.map((route) => route.path));
-      for (const project of company.projects) {
-        expect(paths.has(project.route)).toBe(true);
+      for (const project of getProjectsForCompany(company.id)) {
+        const route = routes?.find((entry) => `${company.projectsRoute}/${entry.path}` === project.route);
+        expect(route?.data).toBeDefined();
+        const study = resolveCaseStudy(route?.data as CaseStudyRouteData);
+        expect(study.technologies).toEqual(expect.arrayContaining([...project.technologies]));
       }
     }
   });

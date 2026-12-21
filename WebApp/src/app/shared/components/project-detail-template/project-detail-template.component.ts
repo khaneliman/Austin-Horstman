@@ -77,13 +77,7 @@ export class ProjectDetailTemplateComponent {
 
   protected readonly estimatedMinutes = computed(() => {
     const cfg = this.config();
-    const chunks: string[] = [
-      cfg.title,
-      cfg.description,
-      cfg.outcome ?? '',
-      cfg.impact ?? '',
-      cfg.sidebar?.overviewText ?? '',
-    ];
+    const chunks = [cfg.title, cfg.description, cfg.outcome ?? '', cfg.impact ?? ''];
     for (const section of [cfg.overview, ...this.details()]) {
       chunks.push(section.title, section.content, ...(section.items ?? []));
     }
