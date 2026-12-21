@@ -58,6 +58,13 @@ export function buildCommandIndex(): CommandEntry[] {
       hint: 'Search merged GitHub pull requests',
       route: '/now#archive',
     },
+    {
+      id: 'page:technology',
+      kind: 'page',
+      label: 'Technology Skills',
+      hint: 'Stack trace · Explore projects by technology',
+      route: '/personal/resume/technology',
+    },
   ];
 
   for (const company of Object.values(COMPANIES)) {
