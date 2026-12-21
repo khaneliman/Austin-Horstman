@@ -49,7 +49,7 @@ export const NIXPKGS_CONTRIBUTIONS = {
     {
       number: 520106,
       title: 'yaziPlugins: support finalAttrs pattern; yazi{Plugins}: add meta.changelog',
-      mergedAt: '2025-05-14',
+      mergedAt: '2026-05-14',
       impact: 'Improved package structure and changelog metadata for the Yazi plugin set.',
     },
   ],

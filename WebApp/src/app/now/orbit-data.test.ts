@@ -7,7 +7,7 @@ import {
   orbitRepositories,
   repositoryFor,
 } from './orbit-data';
-import { orbitStories } from './orbit-stories';
+import { orbitStories, studies } from './orbit-stories';
 
 it('keeps the public snapshot unique, dated and newest first with one trail per repository', () => {
   expect(new Set(orbitMerges.map((row) => row.href)).size).toBe(orbitMerges.length);
@@ -33,6 +33,15 @@ it('leads with editorial picks rather than newer or more frequent work', () => {
     if (story.related) expect(repo?.rows.some((row) => row.number === story.related)).toBe(true);
   }
   expect(featuredRepositories.map((repo) => repo.slug)).toContain('khaneliman/neotest-nix');
+});
+
+it('uses the same merge dates in the project case studies and Orbit', () => {
+  for (const study of studies) {
+    const repo = orbitRepositories.find((project) => project.slug === study.slug);
+    for (const pr of study.pullRequests) {
+      expect(repo?.rows.find((row) => row.number === pr.number)?.date).toBe(pr.mergedAt);
+    }
+  }
 });
 
 it('keeps empty years and counts December and January in different years', () => {
