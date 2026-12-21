@@ -942,6 +942,32 @@ runtimeTest('resume tracks scrolling and keyboard jumps, including short final s
   }
 });
 
+runtimeTest(
+  'résumé previews open independently without hiding work in print or intercepting case studies',
+  async ({ page }) => {
+    await page.goto('/personal/resume#projects');
+    const projects = page.locator('#projects');
+    const preview = projects.getByRole('button', { name: 'Preview FarmLink Modernization' });
+    const description = projects.getByText(/40-year-old FarmLink/);
+    await expect(description).toBeHidden();
+    await preview.press('Enter');
+    await expect(preview).toHaveAttribute('aria-expanded', 'true');
+    await expect(description).toBeVisible();
+    await expect(projects.getByRole('button', { name: 'Preview Home Manager' })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
+    await preview.click();
+    await expect(description).toBeHidden();
+    await page.emulateMedia({ media: 'print' });
+    await expect(description).toBeVisible();
+    await expect(preview).toBeHidden();
+    await page.emulateMedia({ media: 'screen' });
+    await projects.getByRole('link', { name: 'FarmLink Modernization' }).click();
+    await expect(page).toHaveURL('/projects/professional/nri-na/farmlink-modernization');
+  }
+);
+
 runtimeTest('Resume keeps detail links and visible print history', async ({ page }, testInfo) => {
   await page.goto('/personal/resume');
   await expect(page.getByRole('heading', { name: 'Education', exact: true })).toBeVisible();

@@ -30,7 +30,7 @@ interface ProjectRow {
 })
 export class ProjectListComponent {
   readonly projects = input.required<readonly ProjectRow[]>();
-  readonly layout = input<'catalogue' | 'compact' | 'resume'>('catalogue');
+  readonly layout = input<'catalogue' | 'compact'>('catalogue');
   protected readonly glyphs = [heroArrowPath, heroSquare3Stack3d, heroCodeBracket, heroDocumentText];
   protected readonly chevron = heroChevronRight;
 }
