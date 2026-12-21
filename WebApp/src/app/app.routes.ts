@@ -14,7 +14,10 @@ export const routes: Routes = [
   {
     path: 'now',
     title: 'Now | Austin Horstman',
-    data: { description: 'Current work, interests, and updates from Austin Horstman.' },
+    data: {
+      description:
+        'Explore Austin Horstman’s open source contributions in Orbit. Browse merged pull requests by repository and year, then see what he’s working on now.',
+    },
     loadComponent: () => import('./now/now.component').then((m) => m.NowComponent),
   },
   {

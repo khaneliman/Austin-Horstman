@@ -43,7 +43,14 @@ export function buildCommandIndex(): CommandEntry[] {
       hint: 'Open-source + side work',
       route: '/projects/personal',
     },
-    { id: 'page:now', kind: 'page', label: 'Now', hint: 'What I am working on', route: '/now' },
+    {
+      id: 'page:now',
+      kind: 'page',
+      label: 'Now: Orbit',
+      hint: 'Open source contributions and current work',
+      keywords: 'GitHub merged pull requests repositories',
+      route: '/now',
+    },
   ];
 
   for (const company of Object.values(COMPANIES)) {

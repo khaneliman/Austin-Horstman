@@ -156,7 +156,13 @@ runtimeTest('skip link focuses the current page without losing project filters',
 
 runtimeTest('Orbit connects map labels, featured work and the repository finder', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/now');
+  await page.goto('/home');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.keyboard.press('/');
+  const search = page.getByRole('combobox');
+  await search.fill('Orbit');
+  await search.press('Enter');
+  await expect(page).toHaveURL('/now');
   const story = page.getByRole('article', { name: 'Selected contribution' });
   const map = page.getByLabel('Orbit: repository planets and merge stars');
   const label = page.getByRole('button', { name: /^neotest-nix \d+$/ });
