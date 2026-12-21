@@ -16,6 +16,12 @@ services:
       - no-new-privileges:true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
+    healthcheck:
+      test: ["CMD", "dotnet", "WebApi.dll", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     pids_limit: 128
     mem_limit: 256m
     cpus: 0.50

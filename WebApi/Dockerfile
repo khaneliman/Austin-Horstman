@@ -6,7 +6,7 @@ EXPOSE 8080
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0.400@sha256:e1fc6e423f543119c406d24e2e687d67c569f18f04a37a8b0005d80ad0dcee80 AS build
 WORKDIR /src
-COPY global.json WebApi.csproj packages.lock.json ./
+COPY global.json Directory.Build.props WebApi.csproj packages.lock.json ./
 RUN dotnet restore "WebApi.csproj" --locked-mode
 COPY . .
 RUN dotnet publish "WebApi.csproj" --configuration Release --no-restore /p:UseAppHost=false --output /app/publish

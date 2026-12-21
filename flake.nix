@@ -42,7 +42,7 @@
             buildInputs = with pkgs; [
               (mkRepoCommand "setup" ''
                 (cd "$repo_root/WebApp" && bun install)
-                (cd "$repo_root/WebApi" && dotnet restore)
+                (cd "$repo_root/WebApi" && dotnet restore WebApi.slnx)
               '')
               (mkRepoCommand "web" ''
                 cd "$repo_root/WebApp"
@@ -50,7 +50,7 @@
               '')
               (mkRepoCommand "api" ''
                 cd "$repo_root/WebApi"
-                exec dotnet watch run "$@"
+                exec dotnet watch run --project WebApi.csproj "$@"
               '')
               (mkRepoCommand "compose" ''
                 cd "$repo_root"
@@ -85,7 +85,11 @@
               '')
               (mkRepoCommand "build-api" ''
                 cd "$repo_root/WebApi"
-                exec dotnet build --configuration Release "$@"
+                exec dotnet build WebApi.slnx --configuration Release "$@"
+              '')
+              (mkRepoCommand "api-test" ''
+                cd "$repo_root/WebApi"
+                exec dotnet test WebApi.slnx "$@"
               '')
 
               # Container tools
@@ -125,6 +129,7 @@
                 format         Format WebApp source
                 build-web      Build the production WebApp
                 build-api      Build the WebApi in Release mode
+                api-test       Run WebApi xUnit tests
 
               First-time HTTPS cert:
                 dotnet dev-certs https --trust

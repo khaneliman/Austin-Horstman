@@ -17,25 +17,18 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: 22
-          package-manager-cache: false
       - name: Setup .NET
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           global-json-file: WebApi/global.json
           cache: true
-          cache-dependency-path: WebApi/packages.lock.json
+          cache-dependency-path: WebApi/**/packages.lock.json
       - name: Restore dependencies
         working-directory: ./WebApi
-        run: dotnet restore --locked-mode
+        run: dotnet restore WebApi.slnx --locked-mode
       - name: Build
         working-directory: ./WebApi
-        run: dotnet build --configuration Release --no-restore
-      - name: Test demo endpoints (Node.js 22+)
+        run: dotnet build WebApi.slnx --configuration Release --no-restore
+      - name: Test
         working-directory: ./WebApi
-        run: |
-          node -e 'if (Number(process.versions.node.split(".")[0]) < 22) throw new Error("Node.js 22+ required")'
-          node --test tests/endpoints.test.mjs
+        run: dotnet test WebApi.slnx --configuration Release --no-build
