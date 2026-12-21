@@ -566,7 +566,11 @@ runtimeTest('arrow keys move through project links without single-key shortcuts'
 
 runtimeTest('contact prepares an exact draft without sending', async ({ page }) => {
   await page.goto('/personal/contact');
-  await expect(page.getByRole('button', { name: 'Prepare Message' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Prepare Message' }).click();
+  await expect(page.getByText('Enter at least 2 characters.')).toBeVisible();
+  await expect(page.getByText('Enter a valid email address.')).toBeVisible();
+  await expect(page.getByText('Enter at least 10 characters.')).toBeVisible();
+  await expect(page.getByLabel('Prepared message draft')).toHaveCount(0);
   await page.getByRole('textbox', { name: 'Your Name' }).fill('Smoke Visitor');
   await page.getByRole('textbox', { name: 'Email Address' }).fill('visitor@example.com');
   await page.getByRole('textbox', { name: /^Message/ }).fill('Discuss a portfolio project.');
