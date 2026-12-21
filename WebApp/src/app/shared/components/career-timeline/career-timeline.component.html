@@ -33,7 +33,7 @@
               [attr.aria-label]="company.displayName + ', ' + role.position + ', ' + role.range"
               [attr.aria-pressed]="role === selected()"
               aria-controls="role-detail"
-              (click)="select(company.id)"
+              (click)="select(company.id, $event)"
             >
               <span class="city" aria-hidden="true"><span class="tower"></span></span>
               <span class="track" aria-hidden="true"></span>

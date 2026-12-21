@@ -966,11 +966,21 @@ runtimeTest('résumé skyline keeps the selected role in the URL and the full hi
   await expect(highlights).toBeVisible();
   await expect(highlights).toContainText('1,369');
 
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 768, height: 384 });
   await current.press('ArrowRight');
   const core = timeline.getByRole('button', { name: /^Core BTS/ });
   await expect(core).toBeFocused();
   await core.press('Enter');
   await expect(page).toHaveURL('/personal/resume?role=corebts#employment');
+  await expect(core).toBeFocused();
+  expect(
+    await core.evaluate((button) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    })
+  ).toBe(true);
+  if (viewport) await page.setViewportSize(viewport);
   await expect(highlights).toBeHidden();
   await page.reload();
   await expect(core).toHaveAttribute('aria-pressed', 'true');

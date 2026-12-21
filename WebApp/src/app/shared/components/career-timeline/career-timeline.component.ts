@@ -70,8 +70,9 @@ export class CareerTimelineComponent {
   });
   protected readonly selected = computed(() => this.roles()[this.activeIndex()]);
 
-  protected select(role: string): void {
-    this.identity()?.nativeElement.scrollIntoView({ block: 'nearest' });
+  protected select(role: string, event: MouseEvent): void {
+    // Keyboard clicks have detail 0. Scrolling the panel can hide the focused button behind the sticky nav.
+    if (event.detail > 0) this.identity()?.nativeElement.scrollIntoView({ block: 'nearest' });
     if (role === this.selected()?.company.id) return;
     void this.router.navigate([], {
       relativeTo: this.route,
