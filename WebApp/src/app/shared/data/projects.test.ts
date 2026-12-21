@@ -3,15 +3,16 @@ import {
   generateProfessionalProjectsGrid,
   getProjectsForCompany,
   getResumeProjectCards,
-  SHARED_PROJECTS,
   selectProjectCards,
 } from './projects';
 
 describe('Projects Data', () => {
-  it('should have shared projects defined', () => {
-    expect(SHARED_PROJECTS).toBeDefined();
-    expect(typeof SHARED_PROJECTS).toBe('object');
-    expect(Object.keys(SHARED_PROJECTS).length).toBeGreaterThan(0);
+  it('keeps the same Do It Best work under both company routes', () => {
+    const cards = getResumeProjectCards().filter((card) => card.title === 'Do It Best');
+    expect(cards.map((card) => card.id)).toEqual(['nri-na/doitbest', 'corebts/doitbest']);
+    expect(cards[0]?.technologies).toContain('Kafka');
+    expect(cards[0]?.technologies).toEqual(cards[1]?.technologies);
+    expect(cards[0]?.description).toEqual(cards[1]?.description);
   });
 
   it('should get projects for valid company', () => {

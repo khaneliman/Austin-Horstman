@@ -45,7 +45,7 @@ export function parseCatalogueFilters(
   }
   return {
     kind: kind === 'all' || kind === 'professional' || kind === 'personal' ? kind : defaultKind,
-    company: companies.includes(company) ? company : '',
+    company: companies.find((name) => name === company) ?? '',
     technologies: [...selected],
     match: query.get('match') === 'any' ? 'any' : 'all',
   };

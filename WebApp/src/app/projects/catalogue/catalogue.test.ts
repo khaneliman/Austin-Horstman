@@ -62,6 +62,18 @@ describe('catalogue', () => {
       'corebts/kroger',
     ]);
   });
+  it.each([
+    ['Objective-C', 'iOS', 'skyline/jj-keller'],
+    ['Angular', 'GraphQL', 'skyline/renaissance-learning'],
+    ['C#', 'WPF', 'geeksquad/stat-tracker'],
+    ['C#', 'EF Core', 'skyline/network-health'],
+    ['C#', 'AngularJS', 'skyline/express-scripts'],
+    ['React', 'Redux', 'skyline/cleartrend'],
+    ['React', 'Microsoft Graph', 'nri-na/ai-resource-staffing'],
+  ])('finds the documented work using %s and %s', (first, second, id) => {
+    const matches = filterCatalogue({ ...defaults, technologies: [first, second] });
+    expect(matches.professional.map((card) => card.id)).toContain(id);
+  });
   it('counts each card once per technology within the type and company regardless of checked options', () => {
     const personal = technologyCounts({ ...defaults, kind: 'personal', technologies: ['Nix'] });
     expect(personal.get('REST API')).toBe(1);
