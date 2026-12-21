@@ -68,11 +68,17 @@ describe('catalogue', () => {
     ['C#', 'WPF', 'geeksquad/stat-tracker'],
     ['C#', 'EF Core', 'skyline/network-health'],
     ['C#', 'AngularJS', 'skyline/express-scripts'],
+    ['SSIS', 'SSRS', 'skyline/express-scripts'],
     ['React', 'Redux', 'skyline/cleartrend'],
     ['React', 'Microsoft Graph', 'nri-na/ai-resource-staffing'],
   ])('finds the documented work using %s and %s', (first, second, id) => {
     const matches = filterCatalogue({ ...defaults, technologies: [first, second] });
     expect(matches.professional.map((card) => card.id)).toContain(id);
+  });
+  it('keeps the West IT Portal on existing ASP.NET filter links', () => {
+    const query = new URLSearchParams('company=West+Corporation&technology=ASP.NET');
+    const matches = filterCatalogue(parseCatalogueFilters(query, 'all'));
+    expect(matches.professional.map((card) => card.id)).toEqual(['west/it-portal']);
   });
   it('counts each card once per technology within the type and company regardless of checked options', () => {
     const personal = technologyCounts({ ...defaults, kind: 'personal', technologies: ['Nix'] });

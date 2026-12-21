@@ -27,7 +27,7 @@ export const PROJECT_DETAILS = {
   },
   'mile-of-music': {
     description: 'I added music playback and connected social feeds to the festival app for iOS and Android.',
-    technologies: ['Xamarin', 'C#', 'ASP.NET Web API', 'Azure', 'iOS', 'Android'],
+    technologies: ['Xamarin', 'C#', 'ASP.NET', 'Azure', 'iOS', 'Android'],
   },
   'jj-keller': {
     description:
@@ -37,7 +37,18 @@ export const PROJECT_DETAILS = {
   'express-scripts': {
     description:
       'I updated the drug rebate applications, redesigned how they exchanged data and automated database deployments.',
-    technologies: ['Angular', 'AngularJS', 'C#', '.NET Core', 'SQL Server', 'SSIS', 'Teradata', 'Jenkins'],
+    technologies: [
+      'Angular',
+      'AngularJS',
+      'C#',
+      'ASP.NET',
+      '.NET Core',
+      'SQL Server',
+      'SSIS',
+      'SSRS',
+      'Teradata',
+      'Jenkins',
+    ],
   },
   cleartrend: {
     description:
@@ -50,7 +61,8 @@ export const PROJECT_DETAILS = {
     technologies: ['C#', '.NET Core', 'ASP.NET Core MVC', 'JavaScript', 'SQL Server', 'EF Core'],
   },
   'stat-tracker': {
-    description: 'I built a Windows desktop app for our Geek Squad team to compare daily sales with the store budget.',
+    description:
+      'I built and deployed a Windows desktop app for our Geek Squad team to compare daily sales with the store budget.',
     technologies: ['C#', 'WPF', '.NET Framework', 'SQL Server'],
   },
   'database-tool': {
@@ -61,7 +73,7 @@ export const PROJECT_DETAILS = {
   'it-portal': {
     description:
       'I brought database search, job schedules and work requests together in one website for the IT department.',
-    technologies: ['ASP.NET MVC', 'C#', 'JavaScript', 'jQuery', 'Bootstrap', 'SQL Server'],
+    technologies: ['ASP.NET', 'C#', 'JavaScript', 'jQuery', 'Bootstrap', 'SQL Server', 'SSIS'],
   },
   'quick-launch': {
     description:

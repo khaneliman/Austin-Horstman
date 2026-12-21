@@ -192,7 +192,7 @@ export const COMPANIES = {
       { name: 'ClearTrend', route: 'cleartrend' },
       { name: 'Network Health', route: 'network-health' },
       { name: 'Mile of Music', route: 'mile-of-music' },
-      { name: 'JJ Keller', route: 'jj-keller' },
+      { name: 'J.J. Keller', route: 'jj-keller' },
     ],
   },
 
