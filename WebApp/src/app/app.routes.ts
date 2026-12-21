@@ -3,14 +3,15 @@ import { HomeComponent } from './home/home.component';
 import { HOME_METADATA } from './shared/services/route-metadata';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'index.html', redirectTo: 'home', pathMatch: 'full' },
   {
-    path: 'home',
+    path: '',
+    pathMatch: 'full',
     title: HOME_METADATA.title,
     data: { description: HOME_METADATA.description },
     component: HomeComponent,
   },
+  { path: 'home', redirectTo: '', pathMatch: 'full' },
+  { path: 'index.html', redirectTo: '', pathMatch: 'full' },
   {
     path: 'now',
     title: 'Now | Austin Horstman',

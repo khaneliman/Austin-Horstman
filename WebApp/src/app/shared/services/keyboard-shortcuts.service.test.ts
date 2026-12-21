@@ -9,7 +9,7 @@ import {
 describe('keyboard-shortcuts helpers', () => {
   describe('resolveGPrefixRoute', () => {
     it('maps known keys to routes', () => {
-      expect(resolveGPrefixRoute('h')).toBe('/home');
+      expect(resolveGPrefixRoute('h')).toBe('/');
       expect(resolveGPrefixRoute('a')).toBe('/personal/about');
       expect(resolveGPrefixRoute('c')).toBe('/personal/contact');
       expect(resolveGPrefixRoute('r')).toBe('/personal/resume');
@@ -18,7 +18,7 @@ describe('keyboard-shortcuts helpers', () => {
     });
 
     it('is case-insensitive', () => {
-      expect(resolveGPrefixRoute('H')).toBe('/home');
+      expect(resolveGPrefixRoute('H')).toBe('/');
     });
 
     it('returns undefined for unknown keys', () => {

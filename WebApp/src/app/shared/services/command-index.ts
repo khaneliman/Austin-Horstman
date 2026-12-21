@@ -32,7 +32,7 @@ export interface RankedCommandEntry {
 
 export function buildCommandIndex(): CommandEntry[] {
   const entries: CommandEntry[] = [
-    { id: 'page:home', kind: 'page', label: 'Home', hint: 'Landing page', target: 'route', route: '/home' },
+    { id: 'page:home', kind: 'page', label: 'Home', hint: 'Landing page', target: 'route', route: '/' },
     {
       id: 'page:about',
       kind: 'page',

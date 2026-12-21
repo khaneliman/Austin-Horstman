@@ -1,5 +1,6 @@
 import { VERSION } from '@angular/core';
 import { GITHUB_METRICS } from './github-metrics';
+import { PERSONAL_PROJECT_META } from './personal-project-meta';
 import { SITE_URL } from './site';
 
 export interface PersonalProject {
@@ -7,7 +8,7 @@ export interface PersonalProject {
   title: string;
   description: string;
   category: string;
-  technologies: string[];
+  technologies: readonly string[];
   featured: boolean;
   githubUrl?: string;
   liveUrl?: string;
@@ -17,7 +18,7 @@ export interface PersonalProject {
     name: string;
     description: string;
     route: string;
-    technologies: string[];
+    technologies: readonly string[];
   }[];
   highlights: string[];
 }
@@ -64,7 +65,7 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
           name: 'Cross-Platform Configuration',
           description: 'Unified system configuration across macOS, NixOS, and WSL with consistent environments',
           route: '/projects/personal/khanelinix',
-          technologies: ['Nix', 'NixOS', 'macOS', 'WSL'],
+          technologies: PERSONAL_PROJECT_META.khanelinix.technologies,
         },
       ],
       highlights: [
@@ -90,7 +91,7 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
           name: 'Neovim Editor',
           description: 'Advanced Neovim setup with GitHub Copilot, Claude Code, and modern completion engines',
           route: '/projects/personal/khanelivim',
-          technologies: ['Neovim', 'AI', 'LSP', 'Nixvim'],
+          technologies: PERSONAL_PROJECT_META.khanelivim.technologies,
         },
       ],
       highlights: [
@@ -116,21 +117,21 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
           description:
             'Contributed module and workflow improvements for Home Manager, including legacy compatibility support and module reliability updates.',
           route: '/projects/personal/home-manager',
-          technologies: ['Nix', 'GitHub Actions', 'NixOS', 'Linux', 'Documentation'],
+          technologies: PERSONAL_PROJECT_META['home-manager'].technologies,
         },
         {
           name: 'Nixvim',
           description:
             'Added new plugin modules (including AI/LSP and editor tooling integrations) and stabilized startup/runtime behavior in Nixvim.',
           route: '/projects/personal/nixvim',
-          technologies: ['Nix', 'Neovim', 'Lua', 'GitHub Actions'],
+          technologies: PERSONAL_PROJECT_META.nixvim.technologies,
         },
         {
           name: 'Nixpkgs',
           description:
             'Handled package update bursts and metadata improvements across vimPlugins, yaziPlugins, and luaPackages, including updater and changelog workflows.',
           route: '/projects/personal/nixpkgs',
-          technologies: ['Nix', 'macOS', 'Package Management'],
+          technologies: PERSONAL_PROJECT_META.nixpkgs.technologies,
         },
       ],
       highlights: [
@@ -154,7 +155,7 @@ export function generatePersonalProjectsGrid(): PersonalProject[] {
           name: 'Waybar',
           description: `Contributed ${waybarMetrics?.mergedPrs ?? 0} merged PRs to the Wayland status bar, including module fixes, new functionality, and stability improvements.`,
           route: '/projects/personal/waybar',
-          technologies: ['C++', 'GTK', 'Wayland'],
+          technologies: PERSONAL_PROJECT_META.waybar.technologies,
         },
         {
           name: 'Neovim Plugins',

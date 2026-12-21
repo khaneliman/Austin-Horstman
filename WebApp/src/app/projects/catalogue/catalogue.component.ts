@@ -29,12 +29,12 @@ import { ProjectListComponent } from './project-list.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatalogueComponent {
-  readonly catalogueDefault = input<'all' | 'professional' | 'personal'>();
+  readonly catalogueDefault = input<'all' | 'professional' | 'personal'>('all');
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly query = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
   private readonly defaultKind = computed<'all' | 'professional' | 'personal'>(() => {
-    const value = this.catalogueDefault() ?? this.route.snapshot.data['catalogueDefault'];
+    const value = this.catalogueDefault();
     return value === 'professional' ? 'professional' : value === 'personal' ? 'personal' : 'all';
   });
   protected readonly selectors = [

@@ -3,8 +3,9 @@ import { activeTab } from './navbar.helpers';
 
 describe('activeTab', () => {
   it.each<[string, ReturnType<typeof activeTab>]>([
-    ['', '/home'],
-    ['/home', '/home'],
+    ['', '/'],
+    ['/', '/'],
+    ['/home', '/'],
     ['/projects?tab=pro#section', '/projects'],
     ['/projects/professional/nri-na/farmlink-modernization', '/projects'],
     ['/projects/personal/khanelinix', '/projects'],

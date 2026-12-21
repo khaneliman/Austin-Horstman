@@ -22,8 +22,9 @@ const runtimeTest = test.extend<{ runtimeErrors: string[] }>({
 
 runtimeTest('legacy redirects and company entry points', async ({ page }) => {
   for (const [path, destination] of [
-    ['/', '/home'],
-    ['/index.html', '/home'],
+    ['/home', '/'],
+    ['/index.html', '/'],
+    ['/personal', '/personal/about'],
     ['/experience', '/experience/nri-na'],
     ['/projects/professional/corebts/nope', '/experience/corebts'],
     ['/personal/resume/education', '/personal/resume/education/foxvalley'],
@@ -540,7 +541,7 @@ runtimeTest('keyboard help does not activate shortcuts on the page behind it', a
   await page.keyboard.press('p');
   await page.keyboard.press('?');
   await expect(help).toBeHidden();
-  await expect(page).toHaveURL(/\/home$/);
+  await expect(page).toHaveURL('/');
 });
 
 runtimeTest('single-key preference persists without disabling modifier shortcuts', async ({ page }) => {
@@ -745,7 +746,7 @@ runtimeTest('Home chronology and case-study metadata survive navigation', async 
   );
   await expect(page.getByRole('heading', { name: 'Technology Stack', exact: true })).toHaveCount(0);
   await page.locator('app-footer').getByRole('link', { name: 'Austin Horstman', exact: true }).click();
-  await expect(page).toHaveURL(/\/home$/);
+  await expect(page).toHaveURL('/');
   const homeTitle = 'Austin Horstman | Solution Architect';
   await expect(page).toHaveTitle(homeTitle);
   await expect(description).toHaveAttribute('content', /solution architect/);

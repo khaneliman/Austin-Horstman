@@ -1,14 +1,7 @@
 import { Routes } from '@angular/router';
-import { AboutComponent } from './about/about.component';
-import { ContactComponent } from './contact/contact.component';
 
 export const PERSONAL_ROUTES: Routes = [
-  {
-    path: '',
-    title: 'About | Austin Horstman',
-    data: { description: 'About Austin Horstman and his software development background.' },
-    component: AboutComponent,
-  },
+  { path: '', redirectTo: 'about', pathMatch: 'full' },
   {
     path: 'resume',
     loadChildren: () => import('./resume/resume.routes').then((m) => m.RESUME_ROUTES),
@@ -17,12 +10,12 @@ export const PERSONAL_ROUTES: Routes = [
     path: 'about',
     title: 'About | Austin Horstman',
     data: { description: 'About Austin Horstman and his software development background.' },
-    component: AboutComponent,
+    loadComponent: () => import('./about/about.component').then((m) => m.AboutComponent),
   },
   {
     path: 'contact',
     title: 'Contact | Austin Horstman',
     data: { description: 'Contact Austin Horstman about software development and collaboration.' },
-    component: ContactComponent,
+    loadComponent: () => import('./contact/contact.component').then((m) => m.ContactComponent),
   },
 ];

@@ -1,5 +1,5 @@
 const G_PREFIX_ROUTES: Readonly<Record<string, string>> = {
-  h: '/home',
+  h: '/',
   a: '/personal/about',
   c: '/personal/contact',
   r: '/personal/resume',

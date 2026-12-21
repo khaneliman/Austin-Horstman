@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { ProfessionalProjectsComponent } from './professional.component';
 
 export const PROFESSIONAL_ROUTES: Routes = [
   {
@@ -9,7 +8,7 @@ export const PROFESSIONAL_ROUTES: Routes = [
       catalogueDefault: 'professional',
       description: 'Explore Austin Horstman’s professional software projects.',
     },
-    component: ProfessionalProjectsComponent,
+    loadComponent: () => import('../catalogue/catalogue.component').then((m) => m.CatalogueComponent),
   },
   { path: 'nri-na', redirectTo: '/experience/nri-na', pathMatch: 'full' },
   {

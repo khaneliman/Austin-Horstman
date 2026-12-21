@@ -5,29 +5,30 @@ import { heroArrowRight, heroBriefcase, heroChevronRight, heroMinus, heroPlus } 
 import { simpleNixos } from '@ng-icons/simple-icons';
 import { selectedProjects } from '../../projects/catalogue/catalogue';
 import { GITHUB_METRICS } from '../../shared/data/github-metrics';
+import { PERSONAL_PROJECT_META } from '../../shared/data/personal-project-meta';
 import { GridKeyboardNavDirective } from '../../shared/directives/grid-keyboard-nav.directive';
 import { formatIsoDate } from '../../shared/utils/date.utils';
 
 const nixpkgsMergedPrs = GITHUB_METRICS.repoMetrics.find((metric) => metric.repo === 'Nixpkgs')?.mergedPrs ?? 0;
 const openSource = [
   {
-    title: 'Home Manager',
+    title: PERSONAL_PROJECT_META['home-manager'].routeTitle,
     description:
       'I contributed SSH and Hyprland improvements, module reliability fixes, and maintenance for stable releases and continuous integration.',
-    technologies: ['Nix', 'Open Source', 'Configuration Management'],
+    technologies: PERSONAL_PROJECT_META['home-manager'].technologies,
     route: '/projects/personal/home-manager',
   },
   {
-    title: 'Nixvim',
+    title: PERSONAL_PROJECT_META.nixvim.routeTitle,
     description:
       'I added AI and language server plugin modules and fixed runtime issues with LSP attach events and VIMINIT output loading.',
-    technologies: ['Nix', 'Neovim', 'Lua'],
+    technologies: PERSONAL_PROJECT_META.nixvim.technologies,
     route: '/projects/personal/nixvim',
   },
   {
-    title: 'Nixpkgs',
+    title: PERSONAL_PROJECT_META.nixpkgs.routeTitle,
     description: `I maintain packages, metadata, and Lua and Neovim plugins. As of ${formatIsoDate(GITHUB_METRICS.asOf)}, ${nixpkgsMergedPrs} of my pull requests had merged.`,
-    technologies: ['Nix', 'Darwin', 'Package Management'],
+    technologies: PERSONAL_PROJECT_META.nixpkgs.technologies,
     route: '/projects/personal/nixpkgs',
   },
 ];

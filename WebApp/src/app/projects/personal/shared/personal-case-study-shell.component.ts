@@ -4,21 +4,10 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowLeft, heroArrowTopRightOnSquare } from '@ng-icons/heroicons/outline';
 import { catalogueLink } from '../../../shared/components/project-detail-template/catalogue-link';
 import { GITHUB_METRICS } from '../../../shared/data/github-metrics';
+import { PersonalCaseStudy } from '../../../shared/data/personal-case-studies';
 import { formatIsoDate } from '../../../shared/utils/date.utils';
 
-export interface PersonalCaseStudy {
-  title: string;
-  description: string;
-  repositoryUrl: string;
-  technologies: string[];
-  facts: { label: string; value: string }[];
-  overview: string;
-  sections: { title: string; items: string[] }[];
-  contributions?: {
-    repo: string;
-    pullRequests: { number: number; title: string; mergedAt: string; impact: string }[];
-  };
-}
+export type { PersonalCaseStudy };
 
 @Component({
   selector: 'app-personal-case-study-shell',

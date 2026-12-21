@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { ProjectsComponent } from './projects.component';
 
 export const PROJECTS_ROUTES: Routes = [
   {
@@ -9,7 +8,7 @@ export const PROJECTS_ROUTES: Routes = [
       catalogueDefault: 'all',
       description: 'Explore Austin Horstman’s professional and personal software projects.',
     },
-    component: ProjectsComponent,
+    loadComponent: () => import('./catalogue/catalogue.component').then((m) => m.CatalogueComponent),
   },
   {
     path: 'professional',

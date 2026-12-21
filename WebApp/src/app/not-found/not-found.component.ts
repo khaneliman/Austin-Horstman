@@ -14,7 +14,7 @@ import { DialogService } from '../shared/services/dialog.service';
         <p>That link may be out of date, or there may be a typo in the address.</p>
         <div class="mt-5 inline-grid grid-cols-[auto_auto] gap-3 sm:flex sm:flex-wrap">
           <button type="button" class="action-primary" (click)="dialogs.open('search')">Search portfolio</button>
-          <a class="action-secondary" routerLink="/home">Home</a>
+          <a class="action-secondary" routerLink="/">Home</a>
           <a class="action-secondary" routerLink="/projects">Projects</a>
           <a class="action-secondary" routerLink="/personal/resume">Résumé</a>
         </div>
