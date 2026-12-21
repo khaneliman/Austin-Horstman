@@ -81,7 +81,9 @@ runtimeTest('employment counts projects without treating each as a separate clie
   await expect(stats.locator('div').filter({ hasText: 'Projects' }).locator('dd')).toHaveText(String(projects));
 
   await page.goto('/experience/bestbuy');
-  await expect(stats.locator('div').filter({ hasText: 'Customers Served' }).locator('dd')).toHaveText('500+');
+  await expect(stats.locator('dt')).toHaveText(['Years', 'Projects']);
+  await expect(stats.locator('div').filter({ hasText: 'Projects' }).locator('dd')).toHaveText('1');
+  await expect(page.getByRole('link', { name: 'Stat Tracker' })).toBeVisible();
 });
 
 runtimeTest('direct case study and sibling navigation', async ({ page }) => {

@@ -36,7 +36,6 @@ export interface CompanyInfo {
     accent: string;
   };
   projectLabel?: string;
-  customersServed?: string;
   description: string;
   achievements?: readonly string[];
   experienceRoute: string;
@@ -83,7 +82,7 @@ export const COMPANIES = {
       accent: 'sky-600',
     },
     description:
-      "NRI-NA is a technology consulting company specializing in modern application development and digital transformation solutions. In 2025, Nomura Research Institute acquired Core BTS, expanding the company's global reach and enterprise capabilities. As a Solution Architect in the Modern Business Unit, I lead technical architecture and design initiatives for diverse clients, building cutting-edge applications using the latest technologies and development practices, with a focus on cloud-native architectures and scalable enterprise solutions. Across Skyline Technologies, Core BTS, and NRI-NA, I progressed from Software Engineer to Senior Software Engineer and then Solution Architect.",
+      'I joined Skyline Technologies in 2017 and stayed through two acquisitions, first by Core BTS and then by NRI-NA. I progressed from Software Engineer to Senior Software Engineer and then Solution Architect. At NRI-NA, my work has included replacing legacy insurance applications and helping underwriters review submissions.',
     achievements: [
       "Turned a 90-day proof of concept into SECURA Insurance's complete FarmLink front-end rewrite with a six-person team, replacing a 40-year-old desktop application with Blazor and .NET",
       'Passed all 1,369 automated parity tests without changing a single rating result on work previously estimated at more than two years',
@@ -96,14 +95,6 @@ export const COMPANIES = {
       'Led SECURA Insurance MuleSoft-to-.NET modernization, delivering a migration estimated at 3-4 years in 11 months while eliminating roughly $500K+ in annual licensing costs',
       'Created LLM agents, skills, commands, and MCP servers to analyze legacy MuleSoft systems, document behavior, and guide feature-parity implementation in custom .NET APIs',
       'Established comprehensive unit test coverage for migrated APIs where no equivalent automated regression suite previously existed',
-      'Drove team-wide agile process improvements as technical leader and scrum advisor, significantly increasing delivery speed and reducing development blockers',
-      'Successfully managed complex stakeholder relationships with business users, legacy system maintainers, and architects to create and prioritize backlogs under tight deadlines',
-      'Established comprehensive mentoring program for junior developers through code reviews, 1-on-1 meetings, and technical concept explanation',
-      'Architected enterprise-wide secure authentication and authorization model using JWT and role-based access controls, adopted across multiple Angular and Java REST API applications',
-      'Designed and deployed scalable cloud infrastructure using Bicep infrastructure-as-code and Kubernetes Helm charts on Azure, ensuring high availability for mission-critical workloads',
-      'Led the design and implementation of event-driven architecture using Kafka stream processors to support phased decommissioning of legacy mainframe systems in a high-impact modernization initiative',
-      'Streamlined development workflows and communication channels between development teams and leadership, maintaining high productivity during complex system transitions',
-      'Established architectural patterns and security frameworks that became organizational standards for modern application development',
     ],
     experienceRoute: '/experience/nri-na',
     projectsRoute: '/projects/professional/nri-na',
@@ -150,12 +141,15 @@ export const COMPANIES = {
       accent: 'green-500',
     },
     description:
-      'Core BTS is a technology consulting company specializing in modern application development and digital transformation solutions. I joined as a Software Engineer in January 2021 and was promoted to Senior Software Engineer in January 2022. Over my 4+ year tenure in the Modern Business Unit, I worked with diverse clients to build cutting-edge applications using the latest technologies and development practices, focusing on delivering scalable, maintainable solutions that drive business value and innovation.',
+      'I continued as a Software Engineer when Core BTS acquired Skyline Technologies in January 2021. Core BTS promoted me to Senior Software Engineer in January 2022. I stayed on through the NRI-NA acquisition in April 2025.',
     achievements: [
-      'Successfully architected and implemented NgRx state management across multiple Angular applications, modernizing Cold Fusion legacy systems and improving application performance and maintainability',
-      'Designed and built a comprehensive PDF rendering and annotation system using Fabric.js and Angular, integrated with Azure Blob Storage backend for scalable document management',
-      'Implemented enterprise-grade state management patterns that became the standard for subsequent Angular applications across the organization',
-      'Delivered seamless Azure integration for document storage and management, enabling scalable and secure file handling for client applications',
+      'Modernized ColdFusion applications with Angular and NgRx',
+      'Built a PDF viewer with Fabric.js so users could annotate documents stored in Azure Blob Storage',
+      'Wrote Kafka connectors, consumers and stream processors in C# and Java for an accounting system replacing a mainframe',
+      'Led the implementation of token-based authentication and role checks for Angular applications and Java APIs',
+      'Managed Azure resources with Bicep and Kubernetes deployments with Helm',
+      'Prioritized work with business users, architects and the engineers maintaining the legacy systems',
+      'Mentored junior developers through code reviews and one-on-one meetings',
     ],
     experienceRoute: '/experience/corebts',
     projectsRoute: '/projects/professional/corebts',
@@ -189,7 +183,7 @@ export const COMPANIES = {
       accent: 'cyan-500',
     },
     description:
-      'Skyline Technologies is a consulting company providing custom software development and technology solutions across multiple industries. As a Software Engineer, I worked on diverse client projects ranging from healthcare applications to retail platforms, developing full-stack solutions with modern frameworks and implementing best practices for scalable, maintainable code.',
+      'I worked on mobile apps, public websites and reporting tools for Skyline clients. I built forms for comparing health plans and finding doctors, converted school reports to Angular and worked on rebate processing and database deployments for Express Scripts.',
     experienceRoute: '/experience/skyline',
     projectsRoute: '/projects/professional/skyline',
     projects: [
@@ -223,7 +217,7 @@ export const COMPANIES = {
     },
     projectLabel: 'Tools Built',
     description:
-      'West Corporation is a global provider of technology-enabled services and solutions. As a Software Engineer in the IT Department, I developed internal tools and automation solutions to improve operational efficiency, including database management systems and employee portal applications using modern web technologies.',
+      "As a Programmer at West, I built tools to find client databases and check SSIS job schedules. I extended my supervisor's OnContact Quick Launch tool to clear caches and switch database settings for CRM developers. I later brought both search tools and work requests into one ASP.NET MVC portal.",
     experienceRoute: '/experience/west',
     projectsRoute: '/projects/professional/west',
     projects: [
@@ -252,9 +246,8 @@ export const COMPANIES = {
       secondary: 'gray-900',
       accent: 'orange-600',
     },
-    customersServed: '500+',
     description:
-      'Best Buy Geek Squad provides technology support and services to customers. As an Advanced Repair Agent, I provided technical support and developed internal tools to improve customer service efficiency, including stat tracking systems and operational dashboards to help agents manage their performance and customer interactions. This was my first professional role in technology, building foundational experience in customer service and software development.',
+      'As an Advanced Repair Agent, I built a C# desktop app to track sales and budgets for our Geek Squad team. I used WPF and SQL Server so our manager could import corporate budgets and export sales reports by employee or date range.',
     experienceRoute: '/experience/bestbuy',
     projectsRoute: '/projects/professional/geeksquad',
     projects: [{ name: 'Stat Tracker', route: 'stat-tracker' }],

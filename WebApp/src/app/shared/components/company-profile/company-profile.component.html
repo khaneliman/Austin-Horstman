@@ -34,12 +34,6 @@
         <dt>{{ company.projectLabel ?? 'Projects' }}</dt>
         <dd>{{ company.projects.length }}</dd>
       </div>
-      @if (company.customersServed) {
-        <div>
-          <dt>Customers Served</dt>
-          <dd>{{ company.customersServed }}</dd>
-        </div>
-      }
     </dl>
 
     @if (history?.length || successor) {
