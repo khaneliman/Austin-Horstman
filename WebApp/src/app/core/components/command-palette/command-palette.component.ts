@@ -11,26 +11,25 @@ import {
   viewChildren,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { buildCommandIndex, CommandEntry, CommandKind } from '../../../shared/services/command-index';
+import {
+  buildCommandIndex,
+  CommandEntry,
+  CommandKind,
+  RankedCommandEntry,
+  rankCommandEntries,
+} from '../../../shared/services/command-index';
 import { DialogService } from '../../../shared/services/dialog.service';
 import { ThemeService } from '../../../shared/services/theme.service';
 import { AVAILABLE_THEMES } from '../../../shared/services/theme-palette';
-import { fuzzyMatch, highlightMatch } from '../../../shared/utils/fuzzy-match';
 import { SOCIAL_PROFILES } from '../../services/social-links.service';
 
 type CopyState = { kind: 'copying' } | { kind: 'copied' } | { kind: 'failed'; url: string };
-
-interface RankedEntry {
-  entry: CommandEntry;
-  labelSegments: { text: string; matched: boolean }[];
-}
 
 const KIND_LABEL: Record<CommandKind, string> = {
   page: 'Page',
   company: 'Company',
   project: 'Case Study',
   personal: 'Open Source',
-  tech: 'Tech',
   action: 'Action',
 };
 
@@ -39,7 +38,6 @@ const KIND_GLYPH: Record<CommandKind, string> = {
   company: '◆',
   project: '§',
   personal: '✦',
-  tech: '#',
   action: '⚡',
 };
 
@@ -52,6 +50,7 @@ const ACTION_ENTRIES: CommandEntry[] = [
     kind: 'action',
     label: 'Toggle theme',
     hint: 'Switch between light and dark',
+    target: 'action',
     action: { kind: 'toggle-theme' },
     keywords: 'dark light mode appearance color scheme',
   },
@@ -60,6 +59,7 @@ const ACTION_ENTRIES: CommandEntry[] = [
     kind: 'action',
     label: 'Copy link to this page',
     hint: 'Copy the current URL to your clipboard',
+    target: 'action',
     action: { kind: 'copy-link' },
     keywords: 'share url clipboard',
   },
@@ -68,7 +68,8 @@ const ACTION_ENTRIES: CommandEntry[] = [
     kind: 'action',
     label: 'GitHub',
     hint: 'github.com/khaneliman',
-    external: SOCIAL_PROFILES.links.github,
+    target: 'external',
+    url: SOCIAL_PROFILES.links.github,
     keywords: 'open source code repositories nix',
   },
   {
@@ -76,7 +77,8 @@ const ACTION_ENTRIES: CommandEntry[] = [
     kind: 'action',
     label: 'LinkedIn',
     hint: 'Connect professionally',
-    external: SOCIAL_PROFILES.links.linkedin,
+    target: 'external',
+    url: SOCIAL_PROFILES.links.linkedin,
     keywords: 'connect network hire',
   },
   {
@@ -84,6 +86,7 @@ const ACTION_ENTRIES: CommandEntry[] = [
     kind: 'action',
     label: 'sudo hire-me',
     hint: 'Jump to the contact page',
+    target: 'route',
     route: '/personal/contact',
     keywords: 'hire job contact work opportunity recruit',
   },
@@ -93,6 +96,7 @@ const ACTION_ENTRIES: CommandEntry[] = [
       kind: 'action',
       label: `Theme: ${option.label}`,
       hint: 'Switch color palette',
+      target: 'action',
       action: { kind: 'set-palette', palette: option.id },
       keywords: `colorscheme palette theme nvim neovim ${option.id}`,
     })
@@ -124,38 +128,7 @@ export class CommandPaletteComponent {
 
   private readonly options = viewChildren<ElementRef<HTMLButtonElement>>('option');
   private readonly index = [...buildCommandIndex(), ...ACTION_ENTRIES];
-  readonly results = computed<RankedEntry[]>(() => {
-    const q = this.query().trim();
-    const items = this.index;
-    if (!q) {
-      return items.slice(0, 8).map((entry) => ({
-        entry,
-        labelSegments: [{ text: entry.label, matched: false }],
-      }));
-    }
-
-    const ranked: { entry: CommandEntry; score: number; indices: readonly number[] }[] = [];
-    for (const entry of items) {
-      const labelMatch = fuzzyMatch(q, entry.label);
-      const keywordMatch = entry.keywords ? fuzzyMatch(q, entry.keywords) : null;
-      const hintMatch = fuzzyMatch(q, entry.hint);
-      const candidates = [
-        labelMatch && { score: labelMatch.score * 3, indices: labelMatch.indices },
-        keywordMatch && { score: keywordMatch.score, indices: [] as number[] },
-        hintMatch && { score: hintMatch.score * 0.6, indices: [] as number[] },
-      ].filter((m): m is { score: number; indices: readonly number[] } => m !== null);
-      if (!candidates.length) continue;
-      const best = candidates.reduce((a, b) => (a.score >= b.score ? a : b));
-      const labelIndices = labelMatch?.indices ?? [];
-      ranked.push({ entry, score: best.score, indices: labelIndices });
-    }
-
-    ranked.sort((a, b) => b.score - a.score);
-    return ranked.slice(0, 12).map(({ entry, indices }) => ({
-      entry,
-      labelSegments: highlightMatch(entry.label, indices),
-    }));
-  });
+  readonly results = computed<RankedCommandEntry[]>(() => rankCommandEntries(this.index, this.query()));
 
   constructor() {
     effect(() => {
@@ -195,22 +168,26 @@ export class CommandPaletteComponent {
   }
 
   executeEntry(entry: CommandEntry): void {
-    if (entry.action) {
-      switch (entry.action.kind) {
-        case 'copy-link':
-          void this.copyLink();
-          return;
-        case 'toggle-theme':
-          this.theme.toggleTheme();
-          break;
-        case 'set-palette':
-          this.theme.setThemeName(entry.action.palette);
-          break;
-      }
-    } else if (entry.external) {
-      window.open(entry.external, '_blank', 'noopener,noreferrer');
-    } else if (entry.route) {
-      void this.router.navigateByUrl(entry.route);
+    switch (entry.target) {
+      case 'action':
+        switch (entry.action.kind) {
+          case 'copy-link':
+            void this.copyLink();
+            return;
+          case 'toggle-theme':
+            this.theme.toggleTheme();
+            break;
+          case 'set-palette':
+            this.theme.setThemeName(entry.action.palette);
+            break;
+        }
+        break;
+      case 'external':
+        window.open(entry.url, '_blank', 'noopener,noreferrer');
+        break;
+      case 'route':
+        void this.router.navigateByUrl(entry.route);
+        break;
     }
     this.dialogs.close();
   }
