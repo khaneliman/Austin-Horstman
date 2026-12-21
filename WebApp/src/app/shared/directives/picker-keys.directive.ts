@@ -1,4 +1,4 @@
-import { Directive, ElementRef, inject } from '@angular/core';
+import { ChangeDetectorRef, Directive, ElementRef, inject } from '@angular/core';
 
 @Directive({
   selector: 'dialog[appPickerKeys]',
@@ -6,6 +6,7 @@ import { Directive, ElementRef, inject } from '@angular/core';
 })
 export class PickerKeysDirective {
   private readonly dialog = inject<ElementRef<HTMLDialogElement>>(ElementRef);
+  private readonly changes = inject(ChangeDetectorRef);
 
   protected onKeydown(event: KeyboardEvent): void {
     // Page shortcuts must not run behind a native modal.
@@ -13,6 +14,8 @@ export class PickerKeysDirective {
     if (event.isComposing || !['Enter', 'ArrowDown', 'ArrowUp'].includes(event.key)) return;
     const dialog = this.dialog.nativeElement;
     const search = dialog.querySelector('input');
+    // A key can arrive before Angular renders the results of the last input event.
+    if (event.target === search) this.changes.detectChanges();
     const options = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-picker-option]'));
     if (event.key === 'Enter') {
       if (event.target !== search) return;

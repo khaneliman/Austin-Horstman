@@ -889,9 +889,14 @@ runtimeTest('Stack trace switches projects and finds a child technology by keybo
   await expect(dialog.getByRole('button', { name: /^WSL / })).toBeFocused();
   await page.keyboard.press('ArrowUp');
   await expect(search).toBeFocused();
-  await search.fill('REST API');
-  await search.press('Enter');
+  // Send both events before the next render so Enter cannot rely on a frame between keystrokes.
+  await search.evaluate((field: HTMLInputElement) => {
+    field.value = 'REST API';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+  });
   await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL((url) => url.searchParams.get('technology') === 'REST API');
   const connections = page.locator('.circuit > svg .lit path');
   await expect(connections).toHaveCount(2);
   expect(
