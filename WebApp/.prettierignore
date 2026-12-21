@@ -1,7 +1,12 @@
 dist/
 node_modules/
 coverage/
+tmp/
+out-tsc/
+output/
 *.min.js
 *.min.css
-package-lock.json
+bun.lock
 .angular/
+lint-results.json
+src/app/now/data/merges.json

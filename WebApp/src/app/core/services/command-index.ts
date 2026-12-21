@@ -8,9 +8,7 @@ export type CommandKind = 'page' | 'company' | 'project' | 'personal' | 'action'
 // Side-effecting commands handled by the palette component, which owns the
 // router, theme service, and clipboard. Navigational entries use route/external.
 export type CommandAction =
-  | { kind: 'toggle-theme' }
-  | { kind: 'copy-link' }
-  | { kind: 'set-palette'; palette: ThemeName };
+  { kind: 'toggle-theme' } | { kind: 'copy-link' } | { kind: 'set-palette'; palette: ThemeName };
 
 export type CommandTarget =
   | { target: 'route'; route: string }

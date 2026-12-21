@@ -93,17 +93,15 @@ const ACTION_ENTRIES: CommandEntry[] = [
     route: '/personal/contact',
     keywords: 'hire job contact work opportunity recruit',
   },
-  ...AVAILABLE_THEMES.map(
-    (option): CommandEntry => ({
-      id: `action:theme:${option.id}`,
-      kind: 'action',
-      label: `Theme: ${option.label}`,
-      hint: 'Switch color palette',
-      target: 'action',
-      action: { kind: 'set-palette', palette: option.id },
-      keywords: `colorscheme palette theme nvim neovim ${option.id}`,
-    })
-  ),
+  ...AVAILABLE_THEMES.map((option): CommandEntry => ({
+    id: `action:theme:${option.id}`,
+    kind: 'action',
+    label: `Theme: ${option.label}`,
+    hint: 'Switch color palette',
+    target: 'action',
+    action: { kind: 'set-palette', palette: option.id },
+    keywords: `colorscheme palette theme nvim neovim ${option.id}`,
+  })),
 ];
 
 @Component({
