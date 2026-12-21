@@ -1,2 +1,0 @@
-# Keep the automatic Compose override inert. Use docker-compose.development.yml explicitly.
-services: {}
