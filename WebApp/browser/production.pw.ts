@@ -799,8 +799,14 @@ runtimeTest('production app-shell caching and security headers', async ({ page, 
     .locator('script[src]')
     .first()
     .evaluate((script: HTMLScriptElement) => script.src);
+
+  const bundleResponse = await request.head(bundle);
+  expect(bundleResponse.status()).toBe(200);
+  expect(bundleResponse.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  expect(bundleResponse.headers()['x-content-type-options']).toBe('nosniff');
+  expect(bundleResponse.headers()['x-frame-options']).toBe('SAMEORIGIN');
+
   for (const [path, maxAge] of [
-    [bundle, 31536000],
     ['/assets/images/skyline.webp', 3600],
     ['/favicon.ico', 3600],
   ] as const) {
@@ -808,6 +814,13 @@ runtimeTest('production app-shell caching and security headers', async ({ page, 
     expect(response.status()).toBe(200);
     expect(response.headers()['cache-control']).toBe(`max-age=${maxAge}`);
   }
+
+  const healthResponse = await request.get('/health');
+  expect(healthResponse.status()).toBe(200);
+  expect(await healthResponse.text()).toBe('healthy\n');
+  expect(healthResponse.headers()['content-type']).toContain('text/plain');
+  expect(healthResponse.headers()['x-content-type-options']).toBe('nosniff');
+  expect(healthResponse.headers()['x-frame-options']).toBe('SAMEORIGIN');
 
   for (const path of ['/', '/index.html', '/projects/professional/nri-na/farmlink-modernization']) {
     const response = await request.get(path);
@@ -820,8 +833,13 @@ runtimeTest('production app-shell caching and security headers', async ({ page, 
     expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(headers['permissions-policy']).toBe('geolocation=(), microphone=(), camera=()');
     expect(headers['strict-transport-security']).toBe('max-age=31536000; includeSubDomains');
-    expect(headers['content-security-policy']).toContain("frame-ancestors 'self'");
-    expect(headers['content-security-policy']).toContain("form-action 'self'");
+    const csp = headers['content-security-policy'] ?? '';
+    expect(csp).toContain("frame-ancestors 'self'");
+    expect(csp).toContain("form-action 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("img-src 'self' data: https://ghchart.rshah.org");
+    expect(csp).toMatch(/script-src 'self' 'sha256-[^']+'/);
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
   }
 });
 
@@ -1122,6 +1140,7 @@ runtimeTest('Resume keeps detail links and visible print history', async ({ page
 
 runtimeTest('representative routes pass axe WCAG 2 A/AA checks in light and dark modes', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const routes = [
     '/',
     '/personal/resume',
@@ -1140,7 +1159,8 @@ runtimeTest('representative routes pass axe WCAG 2 A/AA checks in light and dark
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(
         results.violations.map(
-          (v) => `${mode} ${route}: ${v.id} (${v.impact ?? 'unknown'}) -> ${v.nodes.length} nodes`
+          (v) =>
+            `${mode} ${route}: ${v.id} (${v.impact ?? 'unknown'}) -> ${v.nodes.map((n) => `${n.html} [${n.failureSummary ?? ''}]`).join(' | ')}`
         ),
         `Axe violations on ${route} (${mode})`
       ).toEqual([]);

@@ -26,6 +26,11 @@ services:
       dockerfile: Dockerfile
     ports:
       - "127.0.0.1:${WEBAPP_DEV_PORT:-4200}:4200"
+    volumes:
+      - ./WebApp/src:/usr/src/app/src
+      - ./WebApp/angular.json:/usr/src/app/angular.json:ro
+      - ./WebApp/tsconfig.json:/usr/src/app/tsconfig.json:ro
+      - ./WebApp/tsconfig.app.json:/usr/src/app/tsconfig.app.json:ro
     cap_drop:
       - ALL
     security_opt:

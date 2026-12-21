@@ -57,6 +57,12 @@ config = replaceOrThrow(
 );
 config = replaceOrThrow(config, /\/tmp\/nginx\.pid/, quote(resolve(scratch, 'nginx.pid')), 'pid path');
 config = replaceOrThrow(config, /\/etc\/nginx\/mime\.types/, quote(mime), 'mime.types path');
+const securityHeaders = resolve('nginx-security-headers.conf');
+await access(securityHeaders);
+config = config.replaceAll('/etc/nginx/security-headers.conf', quote(securityHeaders));
+if (!config.includes(quote(securityHeaders))) {
+  throw new Error('Expected nginx.conf to include /etc/nginx/security-headers.conf');
+}
 config = replaceOrThrow(config, /\/usr\/share\/nginx\/html/, quote(resolve('dist/web-app/browser')), 'document root');
 config = replaceOrThrow(config, /\blisten\s+8080;/, 'listen       127.0.0.1:' + port + ';', 'listen directive');
 config = config.replaceAll(/\/tmp\/([a-z]+_temp)/g, (_, name) => quote(resolve(scratch, name)));
