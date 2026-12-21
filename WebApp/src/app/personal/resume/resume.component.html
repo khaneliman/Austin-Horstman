@@ -5,7 +5,10 @@
       <span>{{ profile.name }} · </span>Résumé
     </h1>
     <p>
-      {{ profile.title }} · {{ profile.yearsOfExperience }}+ years in tech · {{ profile.location }}
+      <span>
+        {{ profile.title }} · {{ profile.yearsOfExperience }}+ years in tech <span class="max-sm:hidden">· </span
+        ><span class="max-sm:block">{{ profile.location }}</span>
+      </span>
       <a class="hidden print:inline" [href]="website">{{ website }}</a>
     </p>
     <div class="actions">

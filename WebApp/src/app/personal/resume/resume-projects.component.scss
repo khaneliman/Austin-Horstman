@@ -120,7 +120,7 @@ button {
   }
 }
 
-@media screen and (max-width: 48rem) {
+@media screen and (max-width: 44rem) {
   :host {
     grid-template-columns: minmax(0, 1fr);
   }

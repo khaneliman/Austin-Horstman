@@ -27,7 +27,7 @@ li {
   position: relative;
   display: grid;
   align-items: center;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.5em;
   min-height: 2.35em;
   overflow-wrap: anywhere;
@@ -88,7 +88,7 @@ ng-icon {
 
 @media screen and (max-width: 60rem) {
   .skills {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   }
 
   .skills > :last-child {

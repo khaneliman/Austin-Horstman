@@ -24,7 +24,10 @@
             @if ('company' in card) {
               {{ card.company }} ·
             }
-            {{ card.technologies.join(', ') }}
+            @for (technology of card.technologies; track technology) {
+              <span class="whitespace-nowrap">{{ technology }}</span
+              >{{ $last ? '' : ', ' }}
+            }
           </small>
         </div>
       </article>

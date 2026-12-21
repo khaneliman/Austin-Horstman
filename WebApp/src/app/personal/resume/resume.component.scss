@@ -13,6 +13,10 @@
 @media screen {
   .page-banner {
     padding-block: clamp(1.625rem, 2.25vw, 2.5rem);
+
+    p {
+      max-width: none;
+    }
   }
 
   .page-content {
@@ -104,6 +108,7 @@ section a {
     float: right;
     width: clamp(3.75rem, 20vw, 12rem);
     margin: 0 3% 0 0.75rem;
+    transform-origin: bottom;
     transition: transform 250ms ease-out;
   }
 
@@ -144,6 +149,7 @@ button.text-link {
 
 #employment button {
   margin-top: 0.35em;
+  text-wrap: balance;
 }
 
 article p,
