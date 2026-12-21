@@ -1,4 +1,4 @@
-<dialog #dialog closedby="any" aria-labelledby="orbit-picker-title" (close)="active.set(false)">
+<dialog #dialog appPickerKeys closedby="any" aria-labelledby="orbit-picker-title" (close)="active.set(false)">
   <header>
     <h2 id="orbit-picker-title">Find a repository</h2>
     <button type="button" aria-label="Close" (click)="dialog.close()">
@@ -27,7 +27,7 @@
   <div #matches class="matches">
     @for (repo of results(); track repo.slug) {
       <button
-        #option
+        data-picker-option
         type="button"
         [style.--key]="repo.color"
         [attr.aria-current]="merge().repoId === repo.id ? 'true' : null"
