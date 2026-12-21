@@ -89,7 +89,7 @@
     "postcss": "^8.5.26",
     "prettier": "^3.9.6",
     "tailwindcss": "^4.3.3",
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.2",
     "typescript-eslint": "8.67.0",
     "vitest": "^5.1.2"
   }
