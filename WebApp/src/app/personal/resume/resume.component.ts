@@ -12,10 +12,11 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroArrowRight, heroChevronDown, heroTrophy } from '@ng-icons/heroicons/outline';
+import { heroArrowRight, heroChevronDown, heroPrinter, heroTrophy } from '@ng-icons/heroicons/outline';
 import { CareerTimelineComponent } from '../../shared/components/career-timeline/career-timeline.component';
 import { COMPANIES, FARMLINK_ACHIEVEMENTS, getAllCompanies } from '../../shared/data/companies';
 import { getPersonalProfile } from '../../shared/data/profile';
+import { SITE_URL } from '../../shared/data/site';
 import { useAnchorOffset } from '../../shared/utils/anchor-offset';
 import { CourseworkComponent } from './education/foxvalley/coursework.component';
 import { ResumeProjectsComponent } from './resume-projects.component';
@@ -33,11 +34,12 @@ import { ResumeSkillsComponent } from './resume-skills.component';
     ResumeSkillsComponent,
     CourseworkComponent,
   ],
-  providers: [provideIcons({ heroArrowRight, heroChevronDown, heroTrophy })],
+  providers: [provideIcons({ heroArrowRight, heroChevronDown, heroPrinter, heroTrophy })],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResumeComponent {
   protected readonly profile = getPersonalProfile();
+  protected readonly website = SITE_URL;
   protected readonly currentCompany = COMPANIES['nri-na'];
   protected readonly allCompanies = getAllCompanies();
   protected readonly highlights = FARMLINK_ACHIEVEMENTS;
@@ -92,6 +94,10 @@ export class ResumeComponent {
       }
     }
     this.activeIndex.set(active);
+  }
+
+  protected printResume(): void {
+    window.print();
   }
 
   protected jumpTo(section: HTMLHeadingElement): void {

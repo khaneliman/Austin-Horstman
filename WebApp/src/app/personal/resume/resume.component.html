@@ -4,11 +4,23 @@
     <h1>
       <span>{{ profile.name }} · </span>Résumé
     </h1>
-    <p>{{ profile.title }} · {{ profile.yearsOfExperience }}+ years in tech · {{ profile.location }}</p>
+    <p>
+      {{ profile.title }} · {{ profile.yearsOfExperience }}+ years in tech · {{ profile.location }}
+      <a class="hidden print:inline" [href]="website">{{ website }}</a>
+    </p>
     <div class="actions">
       <a class="action-primary" [routerLink]="currentCompany.experienceRoute">Current role</a>
       <a class="action-secondary" routerLink="/projects">Projects</a>
       <a class="action-secondary" routerLink="/personal/contact">Contact</a>
+      <button
+        class="text-link min-w-11 justify-center max-lg:rounded-md max-lg:bg-(--color-surface) max-lg:px-2"
+        type="button"
+        title="Print or save as PDF"
+        (click)="printResume()"
+      >
+        <ng-icon name="heroPrinter" aria-hidden="true" size="1.35em" />
+        <span class="sr-only sm:not-sr-only">Print or save as PDF</span>
+      </button>
     </div>
   </div>
 </header>

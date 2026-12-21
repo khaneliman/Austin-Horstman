@@ -90,6 +90,8 @@ button {
   }
 
   @media print {
+    padding-block: 0.35em;
+
     button,
     ng-icon {
       display: none;
@@ -97,6 +99,16 @@ button {
 
     a {
       min-height: 0;
+    }
+
+    > div {
+      margin-block: 0.15em 0.25em;
+    }
+
+    small {
+      font-size: 0.85em;
+      line-height: 1.4;
+      margin-top: 0.2em;
     }
   }
 }
@@ -118,6 +130,10 @@ button {
   :host {
     display: block;
     margin-top: 0.5em;
+
+    > div {
+      break-inside: avoid;
+    }
   }
 
   h3 {

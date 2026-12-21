@@ -79,6 +79,10 @@ body {
   }
 }
 
+@page resume {
+  margin: 0.4in 0.5in;
+}
+
 /* Print: hide app chrome and force ink-on-paper rendering globally. */
 @media print {
   .skip-to-content,
@@ -92,6 +96,11 @@ body {
 
   :root {
     color-scheme: light;
+
+    // Assigning the named page only at the route outlet leaves a blank first sheet.
+    &:has(app-resume) {
+      page: resume;
+    }
   }
 
   html,

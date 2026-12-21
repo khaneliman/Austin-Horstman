@@ -190,6 +190,13 @@ small {
 }
 
 @media (max-width: 370px) {
+  header .actions {
+    gap: 0.25em;
+    a {
+      padding-inline: 0.4em;
+    }
+  }
+
   .degree .actions {
     column-gap: 1em;
     font-size: 0.9em;
@@ -201,22 +208,53 @@ small {
 }
 
 @media print {
+  :host {
+    font-size: 10.5pt;
+    line-height: 1.35;
+    --color-border: #aaa;
+    --color-link: black;
+  }
+
   nav,
+  .path,
   .actions,
   .degree img,
-  .degree app-coursework,
   .text-link {
     display: none;
   }
 
-  section + section,
-  article {
-    margin-block: 1em;
+  .page-width {
+    width: 100%;
+  }
+
+  .page-banner p {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .page-content {
+    padding-block: 1em 0;
+  }
+
+  section + section {
+    margin-top: 1em;
+  }
+
+  .achievements {
+    max-width: none;
+  }
+
+  .degree {
+    margin-top: 0.5em;
+    padding-top: 0.5em;
+    h3 {
+      font-size: 1.14em;
+    }
   }
 
   h2,
-  h3,
-  section > p {
+  h3 {
     break-after: avoid;
   }
 

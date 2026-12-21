@@ -1029,8 +1029,12 @@ runtimeTest('Resume keeps detail links and visible print history', async ({ page
   await page.goto('/personal/resume');
   await expect(page.getByRole('heading', { name: 'Education', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Employment', exact: true })).toBeVisible();
+  const coursework = page.getByText('Object-oriented programming', { exact: true });
+  await expect(coursework).toBeHidden();
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.skip-to-content')).toBeHidden();
+  await expect(page.getByRole('link', { name: publicOrigin, exact: true })).toBeVisible();
+  await expect(coursework).toBeVisible();
   await expect(page.locator('#technology').getByRole('link')).toHaveCount(0);
   await expect(page.locator('#technology').getByText('5 out of 5').first()).toBeVisible();
   const entries = page.locator('.career-timeline__entry');
