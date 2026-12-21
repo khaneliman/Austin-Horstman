@@ -13,7 +13,8 @@ import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroChevronLeft, heroChevronRight, heroSparkles } from '@ng-icons/heroicons/outline';
 import { formatIsoDate } from '../shared/utils/date.utils';
-import { monthlyActivity, type OrbitMerge, orbitAuthor, repositoryFor } from './orbit-data';
+import { MergeTimelineComponent } from './merge-timeline.component';
+import { type OrbitMerge, orbitAuthor, repositoryFor } from './orbit-data';
 
 export interface OrbitSelection {
   row: OrbitMerge;
@@ -22,7 +23,7 @@ export interface OrbitSelection {
 
 @Component({
   selector: 'app-orbit-detail',
-  imports: [RouterLink, NgIcon],
+  imports: [RouterLink, NgIcon, MergeTimelineComponent],
   providers: [provideIcons({ heroArrowRight, heroChevronLeft, heroChevronRight, heroSparkles })],
   templateUrl: './orbit-detail.component.html',
   styleUrl: './orbit-detail.component.scss',
@@ -35,7 +36,6 @@ export class OrbitDetailComponent {
   private readonly projectLink = viewChild.required<ElementRef<HTMLAnchorElement>>('projectLink');
   private readonly browse = viewChild<ElementRef<HTMLAnchorElement>>('browse');
   protected readonly repo = computed(() => repositoryFor(this.selection().row));
-  protected readonly activity = computed(() => monthlyActivity(this.repo()));
   protected readonly date = computed(() => formatIsoDate(this.selection().row.date));
   protected readonly repoUrl = computed(() => 'https://github.com/' + this.repo().slug);
   protected readonly pullsUrl = computed(() => {

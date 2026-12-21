@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.activity {
+  display: flex;
+  gap: 5px;
+  margin-top: 17px;
+  button {
+    color: var(--color-muted);
+    font: 11px var(--font-mono);
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    &:enabled {
+      cursor: pointer;
+    }
+    &:disabled {
+      opacity: 0.65;
+    }
+    &:is(:hover:enabled, [aria-pressed='true']) {
+      color: var(--selected);
+      border-color: currentColor;
+      i:not(.empty) {
+        opacity: 1;
+        box-shadow: 0 0 6px color-mix(in srgb, var(--selected) 35%, transparent);
+      }
+    }
+  }
+  span {
+    display: flex;
+    align-items: end;
+    gap: clamp(1px, 0.12vw, 2px);
+    height: 43px;
+    margin-bottom: 5px;
+  }
+  i {
+    flex: 1;
+    background: var(--selected);
+    opacity: 0.78;
+    border-radius: 1px;
+    &:not(.empty) {
+      min-height: 13%;
+    }
+    &.empty {
+      background: #414d6c;
+    }
+  }
+}
+
+@media (max-width: 60rem) {
+  .activity span {
+    height: 34px;
+    gap: 1px;
+  }
+}
+
+@media (max-width: 45rem) {
+  .activity {
+    margin-top: 12px;
+  }
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}

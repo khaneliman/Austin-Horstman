@@ -48,7 +48,7 @@ it('keeps empty years and counts December and January in different years', () =>
   const repo = orbitRepositories[0];
   if (!repo) throw new Error('Expected a repository');
   const rows = ['2026-01-02', '2026-01-01', '2024-12-31'].map((date) => ({ ...repo.lead, date }));
-  const { years, peak } = monthlyActivity({ ...repo, rows });
+  const { years, peak } = monthlyActivity(rows);
   expect(peak).toBe(2);
   expect(years.map(({ year, count }) => [year, count])).toEqual([
     [2024, 1],
@@ -57,4 +57,6 @@ it('keeps empty years and counts December and January in different years', () =>
   ]);
   expect(years[0]?.months[11]).toBe(1);
   expect(years[2]?.months[0]).toBe(2);
+  expect(monthlyActivity(rows.slice(0, 1), rows).years.map((period) => period.count)).toEqual([0, 0, 1]);
+  expect(monthlyActivity([], rows).years.map((period) => period.count)).toEqual([0, 0, 0]);
 });

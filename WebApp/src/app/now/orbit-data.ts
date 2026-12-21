@@ -83,16 +83,16 @@ export function repositoryFor(merge: OrbitMerge): OrbitRepository {
   return repo;
 }
 
-export function monthlyActivity(repo: OrbitRepository) {
-  const first = Number(repo.rows.at(-1)?.date.slice(0, 4));
-  const last = Number(repo.rows[0]?.date.slice(0, 4));
+export function monthlyActivity(rows: readonly OrbitMerge[], range = rows) {
+  const first = Number(range.at(-1)?.date.slice(0, 4));
+  const last = Number(range[0]?.date.slice(0, 4));
   const years = Array.from({ length: last - first + 1 }, (_, i) => ({
     year: first + i,
     months: Array<number>(12).fill(0),
     count: 0,
   }));
   let peak = 0;
-  for (const row of repo.rows) {
+  for (const row of rows) {
     const year = years[Number(row.date.slice(0, 4)) - first];
     const month = Number(row.date.slice(5, 7)) - 1;
     if (!year || month < 0 || month > 11) throw new Error(`Invalid merge date: ${row.date}`);

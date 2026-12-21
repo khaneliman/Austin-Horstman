@@ -15,33 +15,7 @@
     </h2>
     <span>{{ total }} {{ total === 1 ? 'merge' : 'merges' }}</span>
   </div>
-  @if (activity().years.length > 1) {
-    <div
-      class="activity"
-      role="group"
-      aria-label="Monthly merges"
-      aria-description="Select a year to browse its pull requests. Select it again to show all years."
-    >
-      @for (period of activity().years; track period.year) {
-        @let label = period.year + ': ' + period.count + (period.count === 1 ? ' merge' : ' merges');
-        <button
-          type="button"
-          [disabled]="!period.count"
-          [attr.aria-label]="label"
-          [title]="label"
-          [attr.aria-pressed]="period.year === year"
-          (click)="changeYear(period.year)"
-        >
-          <span aria-hidden="true">
-            @for (count of period.months; track $index) {
-              <i [class.empty]="!count" [style.height.%]="count ? (100 * count) / activity().peak : 4"></i>
-            }
-          </span>
-          {{ period.year }}
-        </button>
-      }
-    </div>
-  }
+  <app-merge-timeline [rows]="project.rows" [year]="year" (choose)="changeYear($event)" />
 </div>
 <article aria-live="polite" aria-atomic="true" aria-label="Selected contribution">
   <div class="meta">
