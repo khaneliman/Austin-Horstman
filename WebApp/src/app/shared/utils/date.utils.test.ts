@@ -166,9 +166,10 @@ describe('formatIsoDate', () => {
     it(`preserves calendar dates and rejects invalid input in ${timeZone}`, () => {
       // Separate processes ensure the runtime starts in each target time zone.
       const script = `
-        import { formatIsoDate, parseEmploymentDate } from ${JSON.stringify(import.meta.resolve('./date.utils'))};
+        import { formatEmploymentMonth, formatIsoDate, parseEmploymentDate } from ${JSON.stringify(import.meta.resolve('./date.utils'))};
         const start = parseEmploymentDate('2013-08');
         const anniversary = [start.getFullYear(), start.getMonth() + 1, start.getDate()];
+        const months = ['2025-04', '2021-01'].map((value) => formatEmploymentMonth(value));
         const valid = ${JSON.stringify(validDates)}.map(([date]) => [
           formatIsoDate(date, 'long'), formatIsoDate(date, 'short')
         ]);
@@ -176,7 +177,7 @@ describe('formatIsoDate', () => {
           try { formatIsoDate(date); return false; }
           catch (error) { return error instanceof RangeError; }
         });
-        console.log(JSON.stringify({ valid, invalid, anniversary }));
+        console.log(JSON.stringify({ valid, invalid, anniversary, months }));
       `;
       const result = Bun.spawnSync([process.execPath, '--eval', script], {
         cwd: import.meta.dir,
@@ -186,6 +187,7 @@ describe('formatIsoDate', () => {
       expect(result.exitCode).toBe(0);
       expect(JSON.parse(result.stdout.toString())).toEqual({
         anniversary: [2013, 8, 1],
+        months: ['April 2025', 'January 2021'],
         valid: validDates.map(([, long, short]) => [long, short]),
         invalid: invalidDates.map(() => true),
       });

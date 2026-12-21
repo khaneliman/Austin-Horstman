@@ -29,6 +29,10 @@ export function parseEmploymentDate(value: string): Date {
   return new Date(Number(year), Number(month) - 1, Number(day));
 }
 
+export function formatEmploymentMonth(value: string): string {
+  return parseEmploymentDate(value).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+}
+
 /**
  * Format a date range from start/end date strings
  * @param dateStart Start date in 'YYYY-MM' or 'YYYY-MM-DD' format

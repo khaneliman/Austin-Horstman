@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
@@ -7,7 +6,7 @@ import { COMPANIES, getCompanyWithTenure } from '../../data/companies';
 import { getProjectsForCompany } from '../../data/projects';
 import { LogoStylingService } from '../../services/logo-styling.service';
 import { useAnchorOffset } from '../../utils/anchor-offset';
-import { formatDateRange } from '../../utils/date.utils';
+import { formatDateRange, formatEmploymentMonth } from '../../utils/date.utils';
 
 function companyById(id: unknown) {
   const company = Object.values(COMPANIES).find((entry) => entry.id === id);
@@ -20,7 +19,7 @@ function companyById(id: unknown) {
   templateUrl: './company-profile.component.html',
   styleUrl: './company-profile.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, NgIconComponent],
+  imports: [RouterLink, NgIconComponent],
   providers: [provideIcons({ heroArrowLeft, heroArrowTopRightOnSquare, heroChevronRight })],
 })
 export class CompanyProfileComponent {
@@ -35,6 +34,8 @@ export class CompanyProfileComponent {
     range: formatDateRange(entry.dateStart, entry.dateEnd),
   }));
   protected readonly successor = this.company.acquiredBy && companyById(this.company.acquiredBy.companyId);
+  protected readonly acquisitionDate =
+    this.company.acquiredBy && formatEmploymentMonth(this.company.acquiredBy.acquisitionDate);
 
   constructor() {
     useAnchorOffset();

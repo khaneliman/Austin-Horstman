@@ -49,10 +49,10 @@
           <small>{{ entry.range }}</small>
         </div>
       }
-      @if (successor && company.acquiredBy) {
+      @if (successor && acquisitionDate) {
         <p class="role">
           Acquired by <a class="text-link" [routerLink]="successor.experienceRoute">{{ successor.name }}</a> in
-          {{ company.acquiredBy.acquisitionDate | date: 'MMMM yyyy' }}
+          {{ acquisitionDate }}
         </p>
       }
     }
