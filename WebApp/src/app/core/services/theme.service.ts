@@ -41,9 +41,8 @@ export class ThemeService {
 
   private initialize(): void {
     const view = this.document.defaultView;
-    const storage = view?.localStorage;
     const systemDark = view?.matchMedia?.('(prefers-color-scheme: dark)');
-    const mode = readPreference(MODE_STORAGE_KEY, storage);
+    const mode = readPreference(MODE_STORAGE_KEY, view);
     this.hasExplicitMode = isTheme(mode);
     this._theme.set(resolveTheme(mode, systemDark?.matches ?? false));
 
@@ -57,7 +56,7 @@ export class ThemeService {
       this.destroyRef.onDestroy(() => systemDark.removeEventListener('change', followSystem));
     }
 
-    this._palette.set(normalizeThemeName(readPreference(PALETTE_STORAGE_KEY, storage)));
+    this._palette.set(normalizeThemeName(readPreference(PALETTE_STORAGE_KEY, view)));
   }
 
   private setupEffects(): void {
@@ -75,7 +74,7 @@ export class ThemeService {
     this.hasExplicitMode = true;
     this._theme.set(theme);
     if (this.isBrowser) {
-      savePreference(MODE_STORAGE_KEY, theme, this.document.defaultView?.localStorage);
+      savePreference(MODE_STORAGE_KEY, theme, this.document.defaultView);
     }
   }
 
@@ -88,7 +87,7 @@ export class ThemeService {
     if (isThemeName(name)) {
       this._palette.set(name);
       if (this.isBrowser) {
-        savePreference(PALETTE_STORAGE_KEY, name, this.document.defaultView?.localStorage);
+        savePreference(PALETTE_STORAGE_KEY, name, this.document.defaultView);
       }
     }
   }

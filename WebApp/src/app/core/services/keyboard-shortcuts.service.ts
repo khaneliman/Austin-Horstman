@@ -35,14 +35,14 @@ export class KeyboardShortcutsService {
   private initialized = false;
 
   private readonly _singleKeysEnabled = signal(
-    parseSingleKeyPreference(readPreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, this.document.defaultView?.localStorage))
+    parseSingleKeyPreference(readPreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, this.document.defaultView))
   );
   /** Whether single-character shortcuts (j, k, g, f, /, ?, ...) respond. Modifier shortcuts are unaffected. */
   readonly singleKeysEnabled = this._singleKeysEnabled.asReadonly();
 
   setSingleKeysEnabled(enabled: boolean): void {
     this._singleKeysEnabled.set(enabled);
-    savePreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, enabled ? 'on' : 'off', this.document.defaultView?.localStorage);
+    savePreference(SINGLE_KEY_SHORTCUTS_STORAGE_KEY, enabled ? 'on' : 'off', this.document.defaultView);
     if (!enabled) {
       this.clearPrefix();
       this.linkHints.deactivate();
