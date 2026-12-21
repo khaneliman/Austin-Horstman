@@ -968,12 +968,29 @@ runtimeTest(
   }
 );
 
+runtimeTest('résumé skill links only trace technologies with project evidence', async ({ page }) => {
+  await page.goto('/personal/resume#technology');
+  const skills = page.locator('#technology');
+  const rust = skills.getByRole('listitem').filter({ hasText: /^\s*Rust/ });
+  await expect(rust).toBeVisible();
+  await expect(rust.getByRole('link')).toHaveCount(0);
+  await skills.getByRole('link', { name: /^C\+\+:/ }).click();
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/personal/resume/technology' && url.searchParams.get('technology') === 'C++'
+  );
+  const inputs = page.getByRole('group', { name: 'Technologies', exact: true });
+  await expect(inputs.getByRole('button', { name: 'C++', pressed: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Waybar' })).toHaveAttribute('href', '/projects/personal/waybar');
+});
+
 runtimeTest('Resume keeps detail links and visible print history', async ({ page }, testInfo) => {
   await page.goto('/personal/resume');
   await expect(page.getByRole('heading', { name: 'Education', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Employment', exact: true })).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.skip-to-content')).toBeHidden();
+  await expect(page.locator('#technology').getByRole('link')).toHaveCount(0);
+  await expect(page.locator('#technology').getByText('5 out of 5').first()).toBeVisible();
   const entries = page.locator('.career-timeline__entry');
   await expect(entries).toHaveCount(3);
   const tenure = entries.first();

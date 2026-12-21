@@ -54,23 +54,7 @@
 
   <section id="technology">
     <h2 #sectionHeading class="section-title" tabindex="-1">Technology</h2>
-    <p>{{ technologyCount }} technologies across enterprise applications, Nix systems, and developer tools.</p>
-    @for (group of skillGroups; track group.title) {
-      <article>
-        <h3>{{ group.title }}</h3>
-        <ul class="tech-tags">
-          @for (tech of group.skills; track tech.name) {
-            <li>
-              {{ tech.name }}
-              @if (tech.skillLevel !== undefined) {
-                ({{ tech.skillLevel }}/5)
-              }
-            </li>
-          }
-        </ul>
-      </article>
-    }
-    <a class="text-link" routerLink="technology">View technology details</a>
+    <app-resume-skills />
   </section>
 
   <section id="education">

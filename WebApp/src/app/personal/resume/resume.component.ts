@@ -15,38 +15,20 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CareerTimelineComponent } from '../../shared/components/career-timeline/career-timeline.component';
 import { COMPANIES, getAllCompanies } from '../../shared/data/companies';
 import { getPersonalProfile } from '../../shared/data/profile';
-import {
-  getAllTechnologyNames,
-  getInterestedTechnologies,
-  getLearnedTechnologies,
-  getProficientTechnologies,
-  TechnologySkill,
-} from '../../shared/data/technologies';
 import { ResumeProjectsComponent } from './resume-projects.component';
-
-const byProficiency = (a: TechnologySkill, b: TechnologySkill) => (b.skillLevel ?? 0) - (a.skillLevel ?? 0);
+import { ResumeSkillsComponent } from './resume-skills.component';
 
 @Component({
   selector: 'app-resume',
   templateUrl: './resume.component.html',
   styleUrl: './resume.component.scss',
-  imports: [RouterLink, CareerTimelineComponent, ResumeProjectsComponent],
+  imports: [RouterLink, CareerTimelineComponent, ResumeProjectsComponent, ResumeSkillsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResumeComponent {
   protected readonly profile = getPersonalProfile();
   protected readonly currentCompany = COMPANIES['nri-na'];
   readonly allCompanies = getAllCompanies();
-
-  protected readonly technologyCount = getAllTechnologyNames().length;
-  readonly proficientTechnologies = getProficientTechnologies().sort(byProficiency);
-  readonly learnedTechnologies = getLearnedTechnologies().sort(byProficiency);
-  readonly interestedTechnologies = getInterestedTechnologies();
-  protected readonly skillGroups = [
-    { title: 'Proficient', skills: this.proficientTechnologies },
-    { title: 'Learned', skills: this.learnedTechnologies },
-    { title: 'Interested', skills: this.interestedTechnologies },
-  ];
 
   protected readonly headings = viewChildren<ElementRef<HTMLHeadingElement>>('sectionHeading');
   protected readonly activeIndex = signal(0);

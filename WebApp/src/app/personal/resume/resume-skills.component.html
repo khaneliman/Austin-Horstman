@@ -1,0 +1,35 @@
+<div class="intro">
+  <p>{{ technologyCount }} technologies across enterprise applications, Nix systems, and developer tools.</p>
+  <a class="text-link" routerLink="technology">
+    View technology details <ng-icon name="heroArrowRight" aria-hidden="true" size="1em" />
+  </a>
+</div>
+<div class="skills">
+  @for (group of skillGroups; track group.title) {
+    <div>
+      <h3>{{ group.title }}</h3>
+      <ul>
+        @for (tech of group.skills; track tech.name) {
+          <li>
+            {{ tech.name }}
+            @if (tech.skillLevel !== undefined) {
+              <span class="sr-only print:not-sr-only">{{ tech.skillLevel }} out of 5</span>
+              <span class="meter" aria-hidden="true">
+                @for (level of [1, 2, 3, 4, 5]; track level) {
+                  <span [class.filled]="level <= tech.skillLevel"></span>
+                }
+              </span>
+            }
+            @if (projectCounts.get(tech.name); as count) {
+              <a class="text-link" routerLink="technology" [queryParams]="{ technology: tech.name }">
+                <span class="sr-only">{{ tech.name }}:</span>
+                {{ count }} {{ count === 1 ? 'project' : 'projects' }}
+                <ng-icon name="heroArrowRight" aria-hidden="true" size="1em" />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>
