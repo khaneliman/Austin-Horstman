@@ -43,7 +43,7 @@ jobs:
           if-no-files-found: error
   smoke-web:
     needs: build-web
-    # Playwright 1.59.1 has no Chromium build for Ubuntu 26.04.
+    # Keep Ubuntu 24.04 aligned with Playwright 1.65.2 Chromium support.
     runs-on: ubuntu-24.04
     permissions:
       contents: read

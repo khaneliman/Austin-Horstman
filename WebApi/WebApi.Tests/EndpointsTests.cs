@@ -105,5 +105,7 @@ public sealed class EndpointsTests : IClassFixture<EndpointsTests.ProductionApiF
     private sealed class FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => utcNow;
+
+        public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
     }
 }

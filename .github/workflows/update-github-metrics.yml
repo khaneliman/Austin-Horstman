@@ -105,6 +105,8 @@ jobs:
         id: validate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_METRICS_TOKEN: ${{ secrets.METRICS_PR_TOKEN != '' }}
+          METRICS_PR_AUTHOR: ${{ vars.METRICS_PR_AUTHOR }}
           PR_NUMBER: ${{ steps.metrics-pr.outputs.number }}
         run: |
           pr_json="$(
@@ -123,8 +125,13 @@ jobs:
           repo_owner="${GITHUB_REPOSITORY%%/*}"
           changed_files="$(gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --name-only)"
 
-          if [ "$author" != "app/github-actions" ]; then
-            echo "Unexpected PR author: $author"
+          expected_author="app/github-actions"
+          if [ "$HAS_METRICS_TOKEN" = "true" ]; then
+            expected_author="${METRICS_PR_AUTHOR:-$repo_owner}"
+          fi
+
+          if [ "$author" != "$expected_author" ]; then
+            echo "Unexpected PR author: $author (expected $expected_author)"
             exit 1
           fi
 

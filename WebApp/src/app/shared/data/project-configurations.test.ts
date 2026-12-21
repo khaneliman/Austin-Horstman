@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { COMPANIES } from './companies';
 import { PROJECT_CONFIGURATIONS } from './project-configurations';
 
 describe('Project Configurations', () => {
@@ -81,7 +82,7 @@ describe('Project Configurations', () => {
   });
 
   it('should have consistent company keys', () => {
-    const validCompanyKeys = ['skyline', 'corebts', 'west', 'geeksquad', 'nri-na', 'bestbuy'];
+    const validCompanyKeys = Object.keys(COMPANIES);
 
     Object.values(PROJECT_CONFIGURATIONS).forEach((config) => {
       expect(validCompanyKeys).toContain(config.companyKey);

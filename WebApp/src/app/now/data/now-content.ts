@@ -70,11 +70,11 @@ export function buildRecentShipped(merges: readonly OrbitMerge[] = orbitMerges, 
     if (pinnedRepos.has(repo)) continue;
     const existing = pickedByRepo.get(repo);
     if (!existing) {
+      if (pickedByRepo.size >= limit) continue;
       pickedByRepo.set(repo, merge);
     } else if (existing.date === merge.date && !existing.story && merge.story) {
       pickedByRepo.set(repo, merge);
     }
-    if (pickedByRepo.size >= limit && !pickedByRepo.has(repo)) continue;
   }
 
   const derived: Omit<ShippedItem, 'displayDate'>[] = [...pickedByRepo.entries()]

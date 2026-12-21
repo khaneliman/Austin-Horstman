@@ -11,7 +11,7 @@ COPY --chown=node:node package.json bun.lock ./
 
 USER node
 
-RUN bun install --frozen-lockfile
+RUN HUSKY=0 bun install --frozen-lockfile
 
 COPY --chown=node:node . .
 
