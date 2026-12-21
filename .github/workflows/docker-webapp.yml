@@ -130,7 +130,7 @@ jobs:
           test "$revision" = "$SOURCE_SHA"
           container=$(docker run --detach --publish 127.0.0.1:8080:8080 "$ref")
           trap 'docker rm --force "$container"' EXIT
-          health=$(curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/health)
+          health=$(curl -fsS --max-time 3 --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/health)
           test "$health" = healthy
           projects=$(curl -fsS http://127.0.0.1:8080/projects)
           grep -q '<app-root' <<< "$projects"
