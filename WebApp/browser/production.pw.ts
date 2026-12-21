@@ -381,6 +381,16 @@ runtimeTest('navbar opens a fresh terminal and restores focus on Escape', async 
   await expect(page.getByRole('dialog', { name: 'Command palette' }).getByRole('combobox')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await expect(input).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('?');
+  const shortcuts = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
+  await expect(shortcuts).toBeVisible();
+  await expect.poll(() => shortcuts.evaluate((element) => element.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(shortcuts).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
 
 runtimeTest('command palette contains focus and restores its trigger', async ({ page }) => {

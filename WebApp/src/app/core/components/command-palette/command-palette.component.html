@@ -1,113 +1,107 @@
-@if (isOpen()) {
-  <div
-    class="command-palette-backdrop fixed inset-0 z-[100] flex items-start justify-center bg-(--color-night)/40 px-4 pt-[min(10dvh,6rem)] backdrop-blur-md dark:bg-(--color-night)/70"
-    (click)="onBackdropClick($event)"
-    role="presentation"
-  >
-    <div
-      class="command-palette flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-surface-raised) shadow-2xl"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Command palette"
-    >
-      <div class="flex items-center gap-3 border-b border-(--color-border) px-5 py-4">
-        <span class="font-mono text-xs uppercase tracking-[0.22em] text-(--color-link)" aria-hidden="true">⌘K</span>
-        <input
-          #searchInput
-          type="text"
-          role="combobox"
-          aria-label="Search pages, case studies, and projects"
-          aria-autocomplete="list"
-          [attr.aria-controls]="results().length ? 'command-palette-results' : null"
-          [attr.aria-expanded]="results().length > 0"
-          [attr.aria-activedescendant]="results().length ? 'command-palette-option-' + activeIndex() : null"
-          [value]="query()"
-          (input)="onQueryChange(searchInput.value)"
-          placeholder="Jump to a page, case study, or project…"
-          autocomplete="off"
-          spellcheck="false"
-          class="min-w-0 flex-1 bg-transparent text-base text-(--color-ink) placeholder:text-(--color-muted) focus:outline-none"
-        />
-        <kbd class="hidden font-mono text-[10px] uppercase tracking-widest text-(--color-muted) sm:inline">
-          esc to close
-        </kbd>
-      </div>
-
-      <div role="status" class="shrink-0 text-sm text-(--color-ink)">
-        @if (copyState(); as copy) {
-          <div class="border-b border-(--color-border) px-5 py-3">
-            @switch (copy.kind) {
-              @case ('copying') {
-                Copying link…
-              }
-              @case ('copied') {
-                Link copied.
-              }
-              @case ('failed') {
-                Could not copy automatically. Copy the link below.
-                <input
-                  #pageLink
-                  aria-label="Page link"
-                  readonly
-                  [value]="copy.url"
-                  (focus)="pageLink.select()"
-                  class="mt-2 block w-full rounded border border-(--color-border) bg-(--color-surface) p-2"
-                />
-              }
-            }
-          </div>
-        }
-      </div>
-
-      <div class="min-h-0 max-h-[60dvh] overflow-y-auto py-2">
-        @if (!results().length) {
-          <p class="px-5 py-8 text-center text-sm text-(--color-muted)">
-            No matches. Try a company, project, or page name.
-          </p>
-        } @else {
-          <ul id="command-palette-results" role="listbox" aria-label="Results" class="flex flex-col gap-0.5 px-2">
-            @for (item of results(); track item.entry.id; let i = $index) {
-              <li role="none">
-                <button
-                  type="button"
-                  #option
-                  role="option"
-                  tabindex="-1"
-                  [id]="'command-palette-option-' + i"
-                  [attr.aria-selected]="activeIndex() === i"
-                  (click)="executeEntry(item.entry)"
-                  (mouseenter)="activeIndex.set(i)"
-                  class="flex w-full items-center gap-4 rounded-lg px-3 py-2.5 text-left text-(--color-ink) aria-selected:bg-(--color-surface) aria-selected:ring-1 aria-selected:ring-inset aria-selected:ring-(--color-link)"
-                >
-                  <span class="font-mono text-sm text-(--color-link)" aria-hidden="true">{{
-                    kindGlyph[item.entry.kind]
-                  }}</span>
-                  <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="truncate text-sm font-semibold">
-                      @for (seg of item.labelSegments; track $index) {
-                        <span [class]="seg.matched ? 'text-(--color-link) font-semibold' : ''">{{ seg.text }}</span>
-                      }
-                    </span>
-                    <span class="truncate text-xs text-(--color-muted)">{{ item.entry.hint }}</span>
-                  </span>
-                  <span
-                    class="sr-only font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted) sm:not-sr-only"
-                  >
-                    {{ kindLabel[item.entry.kind] }}
-                  </span>
-                </button>
-              </li>
-            }
-          </ul>
-        }
-      </div>
-
-      <div
-        class="flex items-center justify-between border-t border-(--color-border) px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted)"
-      >
-        <span>↑ ↓ navigate · ⏎ open</span>
-        <span aria-live="polite">{{ results().length }} results</span>
-      </div>
+<dialog
+  [appModalDialog]="isOpen()"
+  aria-label="Command palette"
+  class="command-palette mx-auto mt-[min(10dvh,6rem)] mb-auto max-h-[90dvh] w-[min(36rem,calc(100%-2rem))] max-w-none flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-surface-raised) p-0 text-(--color-ink) shadow-2xl backdrop:bg-(--color-night)/40 backdrop:backdrop-blur-md open:flex dark:backdrop:bg-(--color-night)/70"
+>
+  @if (isOpen()) {
+    <div class="flex items-center gap-3 border-b border-(--color-border) px-5 py-4">
+      <span class="font-mono text-xs uppercase tracking-[0.22em] text-(--color-link)" aria-hidden="true">⌘K</span>
+      <input
+        #searchInput
+        data-dialog-focus
+        type="text"
+        role="combobox"
+        aria-label="Search pages, case studies, and projects"
+        aria-autocomplete="list"
+        [attr.aria-controls]="results().length ? 'command-palette-results' : null"
+        [attr.aria-expanded]="results().length > 0"
+        [attr.aria-activedescendant]="results().length ? 'command-palette-option-' + activeIndex() : null"
+        [value]="query()"
+        (input)="onQueryChange(searchInput.value)"
+        placeholder="Jump to a page, case study, or project…"
+        autocomplete="off"
+        spellcheck="false"
+        class="min-w-0 flex-1 bg-transparent text-base text-(--color-ink) placeholder:text-(--color-muted) focus:outline-none"
+      />
+      <kbd class="hidden font-mono text-[10px] uppercase tracking-widest text-(--color-muted) sm:inline">
+        esc to close
+      </kbd>
     </div>
-  </div>
-}
+
+    <div role="status" class="shrink-0 text-sm text-(--color-ink)">
+      @if (copyState(); as copy) {
+        <div class="border-b border-(--color-border) px-5 py-3">
+          @switch (copy.kind) {
+            @case ('copying') {
+              Copying link…
+            }
+            @case ('copied') {
+              Link copied.
+            }
+            @case ('failed') {
+              Could not copy automatically. Copy the link below.
+              <input
+                #pageLink
+                aria-label="Page link"
+                readonly
+                [value]="copy.url"
+                (focus)="pageLink.select()"
+                class="mt-2 block w-full rounded border border-(--color-border) bg-(--color-surface) p-2"
+              />
+            }
+          }
+        </div>
+      }
+    </div>
+
+    <div class="min-h-0 max-h-[60dvh] overflow-y-auto py-2">
+      @if (!results().length) {
+        <p class="px-5 py-8 text-center text-sm text-(--color-muted)">
+          No matches. Try a company, project, or page name.
+        </p>
+      } @else {
+        <ul id="command-palette-results" role="listbox" aria-label="Results" class="flex flex-col gap-0.5 px-2">
+          @for (item of results(); track item.entry.id; let i = $index) {
+            <li role="none">
+              <button
+                type="button"
+                #option
+                role="option"
+                tabindex="-1"
+                [id]="'command-palette-option-' + i"
+                [attr.aria-selected]="activeIndex() === i"
+                (click)="executeEntry(item.entry)"
+                (mouseenter)="activeIndex.set(i)"
+                class="flex w-full items-center gap-4 rounded-lg px-3 py-2.5 text-left text-(--color-ink) aria-selected:bg-(--color-surface) aria-selected:ring-1 aria-selected:ring-inset aria-selected:ring-(--color-link)"
+              >
+                <span class="font-mono text-sm text-(--color-link)" aria-hidden="true">{{
+                  kindGlyph[item.entry.kind]
+                }}</span>
+                <span class="flex min-w-0 flex-1 flex-col">
+                  <span class="truncate text-sm font-semibold">
+                    @for (seg of item.labelSegments; track $index) {
+                      <span [class]="seg.matched ? 'text-(--color-link) font-semibold' : ''">{{ seg.text }}</span>
+                    }
+                  </span>
+                  <span class="truncate text-xs text-(--color-muted)">{{ item.entry.hint }}</span>
+                </span>
+                <span
+                  class="sr-only font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted) sm:not-sr-only"
+                >
+                  {{ kindLabel[item.entry.kind] }}
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div
+      class="flex items-center justify-between border-t border-(--color-border) px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted)"
+    >
+      <span>↑ ↓ navigate · ⏎ open</span>
+      <span aria-live="polite">{{ results().length }} results</span>
+    </div>
+  }
+</dialog>

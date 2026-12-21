@@ -1,78 +1,72 @@
-@if (isOpen()) {
-  <div
-    class="fixed inset-0 z-[110] flex items-center justify-center bg-(--color-night)/40 px-4 backdrop-blur-md dark:bg-(--color-night)/70"
-    (click)="onBackdropClick($event)"
-    role="presentation"
-  >
-    <div
-      class="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-surface-raised) shadow-2xl"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="shortcuts-help-title"
-    >
-      <div class="flex items-center justify-between border-b border-(--color-border) px-5 py-4">
-        <div class="flex flex-col">
-          <span class="font-mono text-xs uppercase tracking-[0.22em] text-(--color-link)" aria-hidden="true">?</span>
-          <h2 id="shortcuts-help-title" class="text-lg font-semibold text-(--color-ink)">Keyboard shortcuts</h2>
-        </div>
-        <button
-          type="button"
-          (click)="close()"
-          class="rounded-lg p-1.5 text-(--color-muted) hover:text-(--color-link)"
-          aria-label="Close keyboard shortcuts"
-        >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
+<dialog
+  [appModalDialog]="isOpen()"
+  aria-labelledby="shortcuts-help-title"
+  class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] max-w-none flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-surface-raised) p-0 text-(--color-ink) shadow-2xl backdrop:bg-(--color-night)/40 backdrop:backdrop-blur-md open:flex dark:backdrop:bg-(--color-night)/70"
+>
+  @if (isOpen()) {
+    <div class="flex items-center justify-between border-b border-(--color-border) px-5 py-4">
+      <div class="flex flex-col">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-(--color-link)" aria-hidden="true">?</span>
+        <h2 id="shortcuts-help-title" class="text-lg font-semibold text-(--color-ink)">Keyboard shortcuts</h2>
       </div>
-
-      <div class="min-h-0 max-h-[70dvh] space-y-6 overflow-y-auto px-5 py-5">
-        <label
-          class="flex cursor-pointer items-start justify-between gap-4 rounded-lg border border-(--color-border) px-3 py-2.5"
-        >
-          <span class="flex flex-col gap-0.5">
-            <span class="text-sm font-semibold text-(--color-ink)">Single-key shortcuts</span>
-            <span class="text-xs text-(--color-muted)">
-              Turn off if keys trigger by accident, for example with speech input. Cmd/Ctrl+K and Esc still work.
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            class="mt-0.5 h-4 w-4 shrink-0 accent-(--color-link)"
-            [checked]="singleKeysEnabled()"
-            (change)="onSingleKeysChange($event)"
-          />
-        </label>
-
-        @for (group of groups; track group.label) {
-          <section>
-            <h3 class="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted)">
-              {{ group.label }}
-            </h3>
-            <ul class="flex flex-col gap-1.5">
-              @for (binding of group.bindings; track binding.sequence) {
-                <li class="flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 text-sm text-(--color-ink)">
-                  <span>{{ binding.description }}</span>
-                  <kbd
-                    class="rounded-md border border-(--color-border) bg-(--color-surface) px-2 py-0.5 font-mono text-xs text-(--color-ink) shadow-sm"
-                  >
-                    {{ binding.sequence }}
-                  </kbd>
-                </li>
-              }
-            </ul>
-          </section>
-        }
-      </div>
-
-      <div
-        class="flex items-center justify-between border-t border-(--color-border) px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted)"
+      <button
+        data-dialog-focus
+        type="button"
+        (click)="close()"
+        class="rounded-lg p-1.5 text-(--color-muted) hover:text-(--color-link)"
+        aria-label="Close keyboard shortcuts"
       >
-        <span>{{ singleKeysEnabled() ? 'Press ? to toggle' : 'Single-key shortcuts off' }}</span>
-        <span>Esc to close</span>
-      </div>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
-  </div>
-}
+
+    <div class="min-h-0 max-h-[70dvh] space-y-6 overflow-y-auto px-5 py-5">
+      <label
+        class="flex cursor-pointer items-start justify-between gap-4 rounded-lg border border-(--color-border) px-3 py-2.5"
+      >
+        <span class="flex flex-col gap-0.5">
+          <span class="text-sm font-semibold text-(--color-ink)">Single-key shortcuts</span>
+          <span class="text-xs text-(--color-muted)">
+            Turn off if keys trigger by accident, for example with speech input. Cmd/Ctrl+K and Esc still work.
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          role="switch"
+          class="mt-0.5 h-4 w-4 shrink-0 accent-(--color-link)"
+          [checked]="singleKeysEnabled()"
+          (change)="onSingleKeysChange($event)"
+        />
+      </label>
+
+      @for (group of groups; track group.label) {
+        <section>
+          <h3 class="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-(--color-muted)">
+            {{ group.label }}
+          </h3>
+          <ul class="flex flex-col gap-1.5">
+            @for (binding of group.bindings; track binding.sequence) {
+              <li class="flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 text-sm text-(--color-ink)">
+                <span>{{ binding.description }}</span>
+                <kbd
+                  class="rounded-md border border-(--color-border) bg-(--color-surface) px-2 py-0.5 font-mono text-xs text-(--color-ink) shadow-sm"
+                >
+                  {{ binding.sequence }}
+                </kbd>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    <div
+      class="flex items-center justify-between border-t border-(--color-border) px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-(--color-muted)"
+    >
+      <span>{{ singleKeysEnabled() ? 'Press ? to toggle' : 'Single-key shortcuts off' }}</span>
+      <span>Esc to close</span>
+    </div>
+  }
+</dialog>

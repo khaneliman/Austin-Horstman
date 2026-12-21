@@ -12,6 +12,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { ModalDialogDirective } from '../../../shared/directives/modal-dialog.directive';
 import {
   buildCommandIndex,
   CommandEntry,
@@ -107,6 +108,7 @@ const ACTION_ENTRIES: CommandEntry[] = [
 
 @Component({
   selector: 'app-command-palette',
+  imports: [ModalDialogDirective],
   templateUrl: './command-palette.component.html',
   styleUrl: './command-palette.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -142,9 +144,6 @@ export class CommandPaletteComponent {
       const listener = (event: KeyboardEvent) => this.handleShortcut(event);
       this.document.addEventListener('keydown', listener);
       onCleanup(() => this.document.removeEventListener('keydown', listener));
-    });
-    afterRenderEffect(() => {
-      if (this.isOpen() && !this.pageLink()) this.searchInput()?.nativeElement.focus();
     });
     afterRenderEffect(() => this.pageLink()?.nativeElement.focus());
   }
@@ -193,7 +192,8 @@ export class CommandPaletteComponent {
         break;
       case 'route':
         void this.router.navigateByUrl(entry.route);
-        break;
+        this.dialogs.close({ restoreFocus: false });
+        return;
     }
     this.dialogs.close();
   }
@@ -208,11 +208,5 @@ export class CommandPaletteComponent {
     const copied = await copyTextToClipboard(this.document, url);
     if (this.copyState() !== pending) return;
     this.copyState.set(copied ? { kind: 'copied' } : { kind: 'failed', url });
-  }
-
-  onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.dialogs.close();
-    }
   }
 }

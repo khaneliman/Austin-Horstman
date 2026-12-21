@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   DOCUMENT,
   ElementRef,
   effect,
@@ -60,6 +61,11 @@ export class NavbarComponent {
   });
 
   constructor() {
+    const unregisterReturn = this.dialogs.registerReturnTargetResolver((focused) =>
+      this.menu()?.nativeElement.contains(focused) ? this.toggle().nativeElement : focused
+    );
+    inject(DestroyRef).onDestroy(unregisterReturn);
+
     afterRenderEffect(() => {
       const menu = this.menu()?.nativeElement;
       if (menu) [...menu.querySelectorAll('a')].find((link) => link.getClientRects().length)?.focus();
@@ -74,11 +80,6 @@ export class NavbarComponent {
         this.document.removeEventListener('focusin', close);
       });
     });
-  }
-
-  dialogReturnTarget(focused: HTMLElement | null): HTMLElement | null {
-    // Moving focus into a dialog dismisses the menu and removes its links.
-    return this.menu()?.nativeElement.contains(focused) ? this.toggle().nativeElement : focused;
   }
 
   protected closeIfOutside(event: Event): void {

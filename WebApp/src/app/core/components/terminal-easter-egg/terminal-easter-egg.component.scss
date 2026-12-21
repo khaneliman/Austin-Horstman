@@ -3,7 +3,7 @@
   display: contents;
 }
 
-.term-window {
+.term-window[open] {
   animation: term-in 160ms ease-out both;
 }
 

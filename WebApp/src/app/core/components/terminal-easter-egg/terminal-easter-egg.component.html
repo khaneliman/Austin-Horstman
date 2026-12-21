@@ -1,61 +1,53 @@
-@if (dialogs.active() === 'terminal') {
-  <div
-    class="fixed inset-0 z-[120] flex items-center justify-center bg-(--color-night)/70 p-4 backdrop-blur-sm"
-    (click)="onBackdropClick($event)"
-    role="presentation"
-  >
-    <div
-      class="term-window artwork flex h-[28rem] max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-paper) font-mono text-sm text-(--color-link) shadow-2xl shadow-(--color-night)/60"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Terminal"
-    >
-      <div class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
-        <span class="h-3 w-3 rounded-full bg-(--color-accent-danger)/80" aria-hidden="true"></span>
-        <span class="h-3 w-3 rounded-full bg-(--color-accent-warm)/80" aria-hidden="true"></span>
-        <span class="h-3 w-3 rounded-full bg-(--color-accent-cyan)/80" aria-hidden="true"></span>
-        <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-(--color-muted)"
-          >khaneliman&#64;portfolio: ~</span
-        >
-        <button
-          type="button"
-          (click)="dialogs.close()"
-          class="ml-auto rounded px-1.5 text-[11px] uppercase tracking-widest text-(--color-muted) hover:text-(--color-ink)"
-          aria-label="Close terminal"
-        >
-          esc
-        </button>
-      </div>
-
-      <div #scrollRegion class="flex-1 overflow-y-auto wrap-anywhere px-4 py-3 leading-6">
-        @for (line of lines(); track $index) {
-          @if (line.kind === 'in') {
-            <p class="text-(--color-ink)">
-              <span class="text-(--color-link)" aria-hidden="true">❯</span> {{ line.text }}
-            </p>
-          } @else {
-            <p class="whitespace-pre-wrap">{{ line.text }}</p>
-          }
-        }
-      </div>
-
-      <div class="flex items-center gap-2 border-t border-white/10 px-4 py-2.5">
-        <span class="text-(--color-link)" aria-hidden="true">❯</span>
-        <input
-          #cmdInput
-          type="text"
-          [value]="command()"
-          (input)="command.set(cmdInput.value)"
-          (keydown.enter)="submit()"
-          autocomplete="off"
-          autocapitalize="off"
-          autocorrect="off"
-          spellcheck="false"
-          class="min-w-0 flex-1 bg-transparent placeholder:text-(--color-muted) focus:outline-none"
-          placeholder="type a command…"
-          aria-label="Terminal command input"
-        />
-      </div>
+<dialog
+  [appModalDialog]="isOpen()"
+  aria-label="Terminal"
+  class="term-window artwork m-auto h-[28rem] max-h-[90dvh] w-[min(42rem,calc(100%-2rem))] max-w-none flex-col overflow-hidden rounded-xl border border-(--color-border) bg-(--color-paper) p-0 font-mono text-sm text-(--color-link) shadow-2xl shadow-(--color-night)/60 backdrop:bg-(--color-night)/70 backdrop:backdrop-blur-sm open:flex"
+>
+  @if (isOpen()) {
+    <div class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+      <span class="h-3 w-3 rounded-full bg-(--color-accent-danger)/80" aria-hidden="true"></span>
+      <span class="h-3 w-3 rounded-full bg-(--color-accent-warm)/80" aria-hidden="true"></span>
+      <span class="h-3 w-3 rounded-full bg-(--color-accent-cyan)/80" aria-hidden="true"></span>
+      <span class="ml-2 text-[11px] uppercase tracking-[0.2em] text-(--color-muted)">khaneliman&#64;portfolio: ~</span>
+      <button
+        type="button"
+        (click)="dialogs.close()"
+        class="ml-auto rounded px-1.5 text-[11px] uppercase tracking-widest text-(--color-muted) hover:text-(--color-ink)"
+        aria-label="Close terminal"
+      >
+        esc
+      </button>
     </div>
-  </div>
-}
+
+    <div #scrollRegion class="flex-1 overflow-y-auto wrap-anywhere px-4 py-3 leading-6">
+      @for (line of lines(); track $index) {
+        @if (line.kind === 'in') {
+          <p class="text-(--color-ink)">
+            <span class="text-(--color-link)" aria-hidden="true">❯</span> {{ line.text }}
+          </p>
+        } @else {
+          <p class="whitespace-pre-wrap">{{ line.text }}</p>
+        }
+      }
+    </div>
+
+    <div class="flex items-center gap-2 border-t border-white/10 px-4 py-2.5">
+      <span class="text-(--color-link)" aria-hidden="true">❯</span>
+      <input
+        #cmdInput
+        data-dialog-focus
+        type="text"
+        [value]="command()"
+        (input)="command.set(cmdInput.value)"
+        (keydown.enter)="submit()"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        class="min-w-0 flex-1 bg-transparent placeholder:text-(--color-muted) focus:outline-none"
+        placeholder="type a command…"
+        aria-label="Terminal command input"
+      />
+    </div>
+  }
+</dialog>

@@ -23,7 +23,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'bun run smoke:serve',
+    command: 'bun scripts/production-smoke-server.mjs',
     url: `http://127.0.0.1:${port}/health`,
     reuseExistingServer: false,
     gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 },

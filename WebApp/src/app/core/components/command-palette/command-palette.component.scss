@@ -2,12 +2,12 @@
   display: contents;
 }
 
-.command-palette-backdrop {
-  animation: command-palette-fade 120ms ease-out;
+.command-palette[open] {
+  animation: command-palette-rise 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.command-palette {
-  animation: command-palette-rise 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+.command-palette[open]::backdrop {
+  animation: command-palette-fade 120ms ease-out;
 }
 
 @keyframes command-palette-fade {

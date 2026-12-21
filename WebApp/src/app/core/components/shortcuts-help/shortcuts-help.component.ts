@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ModalDialogDirective } from '../../../shared/directives/modal-dialog.directive';
 import { DialogService } from '../../../shared/services/dialog.service';
 import { SHORTCUT_GROUPS } from '../../../shared/services/keyboard-shortcuts.helpers';
 import { KeyboardShortcutsService } from '../../../shared/services/keyboard-shortcuts.service';
 
 @Component({
   selector: 'app-shortcuts-help',
+  imports: [ModalDialogDirective],
   templateUrl: './shortcuts-help.component.html',
   styleUrl: './shortcuts-help.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,12 +21,6 @@ export class ShortcutsHelpComponent {
 
   onSingleKeysChange(event: Event): void {
     this.shortcuts.setSingleKeysEnabled((event.target as HTMLInputElement).checked);
-  }
-
-  onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.dialogs.close();
-    }
   }
 
   close(): void {
