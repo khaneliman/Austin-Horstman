@@ -19,7 +19,7 @@ export const personalCards = generatePersonalProjectsGrid();
 export const companies = [...new Set(cards.map((card) => card.company))].sort();
 type CatalogueCard = (typeof professionalCards)[number] | (typeof personalCards)[number];
 
-function cardTechnologies(card: CatalogueCard) {
+export function cardTechnologies(card: CatalogueCard) {
   return 'projects' in card
     ? [...card.technologies, ...card.projects.flatMap((child) => child.technologies)]
     : card.technologies;
