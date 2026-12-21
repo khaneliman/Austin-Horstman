@@ -6,7 +6,7 @@ export function personalCaseStudyRoute(slug: PersonalCaseStudySlug): Route {
   const meta = PERSONAL_PROJECT_META[slug];
   return {
     path: slug,
-    title: `${meta.routeTitle} | Austin Horstman`,
+    title: meta.routeTitle,
     data: { study: slug, description: meta.routeDescription },
     loadComponent: () => import('./personal-case-study.component').then((m) => m.PersonalCaseStudyComponent),
   };

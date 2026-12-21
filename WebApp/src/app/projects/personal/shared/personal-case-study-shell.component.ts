@@ -4,6 +4,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowLeft, heroArrowTopRightOnSquare } from '@ng-icons/heroicons/outline';
 import { catalogueLink } from '../../../shared/components/project-detail-template/catalogue-link';
 import { GITHUB_METRICS } from '../../../shared/data/github-metrics';
+import { getRepoMetrics } from '../../../shared/data/github-metrics-lookup';
 import { PersonalCaseStudy } from '../../../shared/data/personal-case-studies';
 import { formatIsoDate } from '../../../shared/utils/date.utils';
 
@@ -25,9 +26,10 @@ export class PersonalCaseStudyShellComponent {
     return link === '/projects' ? '/projects/personal' : link;
   });
   protected readonly asOf = formatIsoDate(GITHUB_METRICS.asOf);
-  protected readonly metrics = computed(() =>
-    GITHUB_METRICS.repoMetrics.find((metric) => metric.repo === this.study().contributions?.repo)
-  );
+  protected readonly metrics = computed(() => {
+    const repo = this.study().contributions?.repo;
+    return repo ? getRepoMetrics(repo) : undefined;
+  });
   protected readonly pullRequests = computed(() =>
     (this.study().contributions?.pullRequests ?? []).map((pr) => ({
       ...pr,

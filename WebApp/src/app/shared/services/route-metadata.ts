@@ -3,12 +3,19 @@ import { PERSONAL_PROFILE } from '../data/profile';
 import { SITE_URL } from '../data/site';
 
 export const SHARING_IMAGE = `${SITE_URL}/assets/images/austin2.jpg`;
+export const TITLE_SUFFIX = ` | ${PERSONAL_PROFILE.name}`;
 export const HOME_METADATA = {
   title: `${PERSONAL_PROFILE.name} | ${PERSONAL_PROFILE.title}`,
   robots: 'index, follow',
   description:
     'Explore Austin Horstman’s work as a solution architect, from modernizing .NET and Angular applications to contributing to Nix and Neovim.',
 };
+
+export function formatPageTitle(title: string | undefined): string {
+  if (!title) return HOME_METADATA.title;
+  if (title === HOME_METADATA.title || title.endsWith(TITLE_SUFFIX)) return title;
+  return `${title}${TITLE_SUFFIX}`;
+}
 
 export function canonicalUrl(url: string): string {
   const path = (url.split(/[?#]/)[0] ?? '/')
@@ -20,7 +27,7 @@ export function canonicalUrl(url: string): string {
 
 export function resolveRouteMetadata(snapshot: Pick<RouterStateSnapshot, 'root' | 'url'>) {
   let route: ActivatedRouteSnapshot | undefined = snapshot.root;
-  let title = HOME_METADATA.title;
+  let title: string | undefined;
   let description = HOME_METADATA.description;
   let robots = HOME_METADATA.robots;
   while (route) {
@@ -29,5 +36,5 @@ export function resolveRouteMetadata(snapshot: Pick<RouterStateSnapshot, 'root' 
     if (typeof route.data['robots'] === 'string') robots = route.data['robots'];
     route = route.children.find((child) => child.outlet === 'primary');
   }
-  return { title, description, robots, canonical: canonicalUrl(snapshot.url) };
+  return { title: formatPageTitle(title), description, robots, canonical: canonicalUrl(snapshot.url) };
 }

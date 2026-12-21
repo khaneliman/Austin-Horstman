@@ -53,7 +53,7 @@ export const NIXPKGS_CONTRIBUTIONS = {
       impact: 'Improved package structure and changelog metadata for the Yazi plugin set.',
     },
   ],
-};
+} as const;
 
 export const HOME_MANAGER_CONTRIBUTIONS = {
   slug: 'nix-community/home-manager',
@@ -109,7 +109,7 @@ export const HOME_MANAGER_CONTRIBUTIONS = {
       impact: 'Regression fix and deprecation work around common shell environment handling.',
     },
   ],
-};
+} as const;
 
 export const NIXVIM_CONTRIBUTIONS = {
   slug: 'nix-community/nixvim',
@@ -165,7 +165,7 @@ export const NIXVIM_CONTRIBUTIONS = {
       impact: 'Fixed wrapped configuration loading in the generated Neovim output path.',
     },
   ],
-};
+} as const;
 
 export const WAYBAR_CONTRIBUTIONS = {
   slug: 'Alexays/Waybar',
@@ -221,4 +221,4 @@ export const WAYBAR_CONTRIBUTIONS = {
       impact: 'Standardized workspace configuration naming to kebab-case while keeping the prior key working.',
     },
   ],
-};
+} as const;

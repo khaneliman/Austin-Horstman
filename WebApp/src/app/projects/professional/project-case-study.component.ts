@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ProjectDetailTemplateComponent } from '../../shared/components/project-detail-template/project-detail-template.component';
+import { ProjectSlug } from '../../shared/data/project-configurations';
 import { ProjectDetailConfig } from '../../shared/interfaces/project-detail.interface';
 import { resolveCaseStudy } from './case-study';
 
@@ -11,7 +12,7 @@ import { resolveCaseStudy } from './case-study';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectCaseStudyComponent {
-  readonly project = input.required<string>();
+  readonly project = input.required<ProjectSlug>();
   readonly overrides = input<Partial<ProjectDetailConfig>>();
   protected readonly config = computed(() =>
     resolveCaseStudy({ project: this.project(), overrides: this.overrides() })

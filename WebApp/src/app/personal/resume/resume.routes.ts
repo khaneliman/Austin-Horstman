@@ -4,7 +4,7 @@ import { ResumeComponent } from './resume.component';
 export const RESUME_ROUTES: Routes = [
   {
     path: '',
-    title: 'Resume | Austin Horstman',
+    title: 'Resume',
     data: { description: 'Austin Horstman’s career, education, and software development experience.' },
     component: ResumeComponent,
   },

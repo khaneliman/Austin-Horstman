@@ -1,3 +1,5 @@
+import type { CompanyId } from '../data/companies';
+
 export interface QuickStat {
   label: string;
   value: string;
@@ -24,7 +26,7 @@ export interface ProjectDetailConfig {
   // Navigation
   backRoute: string;
   backLabel: string;
-  companyKey: string;
+  companyKey: CompanyId;
 
   // Content
   title: string;
@@ -44,3 +46,5 @@ export interface ProjectDetailConfig {
   showTechnicalHighlights: boolean;
   showImpactSection: boolean;
 }
+
+export type ProjectDetailEntry = Omit<ProjectDetailConfig, 'backRoute' | 'backLabel'>;

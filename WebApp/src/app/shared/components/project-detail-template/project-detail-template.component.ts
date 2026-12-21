@@ -34,13 +34,7 @@ export class ProjectDetailTemplateComponent {
   protected readonly catalogue = computed(() =>
     catalogueLink(this.router.lastSuccessfulNavigation()?.previousNavigation?.finalUrl)
   );
-  protected readonly employer = computed(() => {
-    const study = this.config();
-    return (
-      Object.values(COMPANIES).find((company) => company.experienceRoute === study.backRoute)?.displayName ??
-      study.companyKey
-    );
-  });
+  protected readonly employer = computed(() => COMPANIES[this.config().companyKey].displayName);
   protected readonly details = computed(() => {
     const study = this.config();
     return [...(study.technicalDetails ?? []), ...(study.specialSections ?? [])];

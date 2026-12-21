@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 export const PROFESSIONAL_ROUTES: Routes = [
   {
     path: '',
-    title: 'Professional Projects | Austin Horstman',
+    title: 'Professional Projects',
     data: {
       catalogueDefault: 'professional',
       description: 'Explore Austin Horstman’s professional software projects.',

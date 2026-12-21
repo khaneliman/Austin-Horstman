@@ -234,7 +234,17 @@ export const COMPANIES = {
   },
 } as const satisfies Record<string, CompanyInfo>;
 
-export function getCompanyWithTenure(id: keyof typeof COMPANIES): CompanyInfo & { years: string } {
+export type CompanyId = keyof typeof COMPANIES;
+
+export function companyExperienceLink(companyId: CompanyId): { backRoute: string; backLabel: string } {
+  const company = COMPANIES[companyId];
+  return {
+    backRoute: company.experienceRoute,
+    backLabel: `Back to ${company.displayName} Experience`,
+  };
+}
+
+export function getCompanyWithTenure(id: CompanyId): CompanyInfo & { years: string } {
   const company: CompanyInfo = COMPANIES[id];
   return { ...company, years: calculateYearsBetweenDates(company.dateStart, company.dateEnd) };
 }

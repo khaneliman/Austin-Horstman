@@ -5,11 +5,12 @@ import { heroArrowRight, heroBriefcase, heroChevronRight, heroMinus, heroPlus } 
 import { simpleNixos } from '@ng-icons/simple-icons';
 import { selectedProjects } from '../../projects/catalogue/catalogue';
 import { GITHUB_METRICS } from '../../shared/data/github-metrics';
+import { getRepoMergedPrs } from '../../shared/data/github-metrics-lookup';
 import { PERSONAL_PROJECT_META } from '../../shared/data/personal-project-meta';
 import { GridKeyboardNavDirective } from '../../shared/directives/grid-keyboard-nav.directive';
 import { formatIsoDate } from '../../shared/utils/date.utils';
 
-const nixpkgsMergedPrs = GITHUB_METRICS.repoMetrics.find((metric) => metric.repo === 'Nixpkgs')?.mergedPrs ?? 0;
+const nixpkgsMergedPrs = getRepoMergedPrs('Nixpkgs');
 const openSource = [
   {
     title: PERSONAL_PROJECT_META['home-manager'].routeTitle,

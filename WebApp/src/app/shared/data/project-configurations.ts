@@ -1,10 +1,9 @@
-import { ProjectDetailConfig } from '../interfaces/project-detail.interface';
+import { ProjectDetailConfig, ProjectDetailEntry } from '../interfaces/project-detail.interface';
+import { companyExperienceLink } from './companies';
 import { PROJECT_DETAILS } from './projects';
 
-export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
+const PROJECT_DEFINITIONS = {
   'accident-health': {
-    backRoute: '/experience/nri-na',
-    backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
     title: 'Accident & Health',
     description:
@@ -34,8 +33,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
   'renaissance-learning': {
     ...PROJECT_DETAILS['renaissance-learning'],
-    backRoute: '/experience/skyline',
-    backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
     title: 'Renaissance Learning',
     quickStats: [
@@ -55,8 +52,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'quick-launch': {
     ...PROJECT_DETAILS['quick-launch'],
-    backRoute: '/experience/west',
-    backLabel: 'Back to West Experience',
     companyKey: 'west',
     title: 'OnContact Quick Launch',
     quickStats: [
@@ -76,8 +71,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'it-portal': {
     ...PROJECT_DETAILS['it-portal'],
-    backRoute: '/experience/west',
-    backLabel: 'Back to West Experience',
     companyKey: 'west',
     title: 'West IT Portal',
     quickStats: [
@@ -101,8 +94,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'database-tool': {
     ...PROJECT_DETAILS['database-tool'],
-    backRoute: '/experience/west',
-    backLabel: 'Back to West Experience',
     companyKey: 'west',
     title: 'Database and SSIS Job Search',
     quickStats: [
@@ -125,8 +116,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'stat-tracker': {
     ...PROJECT_DETAILS['stat-tracker'],
-    backRoute: '/experience/bestbuy',
-    backLabel: 'Back to Best Buy Experience',
     companyKey: 'bestbuy',
     title: 'Geek Squad Stat Tracker',
     quickStats: [
@@ -153,8 +142,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'kroger-solutions': {
     ...PROJECT_DETAILS.kroger,
-    backRoute: '/experience/corebts',
-    backLabel: 'Back to Core BTS Experience',
     companyKey: 'corebts',
     title: 'Kroger',
     overview: {
@@ -177,8 +164,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'doitbest-platform': {
     ...PROJECT_DETAILS.doitbest,
-    backRoute: '/experience/corebts',
-    backLabel: 'Back to Core BTS Experience',
     companyKey: 'corebts',
     title: 'Do It Best',
     overview: {
@@ -201,8 +186,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'ai-resource-staffing': {
     ...PROJECT_DETAILS['ai-resource-staffing'],
-    backRoute: '/experience/nri-na',
-    backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
     title: 'AI Resource Staffing',
     overview: {
@@ -217,9 +200,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
 
   'mulesoft-migrator': {
-    // Navigation
-    backRoute: '/experience/nri-na',
-    backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
 
     // Content
@@ -309,9 +289,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
 
   'underwriting-workbench': {
-    // Navigation
-    backRoute: '/experience/nri-na',
-    backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
 
     // Content
@@ -389,9 +366,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
 
   'farmlink-modernization': {
-    // Navigation
-    backRoute: '/experience/nri-na',
-    backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
 
     // Content
@@ -470,9 +444,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
 
   'tax-document-analysis': {
-    // Navigation
-    backRoute: '/experience/nri-na',
-    backLabel: 'Back to NRI-NA Experience',
     companyKey: 'nri-na',
 
     // Content
@@ -531,8 +502,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
   },
 
   cleartrend: {
-    backRoute: '/experience/skyline',
-    backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
     title: 'ClearTrend',
     description: 'ClearTrend is an investment research application. I worked on image management for its website.',
@@ -555,8 +524,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'express-scripts': {
     ...PROJECT_DETAILS['express-scripts'],
-    backRoute: '/experience/skyline',
-    backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
     title: 'Express Scripts',
     quickStats: [
@@ -588,8 +555,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'jj-keller': {
     ...PROJECT_DETAILS['jj-keller'],
-    backRoute: '/experience/skyline',
-    backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
     title: 'J.J. Keller',
     quickStats: [
@@ -616,8 +581,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'mile-of-music': {
     ...PROJECT_DETAILS['mile-of-music'],
-    backRoute: '/experience/skyline',
-    backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
     title: 'Mile of Music',
     quickStats: [
@@ -637,8 +600,6 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
 
   'network-health': {
     ...PROJECT_DETAILS['network-health'],
-    backRoute: '/experience/skyline',
-    backLabel: 'Back to Skyline Experience',
     companyKey: 'skyline',
     title: 'Network Health',
     quickStats: [
@@ -662,9 +623,17 @@ export const PROJECT_CONFIGURATIONS: Record<string, ProjectDetailConfig> = {
     showTechnicalHighlights: true,
     showImpactSection: false,
   },
-};
+} satisfies Record<string, ProjectDetailEntry>;
 
-// Helper function to get project configuration
+export type ProjectSlug = keyof typeof PROJECT_DEFINITIONS;
+
+export const PROJECT_CONFIGURATIONS: Readonly<Record<ProjectSlug, ProjectDetailConfig>> = Object.fromEntries(
+  (Object.entries(PROJECT_DEFINITIONS) as [ProjectSlug, ProjectDetailEntry][]).map(([slug, entry]) => [
+    slug,
+    { ...entry, ...companyExperienceLink(entry.companyKey) },
+  ])
+) as Record<ProjectSlug, ProjectDetailConfig>;
+
 export function getProjectConfiguration(projectKey: string): ProjectDetailConfig | null {
-  return PROJECT_CONFIGURATIONS[projectKey] || null;
+  return Object.hasOwn(PROJECT_CONFIGURATIONS, projectKey) ? PROJECT_CONFIGURATIONS[projectKey as ProjectSlug] : null;
 }

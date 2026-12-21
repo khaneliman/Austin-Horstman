@@ -12,6 +12,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronLeft, heroChevronRight } from '@ng-icons/heroicons/outline';
+import { CompanyId } from '../../data/companies';
 import { ProjectNavigationService } from '../../services/project-navigation.service';
 
 @Component({
@@ -25,7 +26,7 @@ import { ProjectNavigationService } from '../../services/project-navigation.serv
 export class ProjectNavHeaderComponent {
   readonly backRoute = input.required<string>();
   readonly backLabel = input.required<string>();
-  readonly companyKey = input.required<string>();
+  readonly companyKey = input.required<CompanyId>();
 
   private readonly router = inject(Router);
   private readonly navService = inject(ProjectNavigationService);

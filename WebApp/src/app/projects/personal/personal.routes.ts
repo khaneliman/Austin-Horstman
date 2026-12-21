@@ -5,7 +5,7 @@ import { personalCaseStudyRoute } from './personal-case-study';
 export const PERSONAL_PROJECTS_ROUTES: Routes = [
   {
     path: '',
-    title: 'Personal Projects | Austin Horstman',
+    title: 'Personal Projects',
     data: {
       catalogueDefault: 'personal',
       description: 'Explore Austin Horstman’s personal projects and open source contributions.',

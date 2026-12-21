@@ -54,11 +54,14 @@ describe('case study routes', () => {
 
     expect(config.title).toBe(resolveCaseStudy({ project: 'doitbest-platform' }).title);
     expect(config.backRoute).toBe('/experience/nri-na');
+    expect(config.backLabel).toBe('Back to NRI-NA Experience');
     expect(config.companyKey).toBe('nri-na');
   });
 
   it('fail loudly for an unknown project', () => {
-    expect(() => resolveCaseStudy({ project: 'missing' })).toThrow("No project configuration for case study 'missing'");
+    expect(() => resolveCaseStudy({ project: 'missing' as never })).toThrow(
+      "No project configuration for case study 'missing'"
+    );
   });
 });
 

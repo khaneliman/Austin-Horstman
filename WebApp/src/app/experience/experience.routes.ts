@@ -7,7 +7,7 @@ export const EXPERIENCE_ROUTES: Routes = [
   ...Object.values(COMPANIES).map(({ id, name }) => ({
     path: id,
     component: CompanyProfileComponent,
-    title: `${name} Experience | Austin Horstman`,
+    title: `${name} Experience`,
     data: { companyId: id, description: `Austin Horstman’s professional experience at ${name}.` },
   })),
 ];

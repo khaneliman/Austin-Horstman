@@ -1,11 +1,12 @@
 import { Route } from '@angular/router';
-import { getProjectConfiguration } from '../../shared/data/project-configurations';
+import { companyExperienceLink } from '../../shared/data/companies';
+import { getProjectConfiguration, ProjectSlug } from '../../shared/data/project-configurations';
 import { ProjectDetailConfig } from '../../shared/interfaces/project-detail.interface';
 
 /** Route data for a professional case study page. */
 export interface CaseStudyRouteData {
   /** Key into PROJECT_CONFIGURATIONS. */
-  readonly project: string;
+  readonly project: ProjectSlug;
   /** Fields that differ when a project is shown under another company. */
   readonly overrides?: Partial<ProjectDetailConfig>;
 }
@@ -15,7 +16,7 @@ export function caseStudyRoute(path: string, data: CaseStudyRouteData): Route {
   const config = resolveCaseStudy(data);
   return {
     path,
-    title: `${config.title} | Austin Horstman`,
+    title: config.title,
     loadComponent: () => import('./project-case-study.component').then((m) => m.ProjectCaseStudyComponent),
     data: { ...data, description: config.description },
   };
@@ -25,7 +26,9 @@ export function caseStudyRoute(path: string, data: CaseStudyRouteData): Route {
 export function resolveCaseStudy({ project, overrides }: CaseStudyRouteData): ProjectDetailConfig {
   const config = getProjectConfiguration(project);
   if (!config) {
-    throw new Error(`No project configuration for case study '${project}'`);
+    throw new Error(`No project configuration for case study '${String(project)}'`);
   }
-  return overrides ? { ...config, ...overrides } : config;
+  if (!overrides) return config;
+  const companyNavigation = overrides.companyKey ? companyExperienceLink(overrides.companyKey) : undefined;
+  return { ...config, ...companyNavigation, ...overrides };
 }

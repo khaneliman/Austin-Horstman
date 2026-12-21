@@ -14,7 +14,7 @@ export const routes: Routes = [
   { path: 'index.html', redirectTo: '', pathMatch: 'full' },
   {
     path: 'now',
-    title: 'Now | Austin Horstman',
+    title: 'Now',
     data: {
       description:
         'Explore Austin Horstman’s open source contributions in Orbit. Browse merged pull requests by repository and year, then see what he’s working on now.',
@@ -35,7 +35,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    title: 'Page not found | Austin Horstman',
+    title: 'Page not found',
     data: { description: 'Search Austin Horstman’s portfolio or browse his projects and résumé.', robots: 'noindex' },
     loadComponent: () => import('./not-found/not-found.component').then((m) => m.NotFoundComponent),
   },

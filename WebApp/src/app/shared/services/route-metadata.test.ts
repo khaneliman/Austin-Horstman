@@ -2,7 +2,7 @@ import '@angular/compiler';
 import { describe, expect, it } from 'bun:test';
 import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { caseStudyRoute } from '../../projects/professional/case-study';
-import { canonicalUrl, HOME_METADATA, resolveRouteMetadata } from './route-metadata';
+import { canonicalUrl, formatPageTitle, HOME_METADATA, resolveRouteMetadata } from './route-metadata';
 
 function state(url: string, title?: string, description?: string): Pick<RouterStateSnapshot, 'root' | 'url'> {
   const root = new ActivatedRouteSnapshot();
@@ -31,11 +31,18 @@ describe('route metadata', () => {
     auxiliary.outlet = 'sidebar';
     Object.defineProperty(snapshot.root, 'children', { value: [auxiliary, primary] });
     expect(resolveRouteMetadata(snapshot)).toEqual({
-      title: 'Resume',
+      title: 'Resume | Austin Horstman',
       description: 'Resume description',
       robots: 'index, follow',
       canonical: 'https://austinhorstman.khaneliman.com/personal/resume',
     });
+  });
+
+  it('appends the site suffix once and preserves the home title', () => {
+    expect(formatPageTitle('Now')).toBe('Now | Austin Horstman');
+    expect(formatPageTitle('Now | Austin Horstman')).toBe('Now | Austin Horstman');
+    expect(formatPageTitle(HOME_METADATA.title)).toBe(HOME_METADATA.title);
+    expect(formatPageTitle(undefined)).toBe(HOME_METADATA.title);
   });
 
   it('derives lazy case metadata from the resolved configuration and company overrides', () => {
@@ -43,7 +50,8 @@ describe('route metadata', () => {
       project: 'farmlink-modernization',
       overrides: { title: 'Company-specific title', description: 'Company-specific description', technologies: [] },
     });
-    expect(route.title).toBe('Company-specific title | Austin Horstman');
+    expect(route.title).toBe('Company-specific title');
+    expect(formatPageTitle(String(route.title))).toBe('Company-specific title | Austin Horstman');
     expect(route.data?.['description']).toBe('Company-specific description');
     expect(route.data?.['project']).toBe('farmlink-modernization');
   });

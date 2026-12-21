@@ -1,3 +1,4 @@
+import type { TrackedRepoName } from './github-metrics-lookup';
 import { PERSONAL_PROJECT_META, type PersonalCaseStudySlug, type PersonalProjectMeta } from './personal-project-meta';
 import {
   HOME_MANAGER_CONTRIBUTIONS,
@@ -17,7 +18,7 @@ export interface PersonalCaseStudy extends PersonalProjectMeta {
   readonly sections: readonly { readonly title: string; readonly items: readonly string[] }[];
   readonly contributions?: {
     readonly slug: string;
-    readonly repo: string;
+    readonly repo: TrackedRepoName;
     readonly pullRequests: readonly {
       readonly number: number;
       readonly title: string;

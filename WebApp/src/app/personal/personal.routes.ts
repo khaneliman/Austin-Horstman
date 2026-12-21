@@ -8,13 +8,13 @@ export const PERSONAL_ROUTES: Routes = [
   },
   {
     path: 'about',
-    title: 'About | Austin Horstman',
+    title: 'About',
     data: { description: 'About Austin Horstman and his software development background.' },
     loadComponent: () => import('./about/about.component').then((m) => m.AboutComponent),
   },
   {
     path: 'contact',
-    title: 'Contact | Austin Horstman',
+    title: 'Contact',
     data: { description: 'Contact Austin Horstman about software development and collaboration.' },
     loadComponent: () => import('./contact/contact.component').then((m) => m.ContactComponent),
   },
