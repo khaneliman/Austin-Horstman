@@ -43,6 +43,13 @@ export interface CompanyInfo {
   projects: readonly { name: string; route: string }[];
 }
 
+export const FARMLINK_ACHIEVEMENTS = [
+  "Turned a 90-day proof of concept into SECURA Insurance's complete FarmLink front-end rewrite with a six-person team, replacing a 40-year-old desktop application with Blazor and .NET",
+  'Passed all 1,369 automated parity tests without changing a single rating result on work previously estimated at more than two years',
+  'Created custom AI skills and plugins for FarmLink to support backlog management, legacy requirements extraction, migration work, and reviews',
+  'Earned a 2026 Insurance Technology Impact Award for the FarmLink modernization',
+] as const;
+
 export const COMPANIES = {
   'nri-na': {
     id: 'nri-na',
@@ -84,10 +91,7 @@ export const COMPANIES = {
     description:
       'I joined Skyline Technologies in 2017 and stayed through two acquisitions, first by Core BTS and then by NRI-NA. I progressed from Software Engineer to Senior Software Engineer and then Solution Architect. At NRI-NA, my work has included replacing legacy insurance applications and helping underwriters review submissions.',
     achievements: [
-      "Turned a 90-day proof of concept into SECURA Insurance's complete FarmLink front-end rewrite with a six-person team, replacing a 40-year-old desktop application with Blazor and .NET",
-      'Passed all 1,369 automated parity tests without changing a single rating result on work previously estimated at more than two years',
-      'Created custom AI skills and plugins for FarmLink to support backlog management, legacy requirements extraction, migration work, and reviews',
-      'Earned a 2026 Insurance Technology Impact Award for the FarmLink modernization',
+      ...FARMLINK_ACHIEVEMENTS,
       "Designed and implemented SECURA Insurance's Underwriting Workbench front-end and API layers with a small team, replacing spreadsheet and email-based intake, manual data entry, and manual approval workflows",
       'Built an AI classification pipeline that converts emailed forms and attachments into structured records for underwriter review and correction',
       'Added data-enrichment workflows that retrieve information from external endpoints and use AI-assisted normalization before underwriting review',

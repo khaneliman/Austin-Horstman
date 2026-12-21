@@ -1,4 +1,3 @@
-import { ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -12,9 +11,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroChevronDown, heroTrophy } from '@ng-icons/heroicons/outline';
 import { CareerTimelineComponent } from '../../shared/components/career-timeline/career-timeline.component';
-import { COMPANIES, getAllCompanies } from '../../shared/data/companies';
+import { COMPANIES, FARMLINK_ACHIEVEMENTS, getAllCompanies } from '../../shared/data/companies';
 import { getPersonalProfile } from '../../shared/data/profile';
+import { useAnchorOffset } from '../../shared/utils/anchor-offset';
 import { ResumeProjectsComponent } from './resume-projects.component';
 import { ResumeSkillsComponent } from './resume-skills.component';
 
@@ -22,27 +24,28 @@ import { ResumeSkillsComponent } from './resume-skills.component';
   selector: 'app-resume',
   templateUrl: './resume.component.html',
   styleUrl: './resume.component.scss',
-  imports: [RouterLink, CareerTimelineComponent, ResumeProjectsComponent, ResumeSkillsComponent],
+  imports: [RouterLink, NgIcon, CareerTimelineComponent, ResumeProjectsComponent, ResumeSkillsComponent],
+  providers: [provideIcons({ heroChevronDown, heroTrophy })],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResumeComponent {
   protected readonly profile = getPersonalProfile();
   protected readonly currentCompany = COMPANIES['nri-na'];
-  readonly allCompanies = getAllCompanies();
+  protected readonly allCompanies = getAllCompanies();
+  protected readonly highlights = FARMLINK_ACHIEVEMENTS;
 
+  protected readonly showHighlights = signal(false);
   protected readonly headings = viewChildren<ElementRef<HTMLHeadingElement>>('sectionHeading');
   protected readonly activeIndex = signal(0);
   private readonly sectionNav = viewChild.required<ElementRef<HTMLElement>>('sectionNav');
+  private readonly headingOffset = useAnchorOffset(() => this.sectionNav().nativeElement.offsetHeight);
   private jumpTarget?: HTMLHeadingElement;
   private previousY = 0;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    const scroller = inject(ViewportScroller);
     const route = inject(ActivatedRoute);
     afterNextRender(() => {
-      // Router fragment jumps bypass CSS scroll-padding and scroll-margin.
-      scroller.setOffset(() => [0, this.headingOffset()]);
       route.fragment.pipe(takeUntilDestroyed(destroyRef)).subscribe((id) => {
         this.jumpTarget = this.headings().find(
           ({ nativeElement }) => nativeElement.parentElement?.id === id
@@ -55,14 +58,8 @@ export class ResumeComponent {
       destroyRef.onDestroy(() => {
         window.removeEventListener('scroll', update);
         window.removeEventListener('resize', update);
-        scroller.setOffset([0, 0]);
       });
     });
-  }
-
-  private headingOffset(): number {
-    const padding = getComputedStyle(document.documentElement).scrollPaddingTop;
-    return parseFloat(padding) + this.sectionNav().nativeElement.offsetHeight;
   }
 
   private trackSection(): void {

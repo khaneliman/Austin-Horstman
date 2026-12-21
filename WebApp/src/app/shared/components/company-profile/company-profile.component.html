@@ -1,7 +1,7 @@
 <header class="page-banner story">
   <div class="page-width">
     <div class="path">
-      <a class="text-link" routerLink="/personal/resume" fragment="employment">
+      <a class="text-link" routerLink="/personal/resume" [queryParams]="{ role: company.id }" fragment="employment">
         <ng-icon name="heroArrowLeft" aria-hidden="true" /> Résumé
       </a>
       / Experience
@@ -66,7 +66,7 @@
 
     @if (projects.length) {
       <section>
-        <h2 class="section-title">Projects</h2>
+        <h2 class="section-title" id="projects" tabindex="-1">Projects</h2>
         @for (project of projects; track project.route) {
           <article class="project">
             <h3>

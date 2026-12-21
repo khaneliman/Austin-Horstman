@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 96" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="glass" width="11" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#5069ab" d="M0 0h2v2H0zM4 0h2v2H4zM8 0h2v2H8zM4 4h2v2H4zM8 8h2v2H8z"/>
+      <path fill="#80daf0" d="M0 4h2v2H0zM8 4h2v2H8zM4 8h2v2H4z"/>
+      <path fill="#fff1be" d="M0 8h2v2H0z"/>
+    </pattern>
+    <pattern id="pink" width="13" height="10" patternUnits="userSpaceOnUse">
+      <path fill="#9360b4" d="M0 0h2v2H0zM4 0h2v2H4zM8 4h3v2H8z"/>
+      <path fill="#ff7cca" d="M0 4h2v2H0zM4 8h2v2H4zM8 0h3v2H8z"/>
+      <path fill="#ffddb2" d="M0 8h2v2H0zM4 4h2v2H4z"/>
+    </pattern>
+    <pattern id="floors" width="20" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#5d79d7" d="M0 0h20v2H0z"/>
+      <path fill="#c4a5ff" d="M0 0h5v2H0zM8 0h2v2H8zM12 0h6v2h-6z"/>
+    </pattern>
+    <g id="antenna">
+      <path fill="#6477bd" d="M1 2h1v14H1z"/>
+      <path fill="#ff678b" d="M0 0h3v3H0z"/>
+      <path fill="#fff" d="M1 0h1v2H1z"/>
+    </g>
+    <g id="tree">
+      <path fill="#0b142f" d="M1 18V7h2V3h2V0h2v3h2v4h2v11z"/>
+      <path fill="#21617a" d="M1 14V7h2V3h2V0h2v4H5v4H3v6z"/>
+    </g>
+  </defs>
+  <!-- Glass spire -->
+  <use href="#antenna" x="49" y="4"/>
+  <path fill="#071128" d="M24 96V66h6V41h5V25h5v-6h5v-5h11v5h5v6h5v18h4v32h7v21z"/>
+  <path fill="#18365e" d="M35 96V26h6v-5h5v-5h8v80z"/>
+  <path fill="#274678" d="M54 22h5v6h5v68H54z"/>
+  <path fill="url(#glass)" d="M39 33h11v57H39zM55 32h7v58h-7zM31 46h4v42h-4z"/>
+  <path fill="#35efdd" d="M36 26h2v67h-2zM41 20h2v8h-2zM46 15h2v12h-2zM51 15h2v81h-2zM57 20h2v8h-2zM63 26h2v67h-2zM31 42h2v3h-2z"/>
+  <path fill="#c1ffff" d="M36 28h29v2H36zM36 51h29v1H36zM36 70h29v2H36zM50 5h1v11h-1z"/>
+  <path fill="#10183c" d="M18 96V73h15v23zM60 96V61h14v16h6v19z"/>
+  <path fill="url(#floors)" d="M20 75h10v19H20zM62 65h9v24h-9z"/>
+  <path fill="#6afce2" d="M19 73h14v2H19zM60 61h14v2H60zM71 61h2v33h-2z"/>
+  <use href="#tree" x="10" y="79"/><use href="#tree" x="73" y="78"/>
+  <!-- Twin stacks -->
+  <use href="#antenna" x="139" y="17"/>
+  <path fill="#0c1331" d="M114 96V73h9V42h6V29h5v-4h16v4h4v18h6v-9h16v36h9v22z"/>
+  <path fill="#392a65" d="M131 31h20v65h-20zM156 42h17v54h-17z"/>
+  <path fill="url(#floors)" d="M134 31h14v59h-14zM158 44h12v46h-12z"/>
+  <path fill="#e399ff" d="M130 29h23v2h-23zM130 31h2v51h-2zM150 31h2v61h-2zM158 38h17v2h-17zM172 40h2v49h-2z"/>
+  <path fill="#74bbfa" d="M124 43h3v32h-3zM136 25h12v2h-12zM134 53h40v3h-40zM134 70h40v3h-40z"/>
+  <path fill="#f4ecff" d="M146 53h14v2h-14zM146 70h14v2h-14z"/>
+  <path fill="#13193e" d="M116 76h23v20h-23zM160 81h22v15h-22z"/>
+  <path fill="url(#pink)" d="M117 77h19v16h-19zM161 83h19v10h-19z"/>
+  <use href="#tree" x="107" y="80"/><use href="#tree" x="172" y="78"/>
+  <!-- Stepped skyline -->
+  <use href="#antenna" x="246" y="12"/>
+  <path fill="#0b1433" d="M215 96V66h8V53h8V40h7V25h22v14h9v11h9v21h8v25z"/>
+  <path fill="#213768" d="M225 55h8V42h7V27h11v69h-26z"/>
+  <path fill="url(#glass)" d="M226 57h6v35h-6zM235 45h5v49h-5zM242 29h7v63h-7zM263 58h12v33h-12z"/>
+  <path fill="url(#pink)" d="M253 31h5v62h-5zM260 46h6v39h-6z"/>
+  <path fill="#69ccff" d="M224 54h2v39h-2zM231 40h2v52h-2zM239 26h2v65h-2zM250 26h2v63h-2zM224 53h8v2h-8zM231 40h10v2h-10zM239 25h13v2h-13z"/>
+  <path fill="#ff8ccc" d="M252 25h8v2h-8zM259 39h10v2h-10zM267 50h11v2h-11zM276 51h2v39h-2zM259 25h1v66h-1z"/>
+  <path fill="#131d49" d="M210 78h30v18h-30zM267 73h16v23h-16z"/>
+  <path fill="url(#floors)" d="M212 80h24v15h-24zM269 76h12v17h-12z"/>
+  <use href="#tree" x="211" y="75"/><use href="#tree" x="276" y="79"/>
+  <!-- Office and radio mast -->
+  <use href="#antenna" x="356" y="13"/>
+  <path fill="none" stroke="#ae77c6" stroke-width="2" d="M348 53l9-30 9 30m-14-14 12 10m-2-10-12 10"/>
+  <path fill="#ff99ad" d="M349 30h17v2h-17zM343 36h29v2h-29zM348 46h18v1h-18z"/>
+  <path fill="#10132d" d="M314 96V61h13V45h15v7h31v10h9v34z"/>
+  <path fill="#44244e" d="M329 47h11v49h-11zM342 54h28v42h-28z"/>
+  <path fill="url(#pink)" d="M346 59h22v33h-22zM319 65h8v26h-8zM372 67h8v24h-8z"/>
+  <path fill="url(#glass)" d="M330 53h8v38h-8z"/>
+  <path fill="#ff79b5" d="M328 46h13v3h-13zM341 52h31v2h-31zM341 71h31v2h-31zM341 52h2v41h-2zM370 52h2v44h-2z"/>
+  <path fill="#ffe3ca" d="M314 62h14v2h-14zM343 54h26v1h-26zM372 62h10v2h-10z"/>
+  <use href="#tree" x="307" y="77"/><use href="#tree" x="377" y="77"/>
+  <!-- Repair shop -->
+  <path fill="#0b1129" d="M409 96V62h11v-5h9v-5h43v6h10v6h9v32z"/>
+  <path fill="#624065" d="M412 67h76v29h-76z"/>
+  <path fill="#ffb66f" d="M410 63h80v3h-80zM421 58h9v2h-9zM472 59h9v2h-9zM413 71h73v2h-73z"/>
+  <path fill="#0e1937" d="M417 75h67v21h-67zM430 52h41v17h-41z"/>
+  <path fill="#ffd198" d="M432 54h37v13h-37zM419 77h10v12h-10zM431 77h9v12h-9zM460 77h9v12h-9zM471 77h10v12h-10z"/>
+  <path fill="#254275" d="M443 56h15v8h-15zM441 64h19v1h-19zM443 77h6v17h-6zM451 77h6v17h-6z"/>
+  <path fill="#7efbff" d="M445 58h11v4h-11zM443 78h6v8h-6zM451 78h6v8h-6z"/>
+  <path fill="#e08874" d="M419 82h21v1h-21zM460 82h21v1h-21z"/>
+  <use href="#tree" x="402" y="78"/><use href="#tree" x="486" y="78"/>
+</svg>

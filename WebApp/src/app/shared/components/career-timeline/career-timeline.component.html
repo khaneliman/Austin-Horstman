@@ -1,47 +1,89 @@
-<ol class="timeline" aria-label="Career timeline">
+<div class="guide">
+  <p>Select a building to explore a role.</p>
   @if (showNextRole) {
-    <li class="upcoming">
-      <time datetime="2027-01">January 2027</time>
-      <span>A new role begins.</span>
-    </li>
+    <span
+      ><ng-icon name="heroFlag" size="1em" aria-hidden="true" /> <time datetime="2027-01">January 2027</time> · A new
+      role begins.</span
+    >
   }
+</div>
+
+<ol
+  class="timeline artwork"
+  aria-label="Career timeline"
+  appGridKeyboardNav
+  [style.--stops]="roles().length"
+  [style.--active]="activeIndex()"
+>
   @for (entry of entries(); track entry.company.id) {
-    @let company = entry.company;
-    <li class="career-timeline__entry" [class.current]="!company.dateEnd">
+    <li
+      class="career-timeline__entry"
+      [style.flex-grow]="entry.roles.length"
+      [class.continuous]="entry.roles.length > 1"
+    >
+      <div class="stops">
+        @for (role of entry.roles; track role.company.id) {
+          @let company = role.company;
+          @let count = company.projects.length;
+          <div class="stop">
+            <button
+              type="button"
+              data-card-anchor
+              [attr.data-company]="company.id"
+              [attr.aria-label]="company.displayName + ', ' + role.position + ', ' + role.range"
+              [attr.aria-pressed]="role === selected()"
+              aria-controls="role-detail"
+              (click)="select(company.id)"
+            >
+              <span class="city" aria-hidden="true"><span class="tower"></span></span>
+              <span class="track" aria-hidden="true"></span>
+              <strong class="full">{{ company.displayName }}</strong>
+              <strong class="short">{{ role.label }}</strong>
+              <small class="full">{{ role.range }}</small>
+              <small class="short">{{ role.year }}</small>
+            </button>
+            <a [routerLink]="company.experienceRoute" fragment="projects">
+              <strong class="sr-only print:not-sr-only">{{ company.displayName }}</strong>
+              <span class="print-only">{{ role.position }}</span>
+              <span class="print-only">{{ role.range }}</span>
+              <span class="count">
+                <ng-icon class="folder" name="heroFolder" size="1.25em" aria-hidden="true" />
+                {{ count }} <span class="kind">{{ count === 1 ? 'project' : 'projects' }}</span>
+                <ng-icon class="arrow" name="heroArrowRight" size="1em" aria-hidden="true" />
+              </span>
+            </a>
+          </div>
+        }
+      </div>
       <div class="period">
-        <small>{{ entry.range }}</small>
+        @if (entry.roles.length > 1) {
+          <span>One tenure through two acquisitions</span>
+          <span>{{ entry.range }}</span>
+        }
         <strong>{{ entry.duration }}</strong>
       </div>
-      @if (entry.stages.length) {
-        <div>
-          <h3>{{ entry.stages.at(-1)?.position }} → {{ company.position }}</h3>
-          <p>One continuous tenure through two acquisitions · {{ company.location }}</p>
-          <ol class="stages" aria-label="Roles during this tenure">
-            @for (stage of entry.stages; track stage.company.id) {
-              <li>
-                <a [routerLink]="stage.company.experienceRoute">
-                  <div>
-                    <strong>{{ stage.company.displayName }}</strong>
-                    <span class="stats"> · {{ projectCount(stage.company) }}</span>
-                    <p>{{ stage.position }}</p>
-                  </div>
-                  <small>{{ stage.range }}</small>
-                  <ng-icon name="heroChevronRight" aria-hidden="true" />
-                </a>
-              </li>
-            }
-          </ol>
-        </div>
-      } @else {
-        <a class="employer" [routerLink]="company.experienceRoute">
-          <div>
-            <h3>{{ company.displayName }}</h3>
-            <p>{{ company.position }} · {{ company.location }}</p>
-            <p class="stats">{{ projectCount(company) }}</p>
-          </div>
-          <ng-icon name="heroChevronRight" aria-hidden="true" />
-        </a>
-      }
     </li>
   }
 </ol>
+
+@if (selected(); as role) {
+  @let company = role.company;
+  <article id="role-detail">
+    <div #identity class="identity">
+      <h3 aria-live="polite" aria-atomic="true">
+        <small>{{ company.displayName }} · {{ company.location }}</small>
+        {{ role.position }}
+      </h3>
+      <p>{{ role.range }}</p>
+      <a class="text-link" [routerLink]="company.experienceRoute">
+        View role <ng-icon name="heroArrowRight" aria-hidden="true" size="1em" />
+      </a>
+    </div>
+    @if (company.dateEnd) {
+      <p class="previous">{{ company.description }}</p>
+    }
+    <div [class.inactive]="company.dateEnd">
+      <ng-content />
+    </div>
+  </article>
+}

@@ -11,6 +11,16 @@
 }
 
 @media screen {
+  .page-banner {
+    padding-block: clamp(1.625rem, 2.25vw, 2.5rem);
+  }
+
+  .page-content {
+    padding-top: clamp(1.75rem, 2.3vw, 2.5rem);
+  }
+
+  .print-heading,
+  .collapsed,
   h1 span {
     display: none;
   }
@@ -79,6 +89,7 @@ section + section {
 
 section,
 h2,
+section button,
 section a {
   scroll-margin-top: var(--jump-height);
 }
@@ -93,11 +104,21 @@ h3 {
   letter-spacing: -0.025em;
 }
 
-article .text-link {
+section .text-link {
   margin-top: 0.7em;
 }
 
-section p,
+button.text-link {
+  text-align: left;
+  min-height: 2.75rem;
+  margin-top: 0.35em;
+
+  &[aria-expanded='true'] ng-icon:last-child {
+    transform: rotate(180deg);
+  }
+}
+
+article p,
 .achievements {
   max-width: 72ch;
   margin-top: 0.45em;

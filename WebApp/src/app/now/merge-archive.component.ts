@@ -1,10 +1,9 @@
-import { DecimalPipe, ViewportScroller } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
   type ElementRef,
   Injector,
   inject,
@@ -17,6 +16,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronDown, heroChevronLeft, heroChevronRight } from '@ng-icons/heroicons/outline';
+import { useAnchorOffset } from '../shared/utils/anchor-offset';
 import { formatIsoDate } from '../shared/utils/date.utils';
 import {
   type ArchiveFilters,
@@ -70,10 +70,7 @@ export class MergeArchiveComponent {
   });
 
   constructor() {
-    // Angular fragment scrolling bypasses the sticky header's CSS scroll padding.
-    const scroller = inject(ViewportScroller);
-    scroller.setOffset(() => [0, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)]);
-    inject(DestroyRef).onDestroy(() => scroller.setOffset([0, 0]));
+    useAnchorOffset();
   }
 
   protected searchFor(query: string) {

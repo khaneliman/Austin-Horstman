@@ -30,21 +30,29 @@
 <div class="page-width page-content">
   <section id="employment">
     <h2 #sectionHeading class="section-title" tabindex="-1">Employment</h2>
-    <app-career-timeline [companies]="allCompanies" />
-    <article>
-      <h3>{{ currentCompany.displayName }} · {{ currentCompany.department }}</h3>
+    <app-career-timeline [companies]="allCompanies">
+      <h3 class="print-heading">{{ currentCompany.displayName }} · {{ currentCompany.department }}</h3>
       <p>
-        I joined Skyline Technologies as a software engineer and stayed through two acquisitions, first by Core BTS,
-        then by NRI-NA. As a solution architect, I lead .NET and Angular delivery, design cloud applications, and use AI
-        to help teams migrate legacy software.
+        I joined Skyline Technologies in 2017 and stayed through the Core BTS and NRI-NA acquisitions. I now lead .NET
+        and Angular delivery, design cloud applications, and help teams use AI to migrate legacy software.
       </p>
-      <ul class="achievements">
-        @for (achievement of currentCompany.achievements.slice(0, 4); track achievement) {
+      <button
+        class="text-link"
+        type="button"
+        aria-controls="highlights"
+        [attr.aria-expanded]="showHighlights()"
+        (click)="showHighlights.set(!showHighlights())"
+      >
+        <ng-icon name="heroTrophy" aria-hidden="true" size="1.2em" />
+        FarmLink Modernization · 2026 Impact Award
+        <ng-icon name="heroChevronDown" aria-hidden="true" size="1em" />
+      </button>
+      <ul id="highlights" class="achievements" [class.collapsed]="!showHighlights()">
+        @for (achievement of highlights; track achievement) {
           <li>{{ achievement }}</li>
         }
       </ul>
-      <a class="text-link" [routerLink]="currentCompany.experienceRoute">Employment Details</a>
-    </article>
+    </app-career-timeline>
   </section>
 
   <section id="projects">

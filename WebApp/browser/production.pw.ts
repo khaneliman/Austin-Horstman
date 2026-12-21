@@ -68,11 +68,23 @@ runtimeTest('missing addresses stay visible and search returns to an indexable p
 });
 
 runtimeTest('employment counts projects without treating each as a separate client', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/personal/resume');
   const timeline = page.getByRole('list', { name: 'Career timeline' });
   const role = timeline.getByRole('link', { name: /NRI-NA/ });
   await expect(role).not.toContainText('clients');
   await role.click();
+  const heading = page.getByRole('heading', { name: 'Projects', exact: true });
+  await expect(heading).toBeFocused();
+  await expect
+    .poll(() =>
+      heading.evaluate(
+        (element) =>
+          element.getBoundingClientRect().top >=
+          parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - 1
+      )
+    )
+    .toBe(true);
   const stats = page.locator('main aside dl');
   await expect(stats).toBeVisible();
   await expect(stats).not.toContainText('Clients');
@@ -940,6 +952,36 @@ runtimeTest('resume tracks scrolling and keyboard jumps, including short final s
     await expect(current).toHaveText(name);
     await expect(page.getByRole('heading', { name, exact: true })).toBeFocused();
   }
+});
+
+runtimeTest('résumé skyline keeps the selected role in the URL and the full history in print', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/personal/resume?role=unknown#employment');
+  const timeline = page.getByRole('list', { name: 'Career timeline' });
+  const current = timeline.getByRole('button', { name: /^NRI-NA/ });
+  await expect(current).toHaveAttribute('aria-pressed', 'true');
+  const highlights = page.locator('#highlights');
+  await expect(highlights).toBeHidden();
+  await page.getByRole('button', { name: /^FarmLink Modernization/ }).click();
+  await expect(highlights).toBeVisible();
+  await expect(highlights).toContainText('1,369');
+
+  await current.press('ArrowRight');
+  const core = timeline.getByRole('button', { name: /^Core BTS/ });
+  await expect(core).toBeFocused();
+  await core.press('Enter');
+  await expect(page).toHaveURL('/personal/resume?role=corebts#employment');
+  await expect(highlights).toBeHidden();
+  await page.reload();
+  await expect(core).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: /^Core BTS/ })).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(highlights).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+  await page.getByRole('link', { name: 'View role', exact: true }).click();
+  await expect(page).toHaveURL('/experience/corebts');
+  await page.locator('main').getByRole('link', { name: 'Résumé', exact: true }).click();
+  await expect(core).toHaveAttribute('aria-pressed', 'true');
 });
 
 runtimeTest(

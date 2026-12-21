@@ -6,6 +6,7 @@ import { heroArrowLeft, heroArrowTopRightOnSquare, heroChevronRight } from '@ng-
 import { COMPANIES, getCompanyWithTenure } from '../../data/companies';
 import { getProjectsForCompany } from '../../data/projects';
 import { LogoStylingService } from '../../services/logo-styling.service';
+import { useAnchorOffset } from '../../utils/anchor-offset';
 import { formatDateRange } from '../../utils/date.utils';
 
 function companyById(id: unknown) {
@@ -34,4 +35,8 @@ export class CompanyProfileComponent {
     range: formatDateRange(entry.dateStart, entry.dateEnd),
   }));
   protected readonly successor = this.company.acquiredBy && companyById(this.company.acquiredBy.companyId);
+
+  constructor() {
+    useAnchorOffset();
+  }
 }
