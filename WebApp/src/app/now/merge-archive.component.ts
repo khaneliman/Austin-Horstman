@@ -11,6 +11,7 @@ import {
   input,
   output,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -44,7 +45,9 @@ export class MergeArchiveComponent {
   private readonly injector = inject(Injector);
   private readonly params = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
   private readonly first = viewChild<ElementRef<HTMLAnchorElement>>('result');
-  private readonly summary = viewChild.required<ElementRef<HTMLElement>>('summary');
+  private readonly search = viewChild.required<ElementRef<HTMLInputElement>>('search');
+  private readonly planets = viewChildren<ElementRef<HTMLButtonElement>>('planet');
+  protected searchEdit?: symbol;
 
   protected readonly asOf = formatIsoDate(orbitDate);
   protected readonly repositories = [...orbitRepositories].sort((a, b) => a.slug.localeCompare(b.slug, 'en'));
@@ -73,31 +76,57 @@ export class MergeArchiveComponent {
     inject(DestroyRef).onDestroy(() => scroller.setOffset([0, 0]));
   }
 
-  protected update(change: Partial<ArchiveFilters>, page = 1) {
+  protected searchFor(query: string) {
+    this.searchEdit ??= Symbol();
+    void this.update({ query }, 1, this.searchEdit);
+  }
+
+  protected chooseYear(year: number) {
+    const clearing = this.filters().year === year;
+    // Clearing a year with no matches disables its button.
+    if (clearing && !this.results().total) this.search().nativeElement.focus();
+    void this.update({ year: clearing ? undefined : year });
+  }
+
+  protected update(change: Partial<ArchiveFilters>, page = 1, edit?: symbol) {
     return this.router.navigate([], {
       relativeTo: this.route,
       queryParams: archiveQuery({ ...this.filters(), ...change }, page),
       queryParamsHandling: 'merge',
       fragment: 'archive',
-      // Back should undo a search, not replay each keystroke.
-      replaceUrl: !!(change.query && this.filters().query),
+      // Coalesce keystrokes only within the same edit, never across Back or a filter change.
+      info: edit,
+      replaceUrl: edit !== undefined && this.router.lastSuccessfulNavigation()?.extras.info === edit,
       scroll: 'manual',
     });
   }
 
-  protected clear(search: HTMLInputElement) {
+  focusResult(row: OrbitMerge) {
+    const index = this.results().rows.indexOf(row);
+    const target = this.planets()[index]?.nativeElement ?? this.search().nativeElement;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  }
+
+  protected clear() {
     void this.update(allMerges);
-    search.focus();
+    this.search().nativeElement.focus();
+  }
+
+  protected onSearchKey(event: KeyboardEvent) {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    this.focusFirst();
+  }
+
+  private focusFirst() {
+    const first = this.first()?.nativeElement;
+    first?.focus({ preventScroll: true });
+    first?.scrollIntoView({ block: 'nearest' });
   }
 
   protected async goTo(page: number) {
     if (!(await this.update({}, page))) return;
-    afterNextRender(
-      () => {
-        this.first()?.nativeElement.focus({ preventScroll: true });
-        this.summary().nativeElement.scrollIntoView({ block: 'nearest' });
-      },
-      { injector: this.injector }
-    );
+    afterNextRender(() => this.focusFirst(), { injector: this.injector });
   }
 }

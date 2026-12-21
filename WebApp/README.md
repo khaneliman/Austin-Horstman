@@ -31,6 +31,12 @@ including personal repositories. It does not query GitHub in the browser. The
 [metrics job](../.github/workflows/update-github-metrics.yml) counts four selected
 repositories for other pages and does not refresh Orbit.
 
+The merge archive at `/now#archive` searches the same snapshot. Its URL keeps the
+search, repository, year, highlights filter and page, not the Orbit camera position.
+Pull request numbers repeat across repositories. To link to one merge, combine an
+exact `#number` search with the full repository name, for example
+`/now?q=%234834&repo=Alexays%2FWaybar#archive`.
+
 When refreshing the snapshot, sort repositories by merge count and list merges newest
 first as `[repository index, PR number, UTC merge date, title]`. Update the snapshot date
 with the rows. [Featured stories](src/app/now/orbit-stories.ts) and

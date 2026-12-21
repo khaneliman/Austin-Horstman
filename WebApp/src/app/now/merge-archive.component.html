@@ -12,12 +12,15 @@
       <input
         #search
         aria-label="Search pull requests"
+        aria-description="Press Enter to focus the first match."
         type="search"
         placeholder="Search titles, repos or #123"
         autocomplete="off"
         spellcheck="false"
         [value]="filter.query"
-        (input)="update({ query: search.value })"
+        (input)="searchFor(search.value)"
+        (keydown)="onSearchKey($event)"
+        (blur)="searchEdit = undefined"
       />
     </label>
     <label class="repository">
@@ -40,14 +43,9 @@
     </button>
   </div>
 
-  <app-merge-timeline
-    [archive]="true"
-    [rows]="matches()"
-    [year]="filter.year"
-    (choose)="update({ year: $event === filter.year ? undefined : $event })"
-  />
+  <app-merge-timeline [archive]="true" [rows]="matches()" [year]="filter.year" (choose)="chooseYear($event)" />
 
-  <div class="summary" #summary>
+  <div class="summary">
     <p role="status">
       @if (filter.repo) {
         {{ filter.repo }} ·
@@ -65,7 +63,7 @@
       }
     </p>
     @if (filter.repo || filter.year || filter.query || filter.highlights) {
-      <button type="button" (click)="clear(search)">Clear filters</button>
+      <button type="button" (click)="clear()">Clear filters</button>
     } @else {
       <span>Select a year above</span>
     }
@@ -98,6 +96,7 @@
           /></span>
         </a>
         <button
+          #planet
           type="button"
           class="locate"
           [attr.aria-label]="'Show ' + project.slug + ' #' + row.number + ' in Orbit'"

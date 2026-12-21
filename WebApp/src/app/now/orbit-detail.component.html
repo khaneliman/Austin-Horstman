@@ -13,7 +13,11 @@
         <ng-icon name="heroArrowUpRight" size="0.55em" aria-hidden="true" />
       </a>
     </h2>
-    <span>{{ total }} {{ total === 1 ? 'merge' : 'merges' }}</span>
+    @if (year) {
+      <button class="all" type="button" (click)="changeYear()">Show all years</button>
+    } @else {
+      <span>{{ total }} {{ total === 1 ? 'merge' : 'merges' }}</span>
+    }
   </div>
   <app-merge-timeline [rows]="project.rows" [year]="year" (choose)="changeYear($event)" />
 </div>
@@ -48,38 +52,43 @@
     }
   </div>
 </article>
-@if (total > 1) {
-  <div class="actions">
-    @if (year) {
-      <button class="all" type="button" (click)="changeYear()">Show all years</button>
-    } @else {
-      <a #browse [href]="pullsUrl()" target="_blank" rel="noopener noreferrer">
-        Browse {{ total }} merges <ng-icon name="heroArrowUpRight" aria-hidden="true" size="1.1em" />
-      </a>
-    }
-    @if (sequence().length > 1) {
-      <div class="pager">
-        <button
-          type="button"
-          #newer
-          aria-label="Newer merge"
-          title="Newer merge"
-          [disabled]="index() === 0"
-          (click)="page(-1, older)"
-        >
-          <ng-icon name="heroChevronLeft" size="1.1em" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          #older
-          aria-label="Older merge"
-          title="Older merge"
-          [disabled]="index() === sequence().length - 1"
-          (click)="page(1, newer)"
-        >
-          <ng-icon name="heroChevronRight" size="1.1em" aria-hidden="true" />
-        </button>
-      </div>
-    }
-  </div>
-}
+<div class="actions">
+  @if (selection().archiveOrigin; as origin) {
+    <button class="back" type="button" (click)="back.emit(origin)">
+      Back to results <ng-icon name="heroArrowDown" aria-hidden="true" size="1.1em" />
+    </button>
+  } @else {
+    <a #browse [routerLink]="[]" [queryParams]="{ repo: project.slug, year }" fragment="archive">
+      @if (sequence().length > 1) {
+        Browse {{ sequence().length }} merges
+      } @else {
+        View in archive
+      }
+      <ng-icon name="heroArrowDown" aria-hidden="true" size="1.1em" />
+    </a>
+  }
+  @if (sequence().length > 1) {
+    <div class="pager">
+      <button
+        type="button"
+        #newer
+        aria-label="Newer merge"
+        title="Newer merge"
+        [disabled]="index() === 0"
+        (click)="page(-1, older)"
+      >
+        <ng-icon name="heroChevronLeft" size="1.1em" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        #older
+        aria-label="Older merge"
+        title="Older merge"
+        [disabled]="index() === sequence().length - 1"
+        (click)="page(1, newer)"
+      >
+        <ng-icon name="heroChevronRight" size="1.1em" aria-hidden="true" />
+      </button>
+    </div>
+  }
+</div>

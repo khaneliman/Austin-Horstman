@@ -29,6 +29,7 @@ app-merge-archive {
 header,
 button,
 .work,
+.work a,
 .featured span {
   display: flex;
   align-items: center;
@@ -45,6 +46,10 @@ header {
     color: var(--color-ink);
     font-weight: 600;
   }
+  a ng-icon {
+    color: var(--color-link);
+    vertical-align: -0.13em;
+  }
   small {
     display: block;
     font-size: 13px;
@@ -60,12 +65,19 @@ h1 {
   color: var(--color-link);
 }
 
-button {
+button,
+.work a {
   cursor: pointer;
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
   min-height: 40px;
+}
+
+header a:hover,
+.work a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .find {
@@ -100,12 +112,8 @@ button {
     letter-spacing: -0.035em;
     font-weight: 600;
   }
-  button {
+  a {
     color: var(--color-link);
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
   }
 }
 
@@ -224,7 +232,7 @@ img {
     h2 {
       font-size: 18px;
     }
-    button {
+    a {
       font-size: 13px;
       gap: 5px;
     }

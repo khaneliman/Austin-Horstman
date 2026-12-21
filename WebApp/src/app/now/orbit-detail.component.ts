@@ -7,6 +7,7 @@ import {
   Injector,
   inject,
   model,
+  output,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -14,11 +15,12 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowRight, heroChevronLeft, heroChevronRight, heroSparkles } from '@ng-icons/heroicons/outline';
 import { formatIsoDate } from '../shared/utils/date.utils';
 import { MergeTimelineComponent } from './merge-timeline.component';
-import { type OrbitMerge, orbitAuthor, repositoryFor } from './orbit-data';
+import { type OrbitMerge, repositoryFor } from './orbit-data';
 
 export interface OrbitSelection {
   row: OrbitMerge;
   year?: number;
+  archiveOrigin?: OrbitMerge;
 }
 
 @Component({
@@ -31,6 +33,7 @@ export interface OrbitSelection {
 })
 export class OrbitDetailComponent {
   readonly selection = model.required<OrbitSelection>();
+  readonly back = output<OrbitMerge>();
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly projectLink = viewChild.required<ElementRef<HTMLAnchorElement>>('projectLink');
@@ -38,10 +41,6 @@ export class OrbitDetailComponent {
   protected readonly repo = computed(() => repositoryFor(this.selection().row));
   protected readonly date = computed(() => formatIsoDate(this.selection().row.date));
   protected readonly repoUrl = computed(() => 'https://github.com/' + this.repo().slug);
-  protected readonly pullsUrl = computed(() => {
-    const query = encodeURIComponent(`is:pr is:merged author:${orbitAuthor}`);
-    return `${this.repoUrl()}/pulls?q=${query}`;
-  });
   private readonly year = computed(() => this.selection().year);
   protected readonly sequence = computed(() => {
     const year = this.year();
@@ -49,12 +48,17 @@ export class OrbitDetailComponent {
   });
   protected readonly index = computed(() => this.sequence().indexOf(this.selection().row));
 
-  select(row: OrbitMerge) {
-    this.selection.set({ row });
+  select(selection: OrbitSelection) {
+    this.selection.set(selection);
     afterNextRender(
       () => {
         this.projectLink().nativeElement.focus({ preventScroll: true });
-        this.host.nativeElement.scrollIntoView({ block: 'nearest' });
+        const panel = this.host.nativeElement;
+        const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        // Show the map above the detail when possible without hiding the focused heading.
+        const fits = panel.offsetHeight + header <= window.innerHeight;
+        const block = selection.archiveOrigin ? 'end' : 'nearest';
+        panel.scrollIntoView({ block: fits ? block : 'start' });
       },
       { injector: this.injector }
     );
@@ -76,7 +80,7 @@ export class OrbitDetailComponent {
     const next = this.index() + delta;
     const row = this.sequence()[next];
     if (!row) return;
-    this.selection.set({ row, year: this.year() });
+    this.selection.update((current) => ({ ...current, row }));
     if (next === 0 || next === this.sequence().length - 1) {
       afterNextRender(() => opposite.focus({ preventScroll: true }), { injector: this.injector });
     }

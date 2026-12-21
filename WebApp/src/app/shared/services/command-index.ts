@@ -51,6 +51,13 @@ export function buildCommandIndex(): CommandEntry[] {
       keywords: 'GitHub merged pull requests repositories',
       route: '/now',
     },
+    {
+      id: 'page:merge-archive',
+      kind: 'page',
+      label: 'Merge archive',
+      hint: 'Search merged GitHub pull requests',
+      route: '/now#archive',
+    },
   ];
 
   for (const company of Object.values(COMPANIES)) {

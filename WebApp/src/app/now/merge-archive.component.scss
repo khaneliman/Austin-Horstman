@@ -161,6 +161,9 @@ li {
   border-bottom: 1px solid var(--divider);
   &:first-child {
     border-top: 1px solid var(--divider);
+    a {
+      scroll-margin-top: 3rem;
+    }
   }
   &:is(:hover, :focus-within) {
     background: color-mix(in srgb, var(--key) 5%, transparent);

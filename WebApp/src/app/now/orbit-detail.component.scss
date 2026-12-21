@@ -11,6 +11,7 @@ a,
 .meta span,
 .proof,
 .actions,
+.back,
 .pager,
 .pager button {
   display: flex;
@@ -19,7 +20,7 @@ a,
 }
 
 a:hover,
-.all:hover {
+button:enabled:hover {
   color: var(--color-link);
 }
 
@@ -59,9 +60,16 @@ h2 {
   }
 }
 
-.repo-head > span {
+.repo-head > span,
+.all {
   font: 14px/1.4 var(--font-mono);
   color: var(--selected);
+}
+
+.all,
+.back,
+.actions a {
+  min-height: 36px;
 }
 
 article {
@@ -109,7 +117,8 @@ p {
   font-weight: 600;
   color: var(--color-muted);
 
-  a:hover {
+  a:hover,
+  .back:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -191,7 +200,7 @@ p {
 }
 
 @media print {
-  .pager,
+  .actions,
   .all {
     display: none;
   }

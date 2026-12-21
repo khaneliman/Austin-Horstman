@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
+  heroArrowDown,
   heroArrowUpRight,
   heroBars3BottomLeft,
   heroCodeBracket,
@@ -14,6 +15,7 @@ import {
 } from '@ng-icons/heroicons/outline';
 import { simpleNeovim, simpleNixos } from '@ng-icons/simple-icons';
 import { formatIsoDate } from '../shared/utils/date.utils';
+import { highlightCount } from './merge-archive';
 import { MergeArchiveComponent } from './merge-archive.component';
 import {
   featuredRepositories,
@@ -58,6 +60,7 @@ interface ShippedItem {
   ],
   providers: [
     provideIcons({
+      heroArrowDown,
       heroArrowUpRight,
       heroBars3BottomLeft,
       heroCodeBracket,
@@ -78,6 +81,7 @@ export class NowComponent {
   protected readonly snapshotDate = orbitDate;
   protected readonly asOf = formatIsoDate(orbitDate);
   protected readonly totalMergedPrs = orbitMerges.length;
+  protected readonly highlightCount = highlightCount;
   protected readonly repoCount = orbitRepositories.length;
   readonly githubUser = orbitAuthor;
   readonly githubProfileUrl = `https://github.com/${this.githubUser}`;

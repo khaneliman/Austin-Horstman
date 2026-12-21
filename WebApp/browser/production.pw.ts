@@ -182,6 +182,10 @@ runtimeTest('Orbit connects map labels, featured work and the repository finder'
   );
   const featured = page.getByRole('group', { name: 'Featured work' });
   await expect(featured.getByRole('button', { name: /neotest-nix/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('link', { name: 'View in archive' })).toHaveAttribute(
+    'href',
+    '/now?repo=khaneliman%2Fneotest-nix#archive'
+  );
 
   const find = page.getByRole('button', { name: 'Find a repo' });
   await find.click();
@@ -205,7 +209,8 @@ runtimeTest('Orbit connects map labels, featured work and the repository finder'
   await expect(page).toHaveURL('/projects/personal/home-manager');
 });
 
-runtimeTest('Orbit pages within a selected year and clears it when picking a highlight', async ({ page }) => {
+runtimeTest('Orbit carries the chosen year into the archive and returns to the exact highlight', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/now');
   const work = page.getByRole('group', { name: 'Featured work' });
   await work.getByRole('button', { name: /Waybar/ }).click();
@@ -225,18 +230,41 @@ runtimeTest('Orbit pages within a selected year and clears it when picking a hig
   await expect(pr).toHaveText(second);
   await year.click();
 
-  await page.getByRole('button', { name: /^All \d+ highlights$/ }).click();
-  const query = page.getByRole('dialog').getByRole('textbox');
-  await query.fill('Waybar queue limits');
-  await query.press('ArrowDown');
-  await page.keyboard.press('Enter');
-  await expect(story.getByRole('link', { name: 'View #4890' })).toBeVisible();
+  await page.getByRole('link', { name: /^Browse \d+ merges/ }).click();
+  const archive = page.getByRole('region', { name: 'Merge archive' });
+  const heading = archive.getByRole('heading');
+  const repo = archive.getByRole('combobox');
+  await expect(heading).toBeFocused();
+  await expect(repo).toHaveValue('Alexays/Waybar');
+  await expect(archive.getByRole('button', { name: /^Archive year 2024:/ })).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByRole('link', { name: /^All \d+ highlights$/ }).click();
+  await expect(repo).toHaveValue('');
+  await expect(archive.getByRole('button', { name: /^Highlights/ })).toHaveAttribute('aria-pressed', 'true');
+  const query = archive.getByRole('searchbox');
+  await query.fill('Waybar');
+  const planet = archive.getByRole('button', { name: 'Show Alexays/Waybar #4834 in Orbit' });
+  await planet.press('Enter');
+  await expect(story.getByRole('link', { name: 'View #4834' })).toHaveAttribute(
+    'href',
+    'https://github.com/Alexays/Waybar/pull/4834'
+  );
   await expect(year).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('button', { name: 'Newer merge' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Older merge' }).click();
+  await page.getByRole('button', { name: 'Back to results' }).press('Enter');
+  await expect(planet).toBeFocused();
+  await expect(planet).toBeInViewport();
+  await expect(query).toHaveValue('Waybar');
 });
 
 runtimeTest('the merge archive keeps exact searches, repository and year in shareable links', async ({ page }) => {
-  await page.goto('/now#archive');
+  await page.goto('/home');
+  await page.getByRole('button', { name: 'Open command palette' }).click();
+  const search = page.getByRole('combobox');
+  await search.fill('Merge archive');
+  await search.press('Enter');
+  await expect(page).toHaveURL('/now#archive');
   const archive = page.getByRole('region', { name: 'Merge archive' });
   const query = archive.getByRole('searchbox');
   const repo = archive.getByRole('combobox', { name: 'Repository' });
@@ -244,15 +272,27 @@ runtimeTest('the merge archive keeps exact searches, repository and year in shar
   const rows = archive.getByRole('list', { name: 'Merged pull requests' });
   await query.fill('#1');
   await expect(rows.getByRole('link').nth(1)).toBeVisible();
+  await query.press('Enter');
+  await expect(rows.getByRole('link').first()).toBeFocused();
   await year.click();
   await repo.selectOption('khaneliman/dotfiles');
   await expect(rows.getByRole('link')).toHaveAttribute('href', 'https://github.com/khaneliman/dotfiles/pull/1');
+  const scoped = page.url();
   await page.reload();
   await expect(query).toHaveValue('#1');
   await expect(year).toHaveAttribute('aria-pressed', 'true');
   await expect(repo).toHaveValue('khaneliman/dotfiles');
-  await query.fill('no/such/merge');
+  await query.selectText();
+  await query.pressSequentially('no/such/merge');
   await expect(archive.getByRole('status')).toContainText('No matching merges');
+  await page.goBack();
+  await expect(page).toHaveURL(scoped);
+  await expect(rows.getByRole('link')).toHaveAttribute('href', 'https://github.com/khaneliman/dotfiles/pull/1');
+  await page.goForward();
+  await expect(query).toHaveValue('no/such/merge');
+  await year.press('Enter');
+  await expect(year).toBeDisabled();
+  await expect(query).toBeFocused();
   await archive.getByRole('button', { name: 'Clear filters' }).click();
   await expect(query).toBeFocused();
   await expect(repo).toHaveValue('');

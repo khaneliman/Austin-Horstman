@@ -3,25 +3,29 @@
     <header>
       <h1><span aria-hidden="true">~/</span>now<span class="cursor" aria-hidden="true">_</span></h1>
       <p>
-        <strong>{{ totalMergedPrs | number }}</strong> merged pull requests in <strong>{{ repoCount | number }}</strong
-        >&nbsp;repositories
+        <a [routerLink]="[]" fragment="archive" title="Browse the merge archive">
+          <strong>{{ totalMergedPrs | number }}</strong> merged pull requests in
+          <strong>{{ repoCount | number }}</strong
+          >&nbsp;repositories
+          <ng-icon name="heroArrowDown" aria-hidden="true" size="1em" />
+        </a>
         <small
           >Public GitHub activity as of <time [attr.datetime]="snapshotDate">{{ asOf }}</time></small
         >
       </p>
-      <button class="find" type="button" aria-haspopup="dialog" (click)="picker.open('repos')">
+      <button class="find" type="button" aria-haspopup="dialog" (click)="picker.open()">
         <ng-icon name="heroMagnifyingGlass" aria-hidden="true" size="1.2em" /> Find a repo
       </button>
     </header>
     <div class="composition">
       <app-orbit-map [merge]="selection().row" (pick)="selection.set({ row: $event })" />
-      <app-orbit-detail #detail [(selection)]="selection" />
+      <app-orbit-detail #detail [(selection)]="selection" (back)="archive.focusResult($event)" />
     </div>
     <div class="work">
       <h2 id="featured-title">Featured work</h2>
-      <button type="button" aria-haspopup="dialog" (click)="picker.open('highlights')">
-        <ng-icon name="heroSparkles" aria-hidden="true" size="1.1em" /> All {{ picker.highlightCount }} highlights
-      </button>
+      <a [routerLink]="[]" [queryParams]="{ highlights: 1 }" fragment="archive">
+        <ng-icon name="heroSparkles" aria-hidden="true" size="1.1em" /> All {{ highlightCount }} highlights
+      </a>
     </div>
     <div class="featured" role="group" aria-labelledby="featured-title">
       @for (repo of featured; track repo.slug) {
@@ -29,17 +33,22 @@
           type="button"
           [style.--key]="repo.color"
           [attr.aria-pressed]="selection().row === repo.lead"
-          (click)="detail.select(repo.lead)"
+          (click)="detail.select({ row: repo.lead })"
         >
           <span><ng-icon [name]="repo.icon" aria-hidden="true" size="1.1em" /> {{ repo.name }}</span>
           {{ repo.lead.story?.label }}
         </button>
       }
     </div>
-    <app-orbit-picker #picker [merge]="selection().row" (pick)="detail.select($event)" />
+    <app-orbit-picker #picker [merge]="selection().row" (pick)="detail.select({ row: $event })" />
   </div>
 </section>
-<app-merge-archive class="artwork" [selected]="selection().row" (locate)="detail.select($event)" />
+<app-merge-archive
+  #archive
+  class="artwork"
+  [selected]="selection().row"
+  (locate)="detail.select({ row: $event, archiveOrigin: $event })"
+/>
 <div class="page-width page-content">
   <div class="more">
     <a routerLink="/projects/personal" class="text-link">View personal projects</a>
